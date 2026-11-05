@@ -38,7 +38,7 @@
       "coverage_start": "2011",
       "geography": "Delhi citywide; no district allocation",
       "where": "data/releases/citywide_road_trend/manifest.json",
-      "note": "2011-2024 total crashes, fatal crashes and persons killed. Counts, not rates. Injury/category edition differences are excluded from the extension; victim-by-mode remains 2019-2024."
+      "note": "1986-2024 total crashes, fatal crashes and persons killed (1986-2007 from Table 2.4 of the 2015 report, in data/staged/tp_road_trend_1986_2015/; 2008-2024 the statistics page and later releases). Persons injured 2001-2024 from the victims tables. Counts, not rates. 2004 deaths use 1,977: Table 2.4 prints 1,832, which conflicts with its own fatal-crash count."
     },
     {
       "id": "ncrb_historical_counts_2011_2018",
@@ -248,7 +248,7 @@
       "coverage_start": "2019",
       "geography": "Delhi citywide; not split by district",
       "where": "data/releases/road_enforcement_2019_2022/manifest.json",
-      "note": "On Road safety beside the 2023 and 2024 values. Read from the annual reports' text (three figures also checked on the page image); not independently reviewed. Drink-driving 2023 and 2024 are about seven times the 2022 figure on a basis not established as the same. Camera counts are blank before 2023: the reports give inconsistent installation counts."
+      "note": "On Road safety beside the 2023 and 2024 values; 2011 to 2018 are staged separately in data/staged/tp_enforcement_2011_2018/ (over-speeding challans to 2018 and camera notices from 2019 are different measures). Read from the annual reports' text (three figures also checked on the page image); not independently reviewed. Drink-driving 2023 and 2024 are about seven times the 2022 figure on a basis not established as the same. Camera counts are blank before 2023: the reports give inconsistent installation counts."
     },
     {
       "id": "ward_district_profiles",
@@ -304,7 +304,7 @@
       "coverage_start": "2016",
       "geography": "Traffic Police reporting districts as printed in each year's report (11 in 2016-2017, 12 in 2018-2021); not the 15 police districts",
       "where": "data/staged/road_districts_2016_2020/FINDINGS.md",
-      "note": "Tables on Road safety (Districts, 2016 to 2024): whole-district crashes 2016 to 2021 and crashes within selected zones 2017 to 2021 (2016 has no district table; 2019 omits New Delhi and 2021 omits Central, shown as not in the table, never zero). Counts, not rates; fatal crashes, not people killed. No change figures are calculated and nothing is joined to the maps. Named-zone and road lists for 2016 to 2021 are a separate series (crash_zones_roads_2016_2021). Visually checked by one agent, not independently reviewed."
+      "note": "Tables on Road safety (Districts, 2011 to 2024): whole-district crashes 2011 to 2015 from Table 6.1 of the 2015 report (the printed 2011 and 2012 tables do not add up; shown as printed), then 2016 to 2021 and crashes within selected zones 2017 to 2021 (2016 has no district table; 2019 omits New Delhi and 2021 omits Central, shown as not in the table, never zero). Counts, not rates; fatal crashes, not people killed. No change figures are calculated and nothing is joined to the maps. Named-zone and road lists for 2016 to 2021 are a separate series (crash_zones_roads_2016_2021). Visually checked by one agent, not independently reviewed."
     }
   ]
 }

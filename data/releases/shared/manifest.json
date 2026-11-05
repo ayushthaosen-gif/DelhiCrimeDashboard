@@ -465,8 +465,8 @@
       "datasetId": "series_status",
       "provenanceStatus": "derived-or-compiled-production-file",
       "documentation": "See the yearly manifests, dashboard footer, data/README.md, and generating script before reuse.",
-      "sha256": "5adc0bfd91b9235ac52d98d0335e270e85888dc33740f5a10d839826db1d1078",
-      "bytes": 18946
+      "sha256": "6e371a1f2c83c912feead7119b03cc5b028a24522f2d5b3db11b35b8a46d5cb3",
+      "bytes": 19408
     },
     {
       "file": "data/streetlight_grid.json",
