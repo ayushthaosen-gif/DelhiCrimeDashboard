@@ -22,6 +22,10 @@
     { k: 'hosp', g: 'Services', label: 'Hospitals mapped', field: 'hospitals', rate: 'hospitals_per_km2', unit: 'hospitals', zero: 'none mapped (may be unmapped)' },
     { k: 'pol', g: 'Services', label: 'Police stations', field: 'police_stations', unit: 'stations', zero: 'none placed in the ward' },
     { k: 'post', g: 'Services', label: 'Police posts mapped', field: 'police_posts', unit: 'posts', zero: 'none mapped (may be unmapped)' },
+    { k: 'bh', g: 'Buildings and terrain', label: 'Average building height (satellite estimate, 2023)', field: 'building_height_m', unit: 'm', zero: 'no buildings found' },
+    { k: 'bc', g: 'Buildings and terrain', label: 'Ground covered by buildings (satellite estimate, 2023)', field: 'building_cover_pct', unit: '% of ward area', zero: 'no buildings found' },
+    { k: 'bv', g: 'Buildings and terrain', label: 'Building volume (satellite estimate, 2023)', field: 'building_volume_million_m3_per_km2', unit: 'million m³ per km²', zero: 'no buildings found' },
+    { k: 'gh', g: 'Buildings and terrain', label: 'Average ground height above sea level', field: 'ground_height_m', unit: 'm', zero: 'no figure' },
     { k: 'res', g: 'Land use', label: 'Residential land cover', field: 'residential_pct', unit: '% of mapped area', zero: 'none mapped as residential' },
     { k: 'com', g: 'Land use', label: 'Commercial land cover', field: 'commercial_pct', unit: '% of mapped area', zero: 'none mapped as commercial' },
     { k: 'ind', g: 'Land use', label: 'Industrial land cover', field: 'industrial_pct', unit: '% of mapped area', zero: 'none mapped as industrial' },
@@ -37,6 +41,8 @@
     if (v == null) return 'no figure';
     var rate = st.calc === 'rate' && l.rate;
     if (rate) return (Math.round(v * 100) / 100).toLocaleString('en-IN') + ' per km²';
+    if (l.field === 'ground_height_m' || l.field === 'building_height_m') return (Math.round(v * 10) / 10).toLocaleString('en-IN') + ' m';
+    if (l.field === 'building_volume_million_m3_per_km2') return (Math.round(v * 100) / 100).toLocaleString('en-IN') + ' million m³ per km²';
     if (l.field === 'footway_km') return (Math.round(v * 10) / 10).toLocaleString('en-IN') + ' km';
     if (/%/.test(l.unit)) return (Math.round(v * 10) / 10).toLocaleString('en-IN') + '%';
     return D.n(v);
@@ -153,7 +159,7 @@
       h('div', { class: 'none' }, h('i', { style: 'width:22px;height:12px;border-radius:2px;background:var(--surface2);border:1px solid var(--line)' }), 'Zero: ' + l.zero),
       h('div', { class: 'none' }, h('svg', { width: 22, height: 12, 'aria-hidden': 'true' }, h('rect', { width: 22, height: 12, rx: 2, style: 'fill:url(#plHatch)' })), 'No figure'));
     var s = P.schema.ward[fieldOf(l)];
-    var warn = (l.k === 'met') ? 'Delhi Metro gate locations: Delhi Metro Rail Corporation, via the Delhi Transport Stack (Department of Transport, GNCTD), last updated by the publisher on 2 December 2024. Counts per ward are derived by this project and are not the original data. Provided without warranty: neither DMRC nor the Delhi Transport Stack guarantees its accuracy, and the file has defects (repeated rows, missing codes).' : (l.g === 'Crash severity') ? 'Crash-zone positions were placed by hand (accurate to 150 m up to 5 km), so a zone can belong to a neighbouring ward. Counts are within zones, not ward totals.' : (s && s[2] === 'mapped_osm') ? 'Mapped in OpenStreetMap: a low or zero value often means the area is not mapped.' : '';
+    var warn = (l.k === 'met') ? 'Delhi Metro gate locations: Delhi Metro Rail Corporation, via the Delhi Transport Stack (Department of Transport, GNCTD), last updated by the publisher on 2 December 2024. Counts per ward are derived by this project and are not the original data. Provided without warranty: neither DMRC nor the Delhi Transport Stack guarantees its accuracy, and the file has defects (repeated rows, missing codes).' : (l.g === 'Crash severity') ? 'Crash-zone positions were placed by hand (accurate to 150 m up to 5 km), so a zone can belong to a neighbouring ward. Counts are within zones, not ward totals.' : (s && s[2] === 'modelled') ? 'Estimated from satellite images, not a survey: heights are above the ground, small or low buildings can be missed, and the ground height includes buildings and trees.' : (s && s[2] === 'mapped_osm') ? 'Mapped in OpenStreetMap: a low or zero value often means the area is not mapped.' : '';
     return h('section', { class: 'panel map pl-map', id: 'plMap', 'aria-label': 'Ward map' }, h('a', { class: 'skip skip-map', href: '#plDetail' }, 'Skip the ward map (290 wards to tab through)'), h('div', { class: 'map-body' }, box, legend, warn ? h('p', { class: 'callout warn pl-cau', style: 'font-size:13.5px' }, warn) : null,
       h('p', { class: 'pl-note' }, 'In plain words: each ward is shaded by the measure you choose, and darker means a higher value. Legacy ward geography (290 wards, before the 2022 delimitation), not the current 250 MCD wards. Boundaries are simplified for display.')));
   }
