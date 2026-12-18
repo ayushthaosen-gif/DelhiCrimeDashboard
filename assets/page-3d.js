@@ -94,7 +94,7 @@
     ui.labels = h('input', { type: 'checkbox', onchange: function (e) { st.labels = e.target.checked; applyLabels(); } });
     ui.buildings = h('input', { type: 'checkbox', onchange: function (e) { st.buildings = e.target.checked; applyBuildings(); } });
     ui.tilt = h('button', { type: 'button', onclick: function () { if (map) map.easeTo({ pitch: st.pitched ? 0 : 58, duration: 800 }); st.pitched = !st.pitched; sync(); } }, 'Top-down view');
-    ui.copy = h('button', { type: 'button', onclick: function (e) { D.copy(location.href.split('#')[0] + '#m=' + METRICS[st.metric].key + '&y=' + st.year, e.currentTarget, 'Link copied', 'Copy link'); } }, 'Copy link');
+    ui.copy = h('button', { type: 'button', onclick: function (e) { D.copy(location.href.split('#')[0] + hashNow(), e.currentTarget, 'Link copied', 'Copy link'); } }, 'Copy link');
     p.appendChild(h('div', { class: 'view' }, h('h2', null, 'View'), bm,
       h('label', { class: 'col' }, 'Extrusion height', ui.height),
       h('label', { class: 'check' }, ui.labels, 'Place and ward names'),
@@ -109,6 +109,20 @@
       h('a', { href: 'map_3d_mpd.html' }, 'Master Plan 2047 comparison')));
   }
 
+  // the link carries the measure, the year and the selected ward, so a shared link opens on the same ward
+  function hashNow() { var f = st.sel != null && wards ? wards.features[st.sel] : null; return '#m=' + METRICS[st.metric].key + '&y=' + st.year + (f && f.properties.Ward_No != null ? '&w=' + encodeURIComponent(f.properties.Ward_No) : ''); }
+  function syncHash() { try { history.replaceState(null, '', hashNow()); } catch (e) { /* the link just will not update */ } }
+  var isNarrow = function () { return window.matchMedia && window.matchMedia('(max-width: 760px)').matches; };
+
+  var wantWard = null;
+  function openLinkedWard() {
+    if (wantWard == null || !wards) return;
+    var f = wards.features.filter(function (x) { return String(x.properties.Ward_No) === wantWard; })[0]; wantWard = null;
+    if (!f) return;
+    map.fitBounds(bbox([f]), { padding: 60, pitch: 58, maxZoom: 12.6, duration: 0 });
+    selectWard(f.properties._id);
+  }
+
   function sync() {
     var m = METRICS[st.metric];
     ui.radios.forEach(function (r, i) { if (!r) return; r.input.checked = i === st.metric; r.lab.classList.toggle('on', i === st.metric); });
@@ -118,6 +132,7 @@
     Object.keys(ui.bm).forEach(function (k) { ui.bm[k].setAttribute('aria-pressed', String(st.basemap === k)); });
     ui.height.value = st.height; ui.labels.checked = st.labels; ui.buildings.checked = st.buildings;
     LAYERS.forEach(function (l) { ui['chk_' + l[0]].checked = st[l[0]]; });
+    if (wantWard == null) syncHash();
     ui.tilt.textContent = st.pitched ? 'Top-down view' : '3D view';
     ui.tourBtn.textContent = st.tour != null ? 'Stop tour' : zones.length ? 'Start tour' : 'Loading zones…';
     ui.tourBtn.disabled = !zones.length;
@@ -212,6 +227,9 @@
     st.sel = id;
     if (ready) map.setFilter('wards-pin', ['==', ['get', '_id'], id == null ? -1 : id]);
     renderDetail();
+    // on a phone the ward card covers most of the map, so the legend steps aside while a ward is open
+    if (ui.legend) ui.legend.hidden = st.sel != null && isNarrow();
+    syncHash();
   }
 
   // ---------- points (cameras, police, liquor): loaded when first switched on ----------
@@ -350,6 +368,7 @@
       ready = true;
       applyMetric(); applyBasemap(); applyLabels(); applyBuildings(); applyLayers();
       renderStatus('');
+      openLinkedWard();
       map.on('mousemove', 'wards-3d', function (e) { map.getCanvas().style.cursor = 'pointer'; showHover(e.features[0].properties._id, e.point.x, e.point.y); });
       map.on('mouseleave', 'wards-3d', function () { map.getCanvas().style.cursor = ''; showHover(null); });
       map.on('click', function (e) { var hit = map.queryRenderedFeatures(e.point, { layers: ['wards-3d'] })[0]; selectWard(hit ? Number(hit.properties._id) : null); });
@@ -366,6 +385,7 @@
   var hash = D.parseHash();
   if (hash.m) { var mi = METRICS.map(function (m) { return m.key; }).indexOf(hash.m); if (mi >= 0) st.metric = mi; }
   if (hash.y && YEARS.indexOf(+hash.y) >= 0) st.year = +hash.y;
+  if (hash.w) wantWard = String(hash.w);
   buildPanel(); sync();
   renderStatus('Loading map…');
   json('data/delhi_wards_infra.geojson').then(function (g) {
