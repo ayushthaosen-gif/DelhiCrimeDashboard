@@ -19,6 +19,10 @@
     { key: 'busStopsDensity', label: 'Bus stops per km²', g: 'infra' },
     { key: 'atmsDensity', label: 'ATMs per km²', g: 'infra' },
     { key: 'officialLiquorVendsDensity', label: 'Official liquor vends per km²', g: 'infra' },
+    { key: 'meanBuildingHeightM', label: 'Average building height (m)', g: 'terrain' },
+    { key: 'builtShare', label: 'Share of ground covered by buildings', g: 'terrain' },
+    { key: 'volumeDensity', label: 'Building volume (million m³ per km²)', g: 'terrain' },
+    { key: 'elevMeanM', label: 'Ground height above the lowest ward (m)', g: 'terrain' },
     { key: 'totalIPCDensity2024Inherited', label: 'IPC/BNS crime per km², 2024', g: 'crime' },
     { key: 'crimeAgainstWomenDensity2024Inherited', label: 'Crime against women per km², 2024', g: 'crime' },
     { key: 'theft', label: 'Theft per km², by year', kind: 'year', g: 'crime' },
@@ -28,6 +32,7 @@
   var GROUPS = [
     { k: 'road', title: 'Road safety · ward', note: 'Exploratory: crash zones are placed at approximate coordinates. The gap index multiplies how high a ward ranks for crash-zone density by how low it ranks for camera density (0 to 1); cameras are only one kind of safety infrastructure.' },
     { k: 'infra', title: 'Infrastructure · ward', note: 'OpenStreetMap is community-mapped: a low value can mean little mapping, not little infrastructure. Liquor vend positions are mostly approximate.' },
+    { k: 'terrain', title: 'Terrain and buildings · ward', note: 'Building height and cover come from Google Open Buildings 2.5D Temporal (2023), estimated from satellite images: heights are above the ground, may miss small or low buildings, and are not a survey. Ground height is the Copernicus 30 m surface model, so it includes buildings and trees; differences of a few metres inside a ward are within its error. Contains modified Copernicus data.' },
     { k: 'crime', title: 'Crime · district figure', note: 'Crime is published per police district only. Every ward shows its district\'s rate, so wards in one district look the same. Years with no comparable figure show grey.' }
   ];
   var RAMP = { light: ['#d8d3ca', '#f3e4cc', '#ecc093', '#df8f5e', '#c25a3b', '#8a2c22'], dark: ['#3a3f4a', '#5b4a3e', '#8a5a3c', '#c0703f', '#e2904f', '#f6bb7e'] };
@@ -388,7 +393,18 @@
   if (hash.w) wantWard = String(hash.w);
   buildPanel(); sync();
   renderStatus('Loading map…');
-  json('data/delhi_wards_infra.geojson').then(function (g) {
+  var optional = function (u) { return json(u).catch(function () { return null; }); };
+  Promise.all([json('data/delhi_wards_infra.geojson'), optional('data/staged/open_buildings_ward_heights/ward_buildings_2023.json'), optional('data/staged/copernicus_dem_ward_elevation/ward_elevation_2026.json')]).then(function (all) {
+    var g = all[0], bld = {}, elv = {};
+    if (all[1]) all[1].wards.forEach(function (w) { bld[String(w.Ward_No)] = w; });
+    var lo = Infinity; if (all[2]) all[2].rows.forEach(function (w) { elv[String(w.ward_no)] = w; lo = Math.min(lo, w.mean_m); });
+    g.features.forEach(function (f) {
+      var b = bld[String(f.properties.Ward_No)], e = elv[String(f.properties.Ward_No)], a = Number(f.properties.areaSqKm) || (b && b.cellsKm2);
+      f.properties.meanBuildingHeightM = b ? b.meanBuildingHeightM : null;
+      f.properties.builtShare = b ? b.builtShare : null;
+      f.properties.volumeDensity = b && a ? Math.round(b.volumeMillionM3 / a * 100) / 100 : null;
+      f.properties.elevMeanM = e ? Math.round((e.mean_m - lo) * 10) / 10 : null;
+    });
     wards = g;
     g.features.forEach(function (f, i) { f.properties._id = i; });
     var pct = function (key) { var v = g.features.map(function (f) { return Number(f.properties[key]) || 0; }), s = v.slice().sort(function (a, b) { return a - b; }); return v.map(function (x) { var lo = s.indexOf(x), hi = s.lastIndexOf(x); return (lo + (hi - lo) / 2) / (s.length - 1); }); };
