@@ -337,8 +337,8 @@
         "OpenStreetMap counts are lower bounds: a low count may mean little has been mapped.",
         "An evidence tier says how strong the crash evidence is, not how dangerous a place is or what to build."
       ],
-      "version": "2026-10-20-d8fc4705",
-      "bytes": 239543,
+      "version": "2026-10-20-ace9c502",
+      "bytes": 247800,
       "files": [
         {
           "path": "data/profiles/README.md",
@@ -358,7 +358,7 @@
         {
           "path": "data/profiles/interventions_manifest.json",
           "bytes": 4639,
-          "sha256": "f9421576c8163cfd38989f11b7669ad5b4c675396a0edd56da4df5e8dc028da2"
+          "sha256": "25dc2191182dc8edb6c5d30e1ff5726c70f058f51bc7adeda4aee853b238929d"
         },
         {
           "path": "data/profiles/location_sensitivity_wards_2024.csv",
@@ -372,8 +372,8 @@
         },
         {
           "path": "data/profiles/manifest.json",
-          "bytes": 6411,
-          "sha256": "ab92f8354ecb9fc075b513391f6690cc2aa719db5c88addb6755a2df9a152fd5"
+          "bytes": 6785,
+          "sha256": "3ea3430207d922837909a13245d6b516fa30a390080c80b8e4e5ec1c211041b0"
         },
         {
           "path": "data/profiles/pedestrian_corridors_2024.csv",
@@ -387,13 +387,13 @@
         },
         {
           "path": "data/profiles/schema.json",
-          "bytes": 32077,
-          "sha256": "3886c741fab6ad74cae7ddee0a37cf07800ed683c8d0f618912924af795874c4"
+          "bytes": 33899,
+          "sha256": "f73f5b6895e8a53056703a84ce6c34caba269a599a2def2b82ce69363fdf9ca1"
         },
         {
           "path": "data/profiles/ward_profiles.csv",
-          "bytes": 50113,
-          "sha256": "712afcc93a9914e78c49abe4924408f0a480066abecb438fd0af3d364955a4d9"
+          "bytes": 56174,
+          "sha256": "562fdbdb2cff47ab22fb875c07e50c5e7e6d7854ac1696050431517d4cc9dc5b"
         }
       ]
     }

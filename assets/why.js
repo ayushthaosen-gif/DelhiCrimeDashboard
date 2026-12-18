@@ -52,6 +52,8 @@
     });
     use('landuse_mapped_pct');
     var landuse = r.landuse_mapped_pct == null ? null : 'Land cover mapped for ' + fmt(r.landuse_mapped_pct, '%') + '% of the ward: ' + (land.length ? land.join(', ') + ' (shares of the mapped part).' : 'no shares.');
+    ['building_height_m', 'building_cover_pct', 'ground_height_m'].forEach(use);
+    if (r.building_height_m != null) landuse = (landuse ? landuse + ' ' : '') + 'Buildings (satellite estimate, 2023): average height ' + fmt(r.building_height_m, 'm') + ' m, covering ' + fmt(r.building_cover_pct, '%') + '% of the ward' + (r.ground_height_m != null ? '; ground about ' + fmt(r.ground_height_m, 'm') + ' m above sea level' : '') + '.';
     if (r.official_liquor_vends != null) use('official_liquor_vends');
     if (r.district_ipc_density_2024_per_km2 != null) use('district_ipc_density_2024_per_km2');
 

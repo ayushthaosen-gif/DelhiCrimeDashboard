@@ -26,3 +26,14 @@ test('every tile has an address, a size and a SHA-256', () => {
   assert.strictEqual(d.tiles.length, 27);
   for (const t of d.tiles) { assert.match(t.uri, /^https:\/\/storage\.googleapis\.com\/open-buildings-temporal-data\//); assert.ok(t.bytes > 0); assert.match(t.sha256, /^[0-9a-f]{64}$/); }
 });
+
+test('ward profiles carry the same building and ground-height figures', () => {
+  const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/profiles/ward_profiles.json'), 'utf8'));
+  const by = {}; d.wards.forEach(w => { by[w.Ward_No] = w; });
+  assert.strictEqual(p.rows.length, d.wards.length);
+  for (const r of p.rows) {
+    assert.strictEqual(r.building_height_m, by[r.ward_no].meanBuildingHeightM, r.ward_no);
+    assert.ok(Math.abs(r.building_cover_pct - by[r.ward_no].builtShare * 100) <= 0.06, r.ward_no);
+    assert.ok(r.ground_height_m > 180 && r.ground_height_m < 330, r.ward_no);
+  }
+});

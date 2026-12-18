@@ -18,19 +18,19 @@
   "files": [
     {
       "path": "data/profiles/schema.json",
-      "sha256": "3886c741fab6ad74cae7ddee0a37cf07800ed683c8d0f618912924af795874c4"
+      "sha256": "f73f5b6895e8a53056703a84ce6c34caba269a599a2def2b82ce69363fdf9ca1"
     },
     {
       "path": "data/profiles/ward_profiles.json",
-      "sha256": "1b4ceaab7296c835e979e092c1230cf976f4ca971aacef746a0918ba9652d9d4"
+      "sha256": "eb796cc9710bb684ca86a8e1034f2a67d6c25e22925637d35b334e8e6e9bc2ce"
     },
     {
       "path": "data/profiles/ward_profiles.csv",
-      "sha256": "712afcc93a9914e78c49abe4924408f0a480066abecb438fd0af3d364955a4d9"
+      "sha256": "562fdbdb2cff47ab22fb875c07e50c5e7e6d7854ac1696050431517d4cc9dc5b"
     },
     {
       "path": "data/profiles/ward_profiles.geojson",
-      "sha256": "20f58aa4276379181c100120a3a7cfc1cce257e2decd15e20f66878aa7d3d424"
+      "sha256": "cd59cd42a313d4548e6dc197e070cc8c8149f58d7f4227e195ab1e85a70eb136"
     },
     {
       "path": "data/profiles/district_profiles.json",
@@ -46,6 +46,14 @@
     }
   ],
   "inputs": [
+    {
+      "path": "data/staged/open_buildings_ward_heights/ward_buildings_2023.json",
+      "sha256": "a89addc60489c4f611f133f23e0ac5d40fc164c73dc86185b0194f6813230fa6"
+    },
+    {
+      "path": "data/staged/copernicus_dem_ward_elevation/ward_elevation_2026.json",
+      "sha256": "5d4ba5562565f201645cebf4c19516bb32f2527e29c22d7a99be7b95d038e398"
+    },
     {
       "path": "data/delhi_wards_infra.geojson",
       "sha256": "25b5a65559ad978286eb4b37adb4e1cd28d8bce72b67ea4c372c1ab64c4419dd"
@@ -120,6 +128,7 @@
     "derived",
     "district_inherited",
     "geometry",
+    "modelled",
     "identifier"
   ],
   "cannotEstablish": [
