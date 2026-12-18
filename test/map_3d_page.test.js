@@ -160,3 +160,11 @@ test('the 3D link carries the selected ward and opens on it; the phone layout ke
   assert.match(src, /ui\.legend\.hidden = st\.sel != null && isNarrow\(\)/);
   assert.match(css, /\.m3-card:not\(\.tour-card\) \{ top: auto; bottom: 12px; max-height: 58%; \}/);
 });
+
+test('the ward card shows building cover as a percentage, heights in metres, and the satellite-estimate caveat', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'assets', 'page-3d.js'), 'utf8').replace(/\r\n/g, '\n');
+  assert.match(src, /key === 'builtShare'\) return .*'%'/);
+  assert.match(src, /' m'/);
+  assert.match(src, /satellite estimates, not a survey/);
+  assert.ok(src.includes("fmtM(v, x)") && src.includes("fmtM(p._v, m)"));
+});

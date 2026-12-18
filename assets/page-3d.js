@@ -45,6 +45,13 @@
 
   function theme() { return D.theme(); }
   function json(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
+  // building cover is stored as a fraction; heights get their unit, so a card row never shows a bare 0.66
+  var fmtM = function (v, m) {
+    if (v == null) return 'No figure';
+    if (m.key === 'builtShare') return (Math.round(v * 1000) / 10).toLocaleString('en-IN') + '%';
+    if (m.key === 'meanBuildingHeightM' || m.key === 'elevMeanM') return (Math.round(v * 10) / 10).toLocaleString('en-IN') + ' m';
+    return fmt(v);
+  };
   var fmt = function (v) { return v == null ? 'No figure' : (Math.round(v * 100) / 100).toLocaleString('en-IN'); };
 
   // ---------- panel ----------
@@ -204,7 +211,7 @@
     var f = wards.features[id], p = f.properties, m = METRICS[st.metric];
     D.clear(ui.hover).appendChild(h('b', null, p.Ward_Name));
     ui.hover.appendChild(h('span', { style: 'opacity:.8' }, (p.assignedDistrict || 'Unassigned') + ' district'));
-    ui.hover.appendChild(h('span', null, m.label + ': ' + (p._v == null ? 'no comparable figure' : fmt(p._v))));
+    ui.hover.appendChild(h('span', null, m.label + ': ' + (p._v == null ? 'no comparable figure' : fmtM(p._v, m))));
     ui.hover.appendChild(h('span', { style: 'opacity:.7;font-size:12px' }, 'Click for details'));
     ui.hover.style.left = (x + 14) + 'px'; ui.hover.style.top = (y + 14) + 'px'; ui.hover.hidden = false;
   }
@@ -215,7 +222,7 @@
     var rows = METRICS.map(function (x, i) {
       var v = valueOf(f, x), rank = '';
       if (v > 0) { var hi = 0, tot = 0; wards.features.forEach(function (g) { var u = valueOf(g, x); if (u > 0) { tot++; if (u > v) hi++; } }); rank = '#' + (hi + 1) + ' of ' + tot; }
-      return h('div', { class: 'r' + (i === st.metric ? ' on' : '') }, h('span', null, x.label + (x.kind === 'year' ? ' (' + st.year + ')' : '')), h('span', null, h('span', { class: 'v' }, fmt(v)), ' ', h('small', null, rank)));
+      return h('div', { class: 'r' + (i === st.metric ? ' on' : '') }, h('span', null, x.label + (x.kind === 'year' ? ' (' + st.year + ')' : '')), h('span', null, h('span', { class: 'v' }, fmtM(v, x)), ' ', h('small', null, rank)));
     });
     var hin = p.highInjuryNetwork === true || p.highInjuryNetwork === 'true';
     ui.detail = h('div', { class: 'm3-card', role: 'region', 'aria-label': 'Selected ward' },
@@ -223,7 +230,7 @@
         h('button', { type: 'button', class: 'x', 'aria-label': 'Close ward details', onclick: function () { selectWard(null); } }, '×')),
       hin ? h('span', { class: 'hin' }, 'High-injury network #' + p.highInjuryNetworkRank) : null,
       h('div', null, rows),
-      h('span', { class: 'src' }, 'Rank is among wards with a value above zero. Crime figures are district-level, not ward-level.'),
+      h('span', { class: 'src' }, 'Rank is among wards with a value above zero. Crime figures are district-level, not ward-level. Building and ground heights are satellite estimates, not a survey; ground height includes buildings and trees.'),
       p.Ward_No != null ? h('a', { href: 'planning.html' + D.hashOf({ layer: 'zfatal', ward: String(p.Ward_No) }), style: 'font-size:14px' }, 'Why this place? Open in Planning mode') : null,
       p.assignedDistrict ? h('a', { href: 'explore.html' + D.hashOf({ topic: 'crime', metric: 'theft', year: 2024, district: p.assignedDistrict }), style: 'font-size:14px' }, 'See ' + p.assignedDistrict + ' district in Explore') : null);
     overlays.appendChild(ui.detail);
