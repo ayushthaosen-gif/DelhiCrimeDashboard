@@ -31,6 +31,10 @@ const UNCERTAINTY = {
     label: 'Boundary, not official',
     meaning: 'From the legacy 290-ward boundary file (DataMeet, before the 2022 delimitation). It is not an official or current boundary.'
   },
+  modelled: {
+    label: 'Estimated from satellite images',
+    meaning: 'A model estimate from satellite images or a surface model, not a survey. Heights are above the ground, small or low buildings can be missed, and the ground-height model includes buildings and trees.'
+  },
   identifier: { label: 'Identifier', meaning: 'A name or number used to identify the row.' }
 };
 
@@ -45,6 +49,7 @@ const GENERAL_CANNOT_ESTABLISH = [
 ];
 
 const BY_CLASS_CANNOT = {
+  modelled: 'The height of any one building: ward figures are averages of satellite estimates, not a survey.',
   approximate_position: 'Where exactly crashes happened, or that a crash-prone zone lies inside this ward rather than next to it.',
   mapped_osm: 'How much of the facility actually exists on the ground.',
   district_inherited: 'Whether this ward is better or worse than its neighbours in the same district.',
@@ -96,6 +101,10 @@ function build(ctx) {
     field('industrial_pct', 'Industrial land cover', '% of mapped area', 'land_use', 'mapped_osm', 'OpenStreetMap land use clipped to the ward', String(osm), 'Not applicable.'),
     field('institutional_pct', 'Institutional land cover', '% of mapped area', 'land_use', 'mapped_osm', 'OpenStreetMap land use clipped to the ward', String(osm), 'Not applicable.'),
     field('green_open_pct', 'Green and open land cover', '% of mapped area', 'land_use', 'mapped_osm', 'OpenStreetMap land use clipped to the ward', String(osm), 'Not applicable.'),
+    field('building_height_m', 'Average building height', 'm above ground', 'built_form', 'modelled', 'Google Open Buildings 2.5D Temporal (2023), clipped to the ward', '2023', 'Not applicable.'),
+    field('building_cover_pct', 'Ground covered by buildings', '% of ward area', 'built_form', 'modelled', 'Google Open Buildings 2.5D Temporal (2023), clipped to the ward', '2023', 'Not applicable.'),
+    field('building_volume_million_m3_per_km2', 'Building volume', 'million m³ per km²', 'built_form', 'modelled', 'Google Open Buildings 2.5D Temporal (2023), clipped to the ward: footprint times height', '2023', 'Not applicable.'),
+    field('ground_height_m', 'Average ground height above sea level', 'm', 'built_form', 'modelled', 'Copernicus DEM GLO-30 (30 m surface model, includes buildings and trees), clipped to the ward', '2026 read of the 2022 tiles', 'Not applicable.'),
     field('landuse_mapped_pct', 'Share of the ward with any land use mapped', '% of ward area', 'coverage', 'mapped_osm', 'OpenStreetMap land use clipped to the ward', String(osm), 'Not applicable. A low value means the land-use shares describe little of the ward.'),
     field('low_landuse_coverage', 'Land use mapped for under a quarter of the ward', 'yes/no', 'coverage', 'derived', 'landuse_mapped_pct below 25', String(osm), 'Not applicable. The land-use shares then describe only a small part of the ward; treat other OpenStreetMap counts with the same caution.'),
     field('no_mapped_infrastructure', 'No bus stop, signal, crossing, hospital or footway mapped', 'yes/no', 'coverage', 'derived', 'All of those counts are zero', String(osm), 'Not applicable. Most likely an unmapped ward.'),

@@ -31,6 +31,10 @@
       "label": "Boundary, not official",
       "meaning": "From the legacy 290-ward boundary file (DataMeet, before the 2022 delimitation). It is not an official or current boundary."
     },
+    "modelled": {
+      "label": "Estimated from satellite images",
+      "meaning": "A model estimate from satellite images or a surface model, not a survey. Heights are above the ground, small or low buildings can be missed, and the ground-height model includes buildings and trees."
+    },
     "identifier": {
       "label": "Identifier",
       "meaning": "A name or number used to identify the row."
@@ -47,6 +51,7 @@
       "Who is responsible for a location, or what should be built there. Field verification is needed before any intervention."
     ],
     "byClass": {
+      "modelled": "The height of any one building: ward figures are averages of satellite estimates, not a survey.",
       "approximate_position": "Where exactly crashes happened, or that a crash-prone zone lies inside this ward rather than next to it.",
       "mapped_osm": "How much of the facility actually exists on the ground.",
       "district_inherited": "Whether this ward is better or worse than its neighbours in the same district.",
@@ -433,6 +438,46 @@
       "uncertainty": "mapped_osm",
       "source": "OpenStreetMap land use clipped to the ward",
       "dataYear": "2026-08",
+      "blankMeans": "Not applicable."
+    },
+    {
+      "id": "building_height_m",
+      "label": "Average building height",
+      "unit": "m above ground",
+      "group": "built_form",
+      "uncertainty": "modelled",
+      "source": "Google Open Buildings 2.5D Temporal (2023), clipped to the ward",
+      "dataYear": "2023",
+      "blankMeans": "Not applicable."
+    },
+    {
+      "id": "building_cover_pct",
+      "label": "Ground covered by buildings",
+      "unit": "% of ward area",
+      "group": "built_form",
+      "uncertainty": "modelled",
+      "source": "Google Open Buildings 2.5D Temporal (2023), clipped to the ward",
+      "dataYear": "2023",
+      "blankMeans": "Not applicable."
+    },
+    {
+      "id": "building_volume_million_m3_per_km2",
+      "label": "Building volume",
+      "unit": "million m³ per km²",
+      "group": "built_form",
+      "uncertainty": "modelled",
+      "source": "Google Open Buildings 2.5D Temporal (2023), clipped to the ward: footprint times height",
+      "dataYear": "2023",
+      "blankMeans": "Not applicable."
+    },
+    {
+      "id": "ground_height_m",
+      "label": "Average ground height above sea level",
+      "unit": "m",
+      "group": "built_form",
+      "uncertainty": "modelled",
+      "source": "Copernicus DEM GLO-30 (30 m surface model, includes buildings and trees), clipped to the ward",
+      "dataYear": "2026 read of the 2022 tiles",
       "blankMeans": "Not applicable."
     },
     {

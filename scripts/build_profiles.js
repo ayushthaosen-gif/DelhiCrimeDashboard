@@ -94,6 +94,9 @@ const osmSnapshot = (status.series.find(s => s.id === 'osm_infrastructure') || {
 const dataVersion = status.updated;
 const schema = profileSchema.build({ osmSnapshot });
 
+const buildings = {}; read('data/staged/open_buildings_ward_heights/ward_buildings_2023.json').wards.forEach(w => { buildings[w.Ward_No] = w; });
+const elevation = {}; read('data/staged/copernicus_dem_ward_elevation/ward_elevation_2026.json').rows.forEach(w => { elevation[w.ward_no] = w; });
+
 const wardIndex = indexPolygons(wardsGeo.features);
 const countPoints = (list, lngI, latI) => {
   const c = new Array(wardsGeo.features.length).fill(0);
@@ -159,6 +162,10 @@ const wardRows = wardsGeo.features.map((f, i) => {
   row.official_liquor_vends = p.officialLiquorVends == null ? null : p.officialLiquorVends;
   row.residential_pct = lu ? num(+lu.residential_pct, 1) : null; row.commercial_pct = lu ? num(+lu.commercial_pct, 1) : null; row.industrial_pct = lu ? num(+lu.industrial_pct, 1) : null;
   row.institutional_pct = lu ? num(+lu.institutional_pct, 1) : null; row.green_open_pct = lu ? num(+lu.green_open_pct, 1) : null;
+  const bld = buildings[row.ward_no], elv = elevation[row.ward_no];
+  if (!bld || !elv) throw new Error('no building or elevation row for ward ' + row.ward_no);
+  row.building_height_m = bld.meanBuildingHeightM; row.building_cover_pct = num(bld.builtShare * 100, 1);
+  row.building_volume_million_m3_per_km2 = num(bld.volumeMillionM3 / bld.cellsKm2, 2); row.ground_height_m = elv.mean_m;
   row.landuse_mapped_pct = lu ? num(+lu.mapped_pct, 1) : null;
   row.low_landuse_coverage = lu ? +lu.mapped_pct < 25 : null;
   row.no_mapped_infrastructure = row.bus_stops + row.traffic_signals + row.pedestrian_crossings + row.hospitals === 0 && row.footway_km === 0;
@@ -236,7 +243,7 @@ out['district_profiles.geojson'] = JSON.stringify({
 fs.mkdirSync(OUT, { recursive: true });
 Object.keys(out).forEach(f => fs.writeFileSync(OUT + f, out[f], 'utf8'));
 
-const inputs = ['data/delhi_wards_infra.geojson', 'data/dashboard_final.json', 'data/dashboard_boundaries_simplified.geojson', 'data/poi_markers_latlng.json', 'data/poi_markers_infra_extras.json', 'data/police_markers_latlng.json',
+const inputs = ['data/staged/open_buildings_ward_heights/ward_buildings_2023.json', 'data/staged/copernicus_dem_ward_elevation/ward_elevation_2026.json', 'data/delhi_wards_infra.geojson', 'data/dashboard_final.json', 'data/dashboard_boundaries_simplified.geojson', 'data/poi_markers_latlng.json', 'data/poi_markers_infra_extras.json', 'data/police_markers_latlng.json',
   'data/delhi_pedestrian_overpasses_osm.geojson', 'data/delhi_crash_prone_zones_2024_all_named_approx.geojson', 'data/derived/crash_zone_sidewalks_2024.json', 'data/derived/metro_gates_official_2024.json', 'data/source/osm_footways_delhi_raw.json', 'data/delhi_footway_coverage.json',
   'data/landuse_by_ward.csv', 'data/continuity.json', 'data/series_status.json', 'data/geography_registry.json'];
 const manifest = {

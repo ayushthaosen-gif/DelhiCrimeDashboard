@@ -1,3 +1,9 @@
+## [2026-12-18] - Claude (Anthropic) - Building height and ground height in the ward profiles
+
+- Ward profiles (json, csv, geojson, schema) gain four columns in a new group "built_form": average building height (m), ground covered by buildings (% of ward), building volume (million m³ per km²) and average ground height above sea level (m). They come from the staged Open Buildings and Copernicus files, under a new uncertainty class "Estimated from satellite images" (not a survey; low or small buildings can be missed; the ground model includes buildings and trees). A ward with no row in either file stops the build.
+- "Why this place?" now ends the land-use paragraph with the building and ground figures, and lists their sources and the new uncertainty class.
+- Test: a profile-agreement test in `test/ward_buildings.test.js`.
+
 ## [2026-12-18] - Claude (Anthropic) - Ward building heights and ground height in the 3D map
 
 - New staged data `data/staged/open_buildings_ward_heights/`: per legacy ward, building cover, average building height and building volume from Google Open Buildings 2.5D Temporal (2023). Made by `scripts/derive_ward_buildings.py` from 27 tiles (17.3 GB, each with address, size and SHA-256 in the file; the tiles were deleted after reading). Covers 98 to 100 percent of every ward's area; the wards add up to about 1,488 km². Heights are satellite estimates above the ground, not a survey. CC BY 4.0, credit Google Research.
