@@ -140,3 +140,16 @@ test('the Planning page: shared shell, six pages in the nav, scripts in order, l
   assert.ok(src.includes('--pl-sticky-top') && src.includes('syncStickyTop'), 'the sticky offset follows the real toolbar height');
   assert.ok(files['explore.html'].includes('assets/profiles-data.js') && files['explore.html'].includes('assets/why.js'));
 });
+
+test('Planning mode usability: a ward pick reaches the detail on narrow screens, bad searches say so, links reset missing parts, Back works, the list can show every ward', () => {
+  const src = read('assets/page-planning.js'), css = read('assets/site.css');
+  assert.match(src, /function pick\(no\)[\s\S]*max-width: 1139px[\s\S]*\.focus\([\s\S]*scrollIntoView/, 'a ward pick scrolls to and focuses the detail on narrow screens');
+  assert.ok(!/setCustomValidity/.test(src), 'no silent validity message');
+  assert.match(src, /No ward matches/, 'a failed search is shown in words');
+  assert.match(src, /st\.sel = p\.ward && byNo\[p\.ward\] \? p\.ward : null;/, 'a link without a ward clears the selection');
+  assert.match(src, /st\.zones = p\.zones === '1';/, 'a link without zones turns them off');
+  assert.match(src, /history\[push \? 'pushState' : 'replaceState'\]/, 'choosing a ward adds a history entry');
+  assert.match(src, /st\.all \? rk\.rows : rk\.rows\.slice\(0, 15\)/, 'the list can show every ward');
+  assert.match(src, /id: 'plMap'/);
+  assert.match(css, /\.pl-backmap/);
+});
