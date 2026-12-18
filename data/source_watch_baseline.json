@@ -1,0 +1,35 @@
+{
+  "ncrb_traffic_tables_2023": {
+    "table1A_pdf_links": 0
+  },
+  "ncrb_traffic_tables_2024": {
+    "table1A_pdf_links": 0
+  },
+  "ncrb_traffic_tables_2025": {
+    "table1A_pdf_links": 0
+  },
+  "copernicus_Copernicus_DSM_COG_10_N28_00_E076_00_DEM": {
+    "lastModified": "Mon, 09 May 2022 14:13:11 GMT",
+    "bytes": "40529701"
+  },
+  "copernicus_Copernicus_DSM_COG_10_N28_00_E077_00_DEM": {
+    "lastModified": "Mon, 09 May 2022 14:13:11 GMT",
+    "bytes": "41680243"
+  },
+  "open_buildings_delhi_manifests": {
+    "years": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023"
+    ]
+  },
+  "morth_road_accidents_2024_file": {
+    "lastModified": "Thu, 11 Jun 2026 11:34:36 GMT",
+    "bytes": "21376701"
+  }
+}

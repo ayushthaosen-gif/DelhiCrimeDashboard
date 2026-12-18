@@ -1,3 +1,11 @@
+## [2026-12-18] - Claude (Anthropic) - 3D map fixes, an extra source watch, and ward elevation
+
+- 3D map: the link and address bar now carry the selected ward (`&w=`) and opening such a link flies to it; on phones the ward card sits at the bottom of the map and the legend hides while a ward is open.
+- New weekly workflow `extra-source-watch.yml` (script `scripts/watch_extra_sources.mjs`, baseline `data/source_watch_baseline.json`): watches NCRB traffic tables for 2023 to 2025, the two Copernicus elevation tiles, the Open Buildings height manifests for Delhi's zone and the Ministry report file. It only reports; an unreachable source is not reported as a change. The Ministry's yearly report page cannot be read by a script, so it is a hand check each June.
+- New staged data `data/staged/copernicus_dem_ward_elevation/`: lowest, average and highest ground height per legacy ward from the Copernicus GLO-30 tiles (tile URLs, sizes and SHA-256 recorded). Not yet in the ward profiles or the 3D map.
+- Not downloaded: Open Buildings 2.5D Temporal (about 40 tiles of 50 MB per year for Delhi) and GHSL GHS-BUILT-H (the JRC server did not answer).
+- Tests: `test/extra_source_watch.test.js`, `test/ward_elevation.test.js`, and a 3D link test in `test/map_3d_page.test.js`.
+
 ## [2026-12-18] - Claude (Anthropic) - Road safety: national-highway figures for 2021 to 2024 (Ministry of Road Transport and Highways)
 
 - New staged data `data/staged/morth_ra2024_delhi/`: Delhi's row of Annexures 9 to 12 of *Road Accidents in India 2024* (national-highway crashes, deaths, injured, fatal crashes, 2021 to 2024), with URL, size and SHA-256. The annexures are scanned images, so each row was read from the page image.

@@ -469,6 +469,14 @@
       "bytes": 19408
     },
     {
+      "file": "data/source_watch_baseline.json",
+      "datasetId": "source_watch_baseline",
+      "provenanceStatus": "derived-or-compiled-production-file",
+      "documentation": "See the yearly manifests, dashboard footer, data/README.md, and generating script before reuse.",
+      "sha256": "8be90e29bfbe39da67b0135b274715642e6ce8e8e83bde5c74b9051170966283",
+      "bytes": 772
+    },
+    {
       "file": "data/streetlight_grid.json",
       "datasetId": "streetlights_underpasses",
       "provenanceStatus": "source-described-above",

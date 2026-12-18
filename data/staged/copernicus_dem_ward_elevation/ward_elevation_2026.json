@@ -1,0 +1,2635 @@
+{
+ "source": {
+  "dataset": "Copernicus DEM GLO-30 (COP-DEM GLO-30), 30 m",
+  "tiles": [
+   {
+    "file": "Copernicus_DSM_COG_10_N28_00_E076_00_DEM.tif",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_E076_00_DEM/Copernicus_DSM_COG_10_N28_00_E076_00_DEM.tif",
+    "bytes": 40529701,
+    "sha256": "827adf975ce68fea8ac5f53844284e7441dac0d74b8b780237ed530bb1e9fde5"
+   },
+   {
+    "file": "Copernicus_DSM_COG_10_N28_00_E077_00_DEM.tif",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_E077_00_DEM/Copernicus_DSM_COG_10_N28_00_E077_00_DEM.tif",
+    "bytes": 41680243,
+    "sha256": "a8e69d432869bf85a63b7cfcaa61b5a770c7705125b3cfde9b892d65dfed98b4"
+   }
+  ],
+  "licence": "Free for any use with the Copernicus attribution: Contains modified Copernicus data. Check the current licence before redistributing the tiles.",
+  "read_on": "2026-12-18"
+ },
+ "wards": "legacy 290 wards, data/delhi_wards_infra.geojson",
+ "measure": "metres above the EGM2008 geoid; a surface model that includes buildings and trees",
+ "rows": [
+  {
+   "ward_no": "CANT_1",
+   "ward_name": "DELHI CANTT CHARGE 1",
+   "cells": 1527,
+   "min_m": 216.9,
+   "mean_m": 225.0,
+   "max_m": 237.1,
+   "relief_m": 20.2
+  },
+  {
+   "ward_no": "CANT_2",
+   "ward_name": "DELHI CANTT CHARGE 2",
+   "cells": 10471,
+   "min_m": 216.5,
+   "mean_m": 232.8,
+   "max_m": 258.7,
+   "relief_m": 42.1
+  },
+  {
+   "ward_no": "CANT_4",
+   "ward_name": "DELHI CANTT CHARGE 4",
+   "cells": 10015,
+   "min_m": 226.3,
+   "mean_m": 251.8,
+   "max_m": 283.1,
+   "relief_m": 56.8
+  },
+  {
+   "ward_no": "CANT_5",
+   "ward_name": "DELHI CANTT CHARGE 5",
+   "cells": 4176,
+   "min_m": 227.0,
+   "mean_m": 237.7,
+   "max_m": 249.9,
+   "relief_m": 23.0
+  },
+  {
+   "ward_no": "CANT_6",
+   "ward_name": "DELHI CANTT CHARGE 6",
+   "cells": 18230,
+   "min_m": 212.8,
+   "mean_m": 227.9,
+   "max_m": 251.6,
+   "relief_m": 38.8
+  },
+  {
+   "ward_no": "CANT_7",
+   "ward_name": "DELHI CANTT CHARGE 7",
+   "cells": 4645,
+   "min_m": 215.6,
+   "mean_m": 221.6,
+   "max_m": 232.0,
+   "relief_m": 16.4
+  },
+  {
+   "ward_no": "CANT_8",
+   "ward_name": "DELHI CANTT CHARGE 8",
+   "cells": 2096,
+   "min_m": 215.4,
+   "mean_m": 226.2,
+   "max_m": 237.4,
+   "relief_m": 21.9
+  },
+  {
+   "ward_no": "CANT_3",
+   "ward_name": "DELHI CANTT CHARGE 3",
+   "cells": 6071,
+   "min_m": 221.5,
+   "mean_m": 237.5,
+   "max_m": 256.4,
+   "relief_m": 34.9
+  },
+  {
+   "ward_no": "NDMC_1",
+   "ward_name": "NDMC CHARGE 1",
+   "cells": 4718,
+   "min_m": 205.9,
+   "mean_m": 216.1,
+   "max_m": 239.5,
+   "relief_m": 33.6
+  },
+  {
+   "ward_no": "NDMC_2",
+   "ward_name": "NDMC CHARGE 2",
+   "cells": 2200,
+   "min_m": 208.0,
+   "mean_m": 220.8,
+   "max_m": 232.6,
+   "relief_m": 24.7
+  },
+  {
+   "ward_no": "NDMC_3",
+   "ward_name": "NDMC CHARGE 3",
+   "cells": 10736,
+   "min_m": 216.7,
+   "mean_m": 237.5,
+   "max_m": 263.1,
+   "relief_m": 46.5
+  },
+  {
+   "ward_no": "NDMC_4",
+   "ward_name": "NDMC CHARGE 4",
+   "cells": 5234,
+   "min_m": 202.0,
+   "mean_m": 218.6,
+   "max_m": 240.3,
+   "relief_m": 38.4
+  },
+  {
+   "ward_no": "NDMC_5",
+   "ward_name": "NDMC CHARGE 5",
+   "cells": 9508,
+   "min_m": 206.7,
+   "mean_m": 216.1,
+   "max_m": 231.0,
+   "relief_m": 24.4
+  },
+  {
+   "ward_no": "NDMC_7",
+   "ward_name": "NDMC CHARGE 7",
+   "cells": 3614,
+   "min_m": 209.1,
+   "mean_m": 220.2,
+   "max_m": 236.9,
+   "relief_m": 27.7
+  },
+  {
+   "ward_no": "NDMC_8",
+   "ward_name": "NDMC CHARGE 8",
+   "cells": 1298,
+   "min_m": 217.1,
+   "mean_m": 223.8,
+   "max_m": 232.0,
+   "relief_m": 14.9
+  },
+  {
+   "ward_no": "NDMC_9",
+   "ward_name": "NDMC CHARGE 9",
+   "cells": 13159,
+   "min_m": 210.8,
+   "mean_m": 228.7,
+   "max_m": 255.3,
+   "relief_m": 44.6
+  },
+  {
+   "ward_no": "NDMC_6",
+   "ward_name": "NDMC CHARGE 6",
+   "cells": 1623,
+   "min_m": 201.7,
+   "mean_m": 215.6,
+   "max_m": 225.3,
+   "relief_m": 23.6
+  },
+  {
+   "ward_no": "80",
+   "ward_name": "CHANDNI CHOWK",
+   "cells": 3130,
+   "min_m": 204.4,
+   "mean_m": 218.5,
+   "max_m": 233.5,
+   "relief_m": 29.1
+  },
+  {
+   "ward_no": "81",
+   "ward_name": "MINTO ROAD",
+   "cells": 3014,
+   "min_m": 198.3,
+   "mean_m": 217.2,
+   "max_m": 228.4,
+   "relief_m": 30.1
+  },
+  {
+   "ward_no": "82",
+   "ward_name": "KUCHA PANDIT",
+   "cells": 406,
+   "min_m": 216.2,
+   "mean_m": 225.5,
+   "max_m": 231.5,
+   "relief_m": 15.2
+  },
+  {
+   "ward_no": "83",
+   "ward_name": "BAZAR SITARAM",
+   "cells": 426,
+   "min_m": 216.0,
+   "mean_m": 227.8,
+   "max_m": 241.9,
+   "relief_m": 25.9
+  },
+  {
+   "ward_no": "85",
+   "ward_name": "IDGAH ROAD",
+   "cells": 927,
+   "min_m": 215.8,
+   "mean_m": 225.8,
+   "max_m": 245.9,
+   "relief_m": 30.1
+  },
+  {
+   "ward_no": "108",
+   "ward_name": "KHYALA",
+   "cells": 1699,
+   "min_m": 207.5,
+   "mean_m": 218.9,
+   "max_m": 225.8,
+   "relief_m": 18.3
+  },
+  {
+   "ward_no": "109",
+   "ward_name": "JANAK PURI NORTH",
+   "cells": 3507,
+   "min_m": 211.9,
+   "mean_m": 219.7,
+   "max_m": 231.1,
+   "relief_m": 19.2
+  },
+  {
+   "ward_no": "11",
+   "ward_name": "MUKHERJEE NAGAR",
+   "cells": 3100,
+   "min_m": 202.6,
+   "mean_m": 211.6,
+   "max_m": 225.9,
+   "relief_m": 23.2
+  },
+  {
+   "ward_no": "117",
+   "ward_name": "JANAK PURI WEST",
+   "cells": 2722,
+   "min_m": 210.6,
+   "mean_m": 218.9,
+   "max_m": 229.2,
+   "relief_m": 18.6
+  },
+  {
+   "ward_no": "118",
+   "ward_name": "JANAK PURI SOUTH",
+   "cells": 2597,
+   "min_m": 209.0,
+   "mean_m": 218.2,
+   "max_m": 230.1,
+   "relief_m": 21.1
+  },
+  {
+   "ward_no": "119",
+   "ward_name": "MILAP NAGAR",
+   "cells": 1787,
+   "min_m": 213.1,
+   "mean_m": 220.4,
+   "max_m": 229.1,
+   "relief_m": 16.0
+  },
+  {
+   "ward_no": "120",
+   "ward_name": "SITA PURI",
+   "cells": 936,
+   "min_m": 211.8,
+   "mean_m": 219.0,
+   "max_m": 225.0,
+   "relief_m": 13.2
+  },
+  {
+   "ward_no": "133",
+   "ward_name": "CHHAWLA",
+   "cells": 93062,
+   "min_m": 203.8,
+   "mean_m": 211.8,
+   "max_m": 222.1,
+   "relief_m": 18.3
+  },
+  {
+   "ward_no": "134",
+   "ward_name": "NANGLI SAKRAVATI",
+   "cells": 26383,
+   "min_m": 205.4,
+   "mean_m": 212.6,
+   "max_m": 225.3,
+   "relief_m": 19.8
+  },
+  {
+   "ward_no": "135",
+   "ward_name": "KAKRAULA",
+   "cells": 11697,
+   "min_m": 203.9,
+   "mean_m": 214.2,
+   "max_m": 227.3,
+   "relief_m": 23.5
+  },
+  {
+   "ward_no": "140",
+   "ward_name": "KHERA",
+   "cells": 92110,
+   "min_m": 205.3,
+   "mean_m": 212.5,
+   "max_m": 223.9,
+   "relief_m": 18.6
+  },
+  {
+   "ward_no": "241",
+   "ward_name": "DILSHAD GARDEN",
+   "cells": 2573,
+   "min_m": 201.2,
+   "mean_m": 209.1,
+   "max_m": 221.7,
+   "relief_m": 20.5
+  },
+  {
+   "ward_no": "242",
+   "ward_name": "NEW SEEMA PURI",
+   "cells": 1156,
+   "min_m": 200.9,
+   "mean_m": 208.8,
+   "max_m": 218.4,
+   "relief_m": 17.5
+  },
+  {
+   "ward_no": "243",
+   "ward_name": "NAND NAGRI",
+   "cells": 735,
+   "min_m": 204.3,
+   "mean_m": 209.4,
+   "max_m": 214.2,
+   "relief_m": 9.9
+  },
+  {
+   "ward_no": "244",
+   "ward_name": "SUNDER NAGARI",
+   "cells": 1259,
+   "min_m": 202.4,
+   "mean_m": 208.8,
+   "max_m": 216.8,
+   "relief_m": 14.4
+  },
+  {
+   "ward_no": "245",
+   "ward_name": "DURGA PURI",
+   "cells": 1087,
+   "min_m": 205.6,
+   "mean_m": 211.9,
+   "max_m": 215.9,
+   "relief_m": 10.3
+  },
+  {
+   "ward_no": "246",
+   "ward_name": "ASHOK NAGAR",
+   "cells": 1131,
+   "min_m": 204.3,
+   "mean_m": 210.6,
+   "max_m": 215.2,
+   "relief_m": 11.0
+  },
+  {
+   "ward_no": "247",
+   "ward_name": "RAM NAGAR (247)",
+   "cells": 1957,
+   "min_m": 201.4,
+   "mean_m": 210.7,
+   "max_m": 219.6,
+   "relief_m": 18.2
+  },
+  {
+   "ward_no": "248",
+   "ward_name": "WELCOME COLONY",
+   "cells": 1447,
+   "min_m": 201.4,
+   "mean_m": 211.1,
+   "max_m": 219.0,
+   "relief_m": 17.6
+  },
+  {
+   "ward_no": "249",
+   "ward_name": "CHAUHAN BANGER",
+   "cells": 704,
+   "min_m": 204.2,
+   "mean_m": 214.4,
+   "max_m": 220.1,
+   "relief_m": 15.9
+  },
+  {
+   "ward_no": "250",
+   "ward_name": "ZAFFRABAD",
+   "cells": 485,
+   "min_m": 204.2,
+   "mean_m": 211.3,
+   "max_m": 217.3,
+   "relief_m": 13.0
+  },
+  {
+   "ward_no": "252",
+   "ward_name": "MAUJPUR",
+   "cells": 897,
+   "min_m": 203.5,
+   "mean_m": 212.8,
+   "max_m": 217.7,
+   "relief_m": 14.2
+  },
+  {
+   "ward_no": "255",
+   "ward_name": "GHONDA",
+   "cells": 936,
+   "min_m": 206.6,
+   "mean_m": 212.3,
+   "max_m": 216.8,
+   "relief_m": 10.2
+  },
+  {
+   "ward_no": "256",
+   "ward_name": "YAMUNA VIHAR",
+   "cells": 1591,
+   "min_m": 202.7,
+   "mean_m": 211.7,
+   "max_m": 217.7,
+   "relief_m": 15.0
+  },
+  {
+   "ward_no": "257",
+   "ward_name": "SUBHASH MOHALLA",
+   "cells": 685,
+   "min_m": 205.9,
+   "mean_m": 213.0,
+   "max_m": 217.1,
+   "relief_m": 11.2
+  },
+  {
+   "ward_no": "258",
+   "ward_name": "KARDAM PURI",
+   "cells": 1760,
+   "min_m": 201.4,
+   "mean_m": 210.5,
+   "max_m": 219.3,
+   "relief_m": 17.9
+  },
+  {
+   "ward_no": "259",
+   "ward_name": "JANTA COLONY",
+   "cells": 730,
+   "min_m": 203.6,
+   "mean_m": 210.7,
+   "max_m": 216.1,
+   "relief_m": 12.5
+  },
+  {
+   "ward_no": "260",
+   "ward_name": "BABAR PUR",
+   "cells": 851,
+   "min_m": 203.9,
+   "mean_m": 212.1,
+   "max_m": 216.6,
+   "relief_m": 12.7
+  },
+  {
+   "ward_no": "261",
+   "ward_name": "JIWANPUR",
+   "cells": 1975,
+   "min_m": 203.5,
+   "mean_m": 210.1,
+   "max_m": 215.7,
+   "relief_m": 12.2
+  },
+  {
+   "ward_no": "262",
+   "ward_name": "GOKALPUR",
+   "cells": 1415,
+   "min_m": 204.5,
+   "mean_m": 211.0,
+   "max_m": 215.8,
+   "relief_m": 11.3
+  },
+  {
+   "ward_no": "263",
+   "ward_name": "SABOLI",
+   "cells": 2199,
+   "min_m": 204.2,
+   "mean_m": 212.4,
+   "max_m": 220.5,
+   "relief_m": 16.3
+  },
+  {
+   "ward_no": "264",
+   "ward_name": "HARSH VIHAR",
+   "cells": 3039,
+   "min_m": 198.1,
+   "mean_m": 210.5,
+   "max_m": 222.4,
+   "relief_m": 24.4
+  },
+  {
+   "ward_no": "265",
+   "ward_name": "SHIV VIHAR",
+   "cells": 2079,
+   "min_m": 205.3,
+   "mean_m": 209.8,
+   "max_m": 214.7,
+   "relief_m": 9.4
+  },
+  {
+   "ward_no": "266",
+   "ward_name": "KARAWAL NAGAR EAST",
+   "cells": 1499,
+   "min_m": 206.3,
+   "mean_m": 211.8,
+   "max_m": 216.3,
+   "relief_m": 9.9
+  },
+  {
+   "ward_no": "268",
+   "ward_name": "MUSTAFABAD",
+   "cells": 1541,
+   "min_m": 206.0,
+   "mean_m": 212.3,
+   "max_m": 216.6,
+   "relief_m": 10.6
+  },
+  {
+   "ward_no": "269",
+   "ward_name": "KHAJOORI KHAS",
+   "cells": 1347,
+   "min_m": 204.9,
+   "mean_m": 211.6,
+   "max_m": 216.9,
+   "relief_m": 12.0
+  },
+  {
+   "ward_no": "271",
+   "ward_name": "KARAWAL NAGAR WEST",
+   "cells": 2493,
+   "min_m": 204.0,
+   "mean_m": 211.2,
+   "max_m": 215.9,
+   "relief_m": 11.9
+  },
+  {
+   "ward_no": "272",
+   "ward_name": "SONIA VIHAR",
+   "cells": 8110,
+   "min_m": 198.3,
+   "mean_m": 209.0,
+   "max_m": 223.6,
+   "relief_m": 25.2
+  },
+  {
+   "ward_no": "154",
+   "ward_name": "NIZAMUDDIN",
+   "cells": 8835,
+   "min_m": 196.4,
+   "mean_m": 210.0,
+   "max_m": 227.0,
+   "relief_m": 30.6
+  },
+  {
+   "ward_no": "156",
+   "ward_name": "BHOGAL",
+   "cells": 1615,
+   "min_m": 198.1,
+   "mean_m": 214.1,
+   "max_m": 223.2,
+   "relief_m": 25.1
+  },
+  {
+   "ward_no": "157",
+   "ward_name": "KASTURBA NAGAR",
+   "cells": 3629,
+   "min_m": 198.9,
+   "mean_m": 212.4,
+   "max_m": 227.1,
+   "relief_m": 28.1
+  },
+  {
+   "ward_no": "160",
+   "ward_name": "AMAR COLONY",
+   "cells": 2144,
+   "min_m": 210.6,
+   "mean_m": 219.7,
+   "max_m": 231.6,
+   "relief_m": 21.1
+  },
+  {
+   "ward_no": "161",
+   "ward_name": "MALVIYA NAGAR",
+   "cells": 6632,
+   "min_m": 222.6,
+   "mean_m": 235.3,
+   "max_m": 249.8,
+   "relief_m": 27.2
+  },
+  {
+   "ward_no": "162",
+   "ward_name": "HAUZ RANI",
+   "cells": 1236,
+   "min_m": 224.2,
+   "mean_m": 233.4,
+   "max_m": 241.9,
+   "relief_m": 17.7
+  },
+  {
+   "ward_no": "159",
+   "ward_name": "ANDREWSGANJ",
+   "cells": 4050,
+   "min_m": 209.2,
+   "mean_m": 219.1,
+   "max_m": 233.6,
+   "relief_m": 24.4
+  },
+  {
+   "ward_no": "165",
+   "ward_name": "VASANT VIHAR",
+   "cells": 6852,
+   "min_m": 230.3,
+   "mean_m": 248.6,
+   "max_m": 265.7,
+   "relief_m": 35.3
+  },
+  {
+   "ward_no": "166",
+   "ward_name": "MUNIRKA",
+   "cells": 1450,
+   "min_m": 221.8,
+   "mean_m": 236.8,
+   "max_m": 263.4,
+   "relief_m": 41.7
+  },
+  {
+   "ward_no": "168",
+   "ward_name": "NANAK PURA",
+   "cells": 3830,
+   "min_m": 229.3,
+   "mean_m": 244.0,
+   "max_m": 266.5,
+   "relief_m": 37.1
+  },
+  {
+   "ward_no": "171",
+   "ward_name": "VASANTKUNJ",
+   "cells": 6809,
+   "min_m": 229.0,
+   "mean_m": 256.2,
+   "max_m": 276.7,
+   "relief_m": 47.8
+  },
+  {
+   "ward_no": "180",
+   "ward_name": "DAKSHINPURI EXT.",
+   "cells": 1680,
+   "min_m": 227.2,
+   "mean_m": 241.9,
+   "max_m": 257.1,
+   "relief_m": 29.9
+  },
+  {
+   "ward_no": "181",
+   "ward_name": "KHANPUR",
+   "cells": 4194,
+   "min_m": 225.4,
+   "mean_m": 235.0,
+   "max_m": 246.5,
+   "relief_m": 21.1
+  },
+  {
+   "ward_no": "182",
+   "ward_name": "AMBEDKAR NAGAR",
+   "cells": 592,
+   "min_m": 229.9,
+   "mean_m": 236.5,
+   "max_m": 243.7,
+   "relief_m": 13.7
+  },
+  {
+   "ward_no": "183",
+   "ward_name": "MADANGIR",
+   "cells": 593,
+   "min_m": 231.3,
+   "mean_m": 239.0,
+   "max_m": 248.1,
+   "relief_m": 16.8
+  },
+  {
+   "ward_no": "184",
+   "ward_name": "PUSHP VIHAR",
+   "cells": 2170,
+   "min_m": 207.4,
+   "mean_m": 230.5,
+   "max_m": 241.9,
+   "relief_m": 34.4
+  },
+  {
+   "ward_no": "185",
+   "ward_name": "TUGHLAKABAD EXTN",
+   "cells": 3296,
+   "min_m": 224.8,
+   "mean_m": 240.8,
+   "max_m": 257.3,
+   "relief_m": 32.6
+  },
+  {
+   "ward_no": "187",
+   "ward_name": "SANGAM VIHAR CENTRAL",
+   "cells": 2027,
+   "min_m": 241.2,
+   "mean_m": 252.5,
+   "max_m": 269.4,
+   "relief_m": 28.2
+  },
+  {
+   "ward_no": "188",
+   "ward_name": "SANGAM VIHAR EAST",
+   "cells": 5247,
+   "min_m": 223.8,
+   "mean_m": 246.1,
+   "max_m": 270.7,
+   "relief_m": 46.9
+  },
+  {
+   "ward_no": "189",
+   "ward_name": "CHIRAG DELHI",
+   "cells": 2757,
+   "min_m": 218.9,
+   "mean_m": 236.8,
+   "max_m": 257.3,
+   "relief_m": 38.4
+  },
+  {
+   "ward_no": "190",
+   "ward_name": "CHITRANJAN PARK",
+   "cells": 2725,
+   "min_m": 223.5,
+   "mean_m": 238.4,
+   "max_m": 252.3,
+   "relief_m": 28.8
+  },
+  {
+   "ward_no": "191",
+   "ward_name": "SHAPUR JAT",
+   "cells": 5238,
+   "min_m": 216.2,
+   "mean_m": 227.7,
+   "max_m": 240.1,
+   "relief_m": 23.9
+  },
+  {
+   "ward_no": "192",
+   "ward_name": "GREATER KAILASH-I",
+   "cells": 4467,
+   "min_m": 213.4,
+   "mean_m": 227.8,
+   "max_m": 254.4,
+   "relief_m": 41.0
+  },
+  {
+   "ward_no": "193",
+   "ward_name": "SRI NIWASPURI",
+   "cells": 5168,
+   "min_m": 207.9,
+   "mean_m": 216.8,
+   "max_m": 228.4,
+   "relief_m": 20.6
+  },
+  {
+   "ward_no": "194",
+   "ward_name": "EAST OF KAILASH",
+   "cells": 3315,
+   "min_m": 214.7,
+   "mean_m": 230.0,
+   "max_m": 249.8,
+   "relief_m": 35.1
+  },
+  {
+   "ward_no": "195",
+   "ward_name": "GOVIND PURI",
+   "cells": 628,
+   "min_m": 221.6,
+   "mean_m": 232.0,
+   "max_m": 244.9,
+   "relief_m": 23.3
+  },
+  {
+   "ward_no": "196",
+   "ward_name": "KALKAJI",
+   "cells": 1466,
+   "min_m": 219.3,
+   "mean_m": 232.9,
+   "max_m": 243.5,
+   "relief_m": 24.2
+  },
+  {
+   "ward_no": "197",
+   "ward_name": "TUGHLAKABAD",
+   "cells": 7854,
+   "min_m": 209.6,
+   "mean_m": 228.8,
+   "max_m": 270.9,
+   "relief_m": 61.3
+  },
+  {
+   "ward_no": "198",
+   "ward_name": "PUL PEHLAD",
+   "cells": 3543,
+   "min_m": 207.8,
+   "mean_m": 235.1,
+   "max_m": 267.0,
+   "relief_m": 59.3
+  },
+  {
+   "ward_no": "199",
+   "ward_name": "TEKHAND",
+   "cells": 4984,
+   "min_m": 201.9,
+   "mean_m": 217.3,
+   "max_m": 238.5,
+   "relief_m": 36.6
+  },
+  {
+   "ward_no": "200",
+   "ward_name": "HARKESH NAGAR",
+   "cells": 2731,
+   "min_m": 207.6,
+   "mean_m": 222.9,
+   "max_m": 241.5,
+   "relief_m": 34.0
+  },
+  {
+   "ward_no": "201",
+   "ward_name": "JAITPUR",
+   "cells": 4376,
+   "min_m": 193.0,
+   "mean_m": 206.0,
+   "max_m": 220.1,
+   "relief_m": 27.1
+  },
+  {
+   "ward_no": "202",
+   "ward_name": "MEETHEYPUR",
+   "cells": 3232,
+   "min_m": 197.7,
+   "mean_m": 203.3,
+   "max_m": 210.0,
+   "relief_m": 12.3
+  },
+  {
+   "ward_no": "203",
+   "ward_name": "BADAR PUR",
+   "cells": 2936,
+   "min_m": 196.6,
+   "mean_m": 212.9,
+   "max_m": 225.0,
+   "relief_m": 28.4
+  },
+  {
+   "ward_no": "204",
+   "ward_name": "MOLARBAND",
+   "cells": 1726,
+   "min_m": 196.2,
+   "mean_m": 206.9,
+   "max_m": 218.4,
+   "relief_m": 22.2
+  },
+  {
+   "ward_no": "206",
+   "ward_name": "OKHLA",
+   "cells": 4423,
+   "min_m": 199.3,
+   "mean_m": 211.5,
+   "max_m": 226.6,
+   "relief_m": 27.3
+  },
+  {
+   "ward_no": "84",
+   "ward_name": "TURKMAN GATE",
+   "cells": 284,
+   "min_m": 216.3,
+   "mean_m": 225.3,
+   "max_m": 231.3,
+   "relief_m": 15.0
+  },
+  {
+   "ward_no": "86",
+   "ward_name": "BALLIMARAN",
+   "cells": 629,
+   "min_m": 218.6,
+   "mean_m": 227.7,
+   "max_m": 232.0,
+   "relief_m": 13.4
+  },
+  {
+   "ward_no": "87",
+   "ward_name": "RAM NAGAR (87)",
+   "cells": 506,
+   "min_m": 216.6,
+   "mean_m": 227.5,
+   "max_m": 236.0,
+   "relief_m": 19.4
+  },
+  {
+   "ward_no": "88",
+   "ward_name": "QASABPURA",
+   "cells": 902,
+   "min_m": 224.1,
+   "mean_m": 235.4,
+   "max_m": 250.8,
+   "relief_m": 26.7
+  },
+  {
+   "ward_no": "89",
+   "ward_name": "PAHAR GANJ",
+   "cells": 1243,
+   "min_m": 217.0,
+   "mean_m": 226.4,
+   "max_m": 234.7,
+   "relief_m": 17.6
+  },
+  {
+   "ward_no": "146",
+   "ward_name": "SADH NAGAR",
+   "cells": 959,
+   "min_m": 216.2,
+   "mean_m": 222.1,
+   "max_m": 227.5,
+   "relief_m": 11.4
+  },
+  {
+   "ward_no": "150",
+   "ward_name": "PUSA",
+   "cells": 11364,
+   "min_m": 215.4,
+   "mean_m": 234.9,
+   "max_m": 265.2,
+   "relief_m": 49.8
+  },
+  {
+   "ward_no": "151",
+   "ward_name": "INDER PURI",
+   "cells": 1323,
+   "min_m": 217.3,
+   "mean_m": 229.9,
+   "max_m": 241.3,
+   "relief_m": 24.0
+  },
+  {
+   "ward_no": "152",
+   "ward_name": "NARAINA",
+   "cells": 2251,
+   "min_m": 218.1,
+   "mean_m": 229.2,
+   "max_m": 255.4,
+   "relief_m": 37.3
+  },
+  {
+   "ward_no": "173",
+   "ward_name": "DEOLI",
+   "cells": 12397,
+   "min_m": 229.8,
+   "mean_m": 252.3,
+   "max_m": 281.0,
+   "relief_m": 51.2
+  },
+  {
+   "ward_no": "174",
+   "ward_name": "CHHATARPUR",
+   "cells": 15621,
+   "min_m": 243.3,
+   "mean_m": 265.3,
+   "max_m": 292.0,
+   "relief_m": 48.7
+  },
+  {
+   "ward_no": "175",
+   "ward_name": "AYA NAGAR",
+   "cells": 38092,
+   "min_m": 244.9,
+   "mean_m": 270.3,
+   "max_m": 309.4,
+   "relief_m": 64.5
+  },
+  {
+   "ward_no": "176",
+   "ward_name": "BHATI",
+   "cells": 55521,
+   "min_m": 248.1,
+   "mean_m": 275.9,
+   "max_m": 316.0,
+   "relief_m": 67.9
+  },
+  {
+   "ward_no": "207",
+   "ward_name": "MADANPUR KHADAR",
+   "cells": 9809,
+   "min_m": 192.6,
+   "mean_m": 204.4,
+   "max_m": 221.0,
+   "relief_m": 28.5
+  },
+  {
+   "ward_no": "208",
+   "ward_name": "SARITA VIHAR",
+   "cells": 8782,
+   "min_m": 194.5,
+   "mean_m": 207.2,
+   "max_m": 226.1,
+   "relief_m": 31.6
+  },
+  {
+   "ward_no": "231",
+   "ward_name": "GHONDLI",
+   "cells": 1211,
+   "min_m": 203.2,
+   "mean_m": 210.9,
+   "max_m": 216.9,
+   "relief_m": 13.8
+  },
+  {
+   "ward_no": "232",
+   "ward_name": "ANARKALI",
+   "cells": 1036,
+   "min_m": 203.8,
+   "mean_m": 211.1,
+   "max_m": 216.2,
+   "relief_m": 12.4
+  },
+  {
+   "ward_no": "234",
+   "ward_name": "GANDHI NAGAR",
+   "cells": 1182,
+   "min_m": 200.5,
+   "mean_m": 211.5,
+   "max_m": 219.7,
+   "relief_m": 19.2
+  },
+  {
+   "ward_no": "235",
+   "ward_name": "AZAD NAGAR",
+   "cells": 1054,
+   "min_m": 202.0,
+   "mean_m": 211.4,
+   "max_m": 216.7,
+   "relief_m": 14.7
+  },
+  {
+   "ward_no": "236",
+   "ward_name": "RAGHUBAR PURA",
+   "cells": 1554,
+   "min_m": 200.8,
+   "mean_m": 211.5,
+   "max_m": 220.1,
+   "relief_m": 19.4
+  },
+  {
+   "ward_no": "237",
+   "ward_name": "SHAHDARA",
+   "cells": 1054,
+   "min_m": 203.5,
+   "mean_m": 212.1,
+   "max_m": 218.1,
+   "relief_m": 14.6
+  },
+  {
+   "ward_no": "238",
+   "ward_name": "JHILMIL",
+   "cells": 1435,
+   "min_m": 201.5,
+   "mean_m": 210.0,
+   "max_m": 218.5,
+   "relief_m": 16.9
+  },
+  {
+   "ward_no": "239",
+   "ward_name": "VIVEK VIHAR",
+   "cells": 2895,
+   "min_m": 201.2,
+   "mean_m": 208.8,
+   "max_m": 221.5,
+   "relief_m": 20.3
+  },
+  {
+   "ward_no": "240",
+   "ward_name": "DILSHAD COLONY",
+   "cells": 1150,
+   "min_m": 203.5,
+   "mean_m": 209.6,
+   "max_m": 217.6,
+   "relief_m": 14.1
+  },
+  {
+   "ward_no": "103",
+   "ward_name": "PUNJABI BAGH",
+   "cells": 3739,
+   "min_m": 207.5,
+   "mean_m": 217.9,
+   "max_m": 230.1,
+   "relief_m": 22.6
+  },
+  {
+   "ward_no": "96",
+   "ward_name": "NEW RANJIT NAGAR",
+   "cells": 996,
+   "min_m": 219.2,
+   "mean_m": 229.4,
+   "max_m": 236.9,
+   "relief_m": 17.8
+  },
+  {
+   "ward_no": "97",
+   "ward_name": "KIRTI NAGAR",
+   "cells": 4046,
+   "min_m": 207.5,
+   "mean_m": 220.5,
+   "max_m": 231.8,
+   "relief_m": 24.3
+  },
+  {
+   "ward_no": "98",
+   "ward_name": "MANSAROWER GARDEN",
+   "cells": 1915,
+   "min_m": 212.7,
+   "mean_m": 220.7,
+   "max_m": 232.0,
+   "relief_m": 19.3
+  },
+  {
+   "ward_no": "122",
+   "ward_name": "HASTSAL",
+   "cells": 11761,
+   "min_m": 206.7,
+   "mean_m": 214.2,
+   "max_m": 224.2,
+   "relief_m": 17.5
+  },
+  {
+   "ward_no": "71",
+   "ward_name": "SANGAM PARK",
+   "cells": 1262,
+   "min_m": 207.4,
+   "mean_m": 218.1,
+   "max_m": 226.9,
+   "relief_m": 19.5
+  },
+  {
+   "ward_no": "72",
+   "ward_name": "MODEL TOWN",
+   "cells": 3366,
+   "min_m": 204.7,
+   "mean_m": 216.8,
+   "max_m": 228.7,
+   "relief_m": 24.1
+  },
+  {
+   "ward_no": "69",
+   "ward_name": "KAMLA NAGAR",
+   "cells": 2890,
+   "min_m": 207.5,
+   "mean_m": 219.9,
+   "max_m": 230.4,
+   "relief_m": 22.9
+  },
+  {
+   "ward_no": "74",
+   "ward_name": "INDER LOK COLONY",
+   "cells": 2978,
+   "min_m": 207.5,
+   "mean_m": 228.9,
+   "max_m": 261.7,
+   "relief_m": 54.2
+  },
+  {
+   "ward_no": "75",
+   "ward_name": "KISHAN GANJ",
+   "cells": 1463,
+   "min_m": 215.2,
+   "mean_m": 222.1,
+   "max_m": 234.8,
+   "relief_m": 19.6
+  },
+  {
+   "ward_no": "76",
+   "ward_name": "DEPUTY GANJ",
+   "cells": 1278,
+   "min_m": 212.6,
+   "mean_m": 230.5,
+   "max_m": 250.8,
+   "relief_m": 38.2
+  },
+  {
+   "ward_no": "77",
+   "ward_name": "KASHMERE GATE",
+   "cells": 4141,
+   "min_m": 200.5,
+   "mean_m": 215.2,
+   "max_m": 232.2,
+   "relief_m": 31.7
+  },
+  {
+   "ward_no": "78",
+   "ward_name": "MAJNU KA TILA",
+   "cells": 4377,
+   "min_m": 203.6,
+   "mean_m": 222.9,
+   "max_m": 251.1,
+   "relief_m": 47.4
+  },
+  {
+   "ward_no": "79",
+   "ward_name": "JAMA MASJID",
+   "cells": 923,
+   "min_m": 213.0,
+   "mean_m": 223.1,
+   "max_m": 233.7,
+   "relief_m": 20.7
+  },
+  {
+   "ward_no": "114",
+   "ward_name": "TILAK NAGAR",
+   "cells": 1838,
+   "min_m": 208.2,
+   "mean_m": 220.2,
+   "max_m": 230.6,
+   "relief_m": 22.4
+  },
+  {
+   "ward_no": "115",
+   "ward_name": "MAJOR BHUPINDAR SINGH NAGAR",
+   "cells": 1173,
+   "min_m": 207.5,
+   "mean_m": 217.1,
+   "max_m": 223.8,
+   "relief_m": 16.3
+  },
+  {
+   "ward_no": "116",
+   "ward_name": "VIKASPURI EAST",
+   "cells": 3160,
+   "min_m": 207.5,
+   "mean_m": 216.5,
+   "max_m": 224.7,
+   "relief_m": 17.2
+  },
+  {
+   "ward_no": "125",
+   "ward_name": "MOHAN GARDEN",
+   "cells": 2110,
+   "min_m": 207.5,
+   "mean_m": 215.9,
+   "max_m": 223.9,
+   "relief_m": 16.4
+  },
+  {
+   "ward_no": "126",
+   "ward_name": "NAWADA",
+   "cells": 1037,
+   "min_m": 212.2,
+   "mean_m": 217.8,
+   "max_m": 228.5,
+   "relief_m": 16.3
+  },
+  {
+   "ward_no": "127",
+   "ward_name": "UTTAM NAGAR",
+   "cells": 967,
+   "min_m": 203.8,
+   "mean_m": 218.6,
+   "max_m": 228.5,
+   "relief_m": 24.7
+  },
+  {
+   "ward_no": "128",
+   "ward_name": "BINDAPUR",
+   "cells": 2316,
+   "min_m": 211.4,
+   "mean_m": 219.6,
+   "max_m": 224.5,
+   "relief_m": 13.2
+  },
+  {
+   "ward_no": "129",
+   "ward_name": "DABRI",
+   "cells": 1696,
+   "min_m": 211.6,
+   "mean_m": 220.4,
+   "max_m": 228.2,
+   "relief_m": 16.6
+  },
+  {
+   "ward_no": "136",
+   "ward_name": "MATIALA",
+   "cells": 14560,
+   "min_m": 205.3,
+   "mean_m": 214.8,
+   "max_m": 228.3,
+   "relief_m": 23.0
+  },
+  {
+   "ward_no": "137",
+   "ward_name": "ROSHANPURA",
+   "cells": 12792,
+   "min_m": 206.9,
+   "mean_m": 214.6,
+   "max_m": 227.5,
+   "relief_m": 20.6
+  },
+  {
+   "ward_no": "209",
+   "ward_name": "MAYUR VIHAR PHASE-I",
+   "cells": 1986,
+   "min_m": 201.4,
+   "mean_m": 206.7,
+   "max_m": 219.0,
+   "relief_m": 17.6
+  },
+  {
+   "ward_no": "21",
+   "ward_name": "ROHINI",
+   "cells": 5791,
+   "min_m": 207.5,
+   "mean_m": 219.3,
+   "max_m": 235.6,
+   "relief_m": 28.1
+  },
+  {
+   "ward_no": "210",
+   "ward_name": "DALLOPURA",
+   "cells": 1091,
+   "min_m": 200.4,
+   "mean_m": 207.1,
+   "max_m": 214.5,
+   "relief_m": 14.1
+  },
+  {
+   "ward_no": "211",
+   "ward_name": "TRILOK PURI",
+   "cells": 4345,
+   "min_m": 194.7,
+   "mean_m": 203.3,
+   "max_m": 220.0,
+   "relief_m": 25.3
+  },
+  {
+   "ward_no": "212",
+   "ward_name": "NEW ASHOK NAGAR",
+   "cells": 1946,
+   "min_m": 196.0,
+   "mean_m": 206.8,
+   "max_m": 218.6,
+   "relief_m": 22.6
+  },
+  {
+   "ward_no": "213",
+   "ward_name": "KALYAN PURI",
+   "cells": 547,
+   "min_m": 201.1,
+   "mean_m": 207.3,
+   "max_m": 212.1,
+   "relief_m": 11.0
+  },
+  {
+   "ward_no": "214",
+   "ward_name": "KHICHRIPUR",
+   "cells": 5460,
+   "min_m": 197.0,
+   "mean_m": 205.7,
+   "max_m": 243.9,
+   "relief_m": 46.9
+  },
+  {
+   "ward_no": "215",
+   "ward_name": "KONDLI",
+   "cells": 1869,
+   "min_m": 198.2,
+   "mean_m": 206.2,
+   "max_m": 215.3,
+   "relief_m": 17.1
+  },
+  {
+   "ward_no": "216",
+   "ward_name": "GHAROLI",
+   "cells": 2440,
+   "min_m": 197.9,
+   "mean_m": 204.2,
+   "max_m": 213.4,
+   "relief_m": 15.4
+  },
+  {
+   "ward_no": "217",
+   "ward_name": "VINOD NAGAR",
+   "cells": 1076,
+   "min_m": 201.2,
+   "mean_m": 209.0,
+   "max_m": 220.6,
+   "relief_m": 19.4
+  },
+  {
+   "ward_no": "68",
+   "ward_name": "ASHOK VIHAR",
+   "cells": 2438,
+   "min_m": 212.9,
+   "mean_m": 219.5,
+   "max_m": 231.3,
+   "relief_m": 18.4
+  },
+  {
+   "ward_no": "67",
+   "ward_name": "WAJIRPUR",
+   "cells": 2285,
+   "min_m": 212.6,
+   "mean_m": 220.8,
+   "max_m": 231.0,
+   "relief_m": 18.4
+  },
+  {
+   "ward_no": "66",
+   "ward_name": "SAWAN PARK",
+   "cells": 2814,
+   "min_m": 207.5,
+   "mean_m": 219.1,
+   "max_m": 229.1,
+   "relief_m": 21.6
+  },
+  {
+   "ward_no": "65",
+   "ward_name": "NIMRI COLONY",
+   "cells": 1507,
+   "min_m": 207.5,
+   "mean_m": 219.2,
+   "max_m": 229.1,
+   "relief_m": 21.6
+  },
+  {
+   "ward_no": "64",
+   "ward_name": "SHAKUR PUR",
+   "cells": 1213,
+   "min_m": 209.5,
+   "mean_m": 219.5,
+   "max_m": 230.6,
+   "relief_m": 21.0
+  },
+  {
+   "ward_no": "63",
+   "ward_name": "KOHAT ENCLAVE",
+   "cells": 2446,
+   "min_m": 210.4,
+   "mean_m": 220.2,
+   "max_m": 232.1,
+   "relief_m": 21.6
+  },
+  {
+   "ward_no": "62",
+   "ward_name": "RAMPURA",
+   "cells": 3002,
+   "min_m": 207.5,
+   "mean_m": 220.1,
+   "max_m": 230.1,
+   "relief_m": 22.6
+  },
+  {
+   "ward_no": "61",
+   "ward_name": "TRI NAGAR",
+   "cells": 1142,
+   "min_m": 207.5,
+   "mean_m": 222.9,
+   "max_m": 229.5,
+   "relief_m": 22.0
+  },
+  {
+   "ward_no": "60",
+   "ward_name": "SARASWATI VIHAR",
+   "cells": 4769,
+   "min_m": 212.2,
+   "mean_m": 219.2,
+   "max_m": 233.9,
+   "relief_m": 21.7
+  },
+  {
+   "ward_no": "59",
+   "ward_name": "RANI BAGH",
+   "cells": 3982,
+   "min_m": 209.3,
+   "mean_m": 218.6,
+   "max_m": 232.0,
+   "relief_m": 22.7
+  },
+  {
+   "ward_no": "58",
+   "ward_name": "PASCHIM VIHAR NORTH",
+   "cells": 2577,
+   "min_m": 212.5,
+   "mean_m": 218.4,
+   "max_m": 232.5,
+   "relief_m": 20.0
+  },
+  {
+   "ward_no": "57",
+   "ward_name": "PASCHIM VIHAR SOUTH",
+   "cells": 3542,
+   "min_m": 207.5,
+   "mean_m": 217.0,
+   "max_m": 230.5,
+   "relief_m": 23.0
+  },
+  {
+   "ward_no": "56",
+   "ward_name": "SHALIMAR BAGH SOUTH",
+   "cells": 2570,
+   "min_m": 210.7,
+   "mean_m": 219.9,
+   "max_m": 230.4,
+   "relief_m": 19.7
+  },
+  {
+   "ward_no": "55",
+   "ward_name": "SHALIMAR BAGH NORTH",
+   "cells": 2663,
+   "min_m": 208.3,
+   "mean_m": 217.9,
+   "max_m": 228.5,
+   "relief_m": 20.2
+  },
+  {
+   "ward_no": "54",
+   "ward_name": "PITAMPUR NORTH",
+   "cells": 2962,
+   "min_m": 208.3,
+   "mean_m": 219.6,
+   "max_m": 228.2,
+   "relief_m": 19.9
+  },
+  {
+   "ward_no": "53",
+   "ward_name": "PITAMPURA SOUTH",
+   "cells": 2846,
+   "min_m": 212.0,
+   "mean_m": 220.6,
+   "max_m": 232.2,
+   "relief_m": 20.1
+  },
+  {
+   "ward_no": "52",
+   "ward_name": "NAHARPUR",
+   "cells": 1449,
+   "min_m": 214.9,
+   "mean_m": 221.5,
+   "max_m": 231.7,
+   "relief_m": 16.7
+  },
+  {
+   "ward_no": "51",
+   "ward_name": "ROHINI EAST",
+   "cells": 2711,
+   "min_m": 210.8,
+   "mean_m": 221.1,
+   "max_m": 238.3,
+   "relief_m": 27.5
+  },
+  {
+   "ward_no": "50",
+   "ward_name": "ROHINI CENTRAL",
+   "cells": 3619,
+   "min_m": 205.9,
+   "mean_m": 219.7,
+   "max_m": 234.4,
+   "relief_m": 28.5
+  },
+  {
+   "ward_no": "48",
+   "ward_name": "MANGOLPURI  WEST",
+   "cells": 1746,
+   "min_m": 207.5,
+   "mean_m": 217.5,
+   "max_m": 227.7,
+   "relief_m": 20.2
+  },
+  {
+   "ward_no": "46",
+   "ward_name": "MANGOLPURI  EAST",
+   "cells": 1068,
+   "min_m": 214.1,
+   "mean_m": 219.3,
+   "max_m": 227.3,
+   "relief_m": 13.2
+  },
+  {
+   "ward_no": "45",
+   "ward_name": "ROHINI SOUTH",
+   "cells": 2597,
+   "min_m": 203.6,
+   "mean_m": 220.1,
+   "max_m": 230.3,
+   "relief_m": 26.7
+  },
+  {
+   "ward_no": "44",
+   "ward_name": "QUAMMRUDDIN NAGAR",
+   "cells": 6744,
+   "min_m": 207.5,
+   "mean_m": 215.7,
+   "max_m": 230.6,
+   "relief_m": 23.1
+  },
+  {
+   "ward_no": "43",
+   "ward_name": "NANGLOI EAST",
+   "cells": 2915,
+   "min_m": 207.5,
+   "mean_m": 218.4,
+   "max_m": 229.9,
+   "relief_m": 22.4
+  },
+  {
+   "ward_no": "42",
+   "ward_name": "PERAGHARHI",
+   "cells": 2239,
+   "min_m": 207.5,
+   "mean_m": 219.0,
+   "max_m": 231.9,
+   "relief_m": 24.4
+  },
+  {
+   "ward_no": "41",
+   "ward_name": "GURU HARKISHAN NAGAR",
+   "cells": 3320,
+   "min_m": 204.3,
+   "mean_m": 216.9,
+   "max_m": 229.3,
+   "relief_m": 24.9
+  },
+  {
+   "ward_no": "40",
+   "ward_name": "SULTANPURI  SOUTH",
+   "cells": 1022,
+   "min_m": 207.5,
+   "mean_m": 218.2,
+   "max_m": 225.4,
+   "relief_m": 17.9
+  },
+  {
+   "ward_no": "37",
+   "ward_name": "SULTANPURI  EAST",
+   "cells": 979,
+   "min_m": 207.5,
+   "mean_m": 218.2,
+   "max_m": 223.8,
+   "relief_m": 16.3
+  },
+  {
+   "ward_no": "35",
+   "ward_name": "KIRARI SULEMAN NAGAR",
+   "cells": 3559,
+   "min_m": 211.9,
+   "mean_m": 217.8,
+   "max_m": 225.9,
+   "relief_m": 14.0
+  },
+  {
+   "ward_no": "29",
+   "ward_name": "KARALA",
+   "cells": 45164,
+   "min_m": 208.0,
+   "mean_m": 215.0,
+   "max_m": 227.8,
+   "relief_m": 19.8
+  },
+  {
+   "ward_no": "27",
+   "ward_name": "BEGUMPUR",
+   "cells": 55735,
+   "min_m": 211.2,
+   "mean_m": 216.7,
+   "max_m": 231.7,
+   "relief_m": 20.6
+  },
+  {
+   "ward_no": "25",
+   "ward_name": "POOTH KALAN",
+   "cells": 10152,
+   "min_m": 205.3,
+   "mean_m": 217.5,
+   "max_m": 231.8,
+   "relief_m": 26.5
+  },
+  {
+   "ward_no": "24",
+   "ward_name": "VIJAY VIHAR",
+   "cells": 2504,
+   "min_m": 207.5,
+   "mean_m": 218.7,
+   "max_m": 231.7,
+   "relief_m": 24.2
+  },
+  {
+   "ward_no": "230",
+   "ward_name": "GEETA COLONY",
+   "cells": 1502,
+   "min_m": 201.6,
+   "mean_m": 209.2,
+   "max_m": 215.7,
+   "relief_m": 14.1
+  },
+  {
+   "ward_no": "229",
+   "ward_name": "KRISHNA  NAGAR",
+   "cells": 2440,
+   "min_m": 200.5,
+   "mean_m": 209.5,
+   "max_m": 218.0,
+   "relief_m": 17.5
+  },
+  {
+   "ward_no": "228",
+   "ward_name": "PREET VIHAR",
+   "cells": 4185,
+   "min_m": 200.4,
+   "mean_m": 208.5,
+   "max_m": 221.2,
+   "relief_m": 20.8
+  },
+  {
+   "ward_no": "227",
+   "ward_name": "I.P EXTENTION",
+   "cells": 5411,
+   "min_m": 198.7,
+   "mean_m": 206.6,
+   "max_m": 220.2,
+   "relief_m": 21.5
+  },
+  {
+   "ward_no": "225",
+   "ward_name": "ANAND VIHAR",
+   "cells": 5269,
+   "min_m": 193.4,
+   "mean_m": 207.3,
+   "max_m": 220.2,
+   "relief_m": 26.9
+  },
+  {
+   "ward_no": "UNWARDED_1",
+   "ward_name": "YAMUNA FLOODPLAIN (UNWARDED)",
+   "cells": 44380,
+   "min_m": 194.3,
+   "mean_m": 204.9,
+   "max_m": 231.9,
+   "relief_m": 37.6
+  },
+  {
+   "ward_no": "223",
+   "ward_name": "SHAKARPUR",
+   "cells": 1380,
+   "min_m": 199.9,
+   "mean_m": 210.0,
+   "max_m": 219.7,
+   "relief_m": 19.8
+  },
+  {
+   "ward_no": "222",
+   "ward_name": "LAXMI NAGAR",
+   "cells": 1103,
+   "min_m": 203.5,
+   "mean_m": 211.9,
+   "max_m": 218.8,
+   "relief_m": 15.4
+  },
+  {
+   "ward_no": "22",
+   "ward_name": "RITHALA",
+   "cells": 2495,
+   "min_m": 202.8,
+   "mean_m": 218.9,
+   "max_m": 234.3,
+   "relief_m": 31.5
+  },
+  {
+   "ward_no": "219",
+   "ward_name": "MAYUR VIHAR PHASE II",
+   "cells": 2799,
+   "min_m": 198.4,
+   "mean_m": 206.3,
+   "max_m": 220.7,
+   "relief_m": 22.2
+  },
+  {
+   "ward_no": "218",
+   "ward_name": "MANDAWALI",
+   "cells": 1076,
+   "min_m": 202.3,
+   "mean_m": 210.3,
+   "max_m": 217.9,
+   "relief_m": 15.6
+  },
+  {
+   "ward_no": "100",
+   "ward_name": "KARAM PURA",
+   "cells": 2686,
+   "min_m": 198.9,
+   "mean_m": 218.2,
+   "max_m": 234.3,
+   "relief_m": 35.4
+  },
+  {
+   "ward_no": "147",
+   "ward_name": "MAHAVIR ENCLAVE",
+   "cells": 2778,
+   "min_m": 205.0,
+   "mean_m": 217.4,
+   "max_m": 227.2,
+   "relief_m": 22.2
+  },
+  {
+   "ward_no": "131",
+   "ward_name": "SAGARPUR",
+   "cells": 782,
+   "min_m": 214.9,
+   "mean_m": 221.8,
+   "max_m": 229.0,
+   "relief_m": 14.1
+  },
+  {
+   "ward_no": "132",
+   "ward_name": "SAGARPUR WEST",
+   "cells": 750,
+   "min_m": 213.8,
+   "mean_m": 222.5,
+   "max_m": 228.0,
+   "relief_m": 14.2
+  },
+  {
+   "ward_no": "30",
+   "ward_name": "MUNDAKA",
+   "cells": 63431,
+   "min_m": 203.8,
+   "mean_m": 213.6,
+   "max_m": 231.1,
+   "relief_m": 27.3
+  },
+  {
+   "ward_no": "95",
+   "ward_name": "EAST PATEL NAGAR",
+   "cells": 2841,
+   "min_m": 224.9,
+   "mean_m": 237.4,
+   "max_m": 258.5,
+   "relief_m": 33.6
+  },
+  {
+   "ward_no": "94",
+   "ward_name": "WEST PATEL NAGAR",
+   "cells": 1265,
+   "min_m": 218.9,
+   "mean_m": 232.4,
+   "max_m": 255.2,
+   "relief_m": 36.3
+  },
+  {
+   "ward_no": "92",
+   "ward_name": "DEV NAGAR",
+   "cells": 901,
+   "min_m": 224.0,
+   "mean_m": 235.6,
+   "max_m": 247.9,
+   "relief_m": 23.9
+  },
+  {
+   "ward_no": "91",
+   "ward_name": "KAROL BAGH",
+   "cells": 2729,
+   "min_m": 218.5,
+   "mean_m": 229.3,
+   "max_m": 245.7,
+   "relief_m": 27.1
+  },
+  {
+   "ward_no": "90",
+   "ward_name": "MODEL BASTI",
+   "cells": 1739,
+   "min_m": 219.9,
+   "mean_m": 233.4,
+   "max_m": 253.0,
+   "relief_m": 33.2
+  },
+  {
+   "ward_no": "70",
+   "ward_name": "RANA PRATAP BAGH",
+   "cells": 1645,
+   "min_m": 205.9,
+   "mean_m": 218.0,
+   "max_m": 226.5,
+   "relief_m": 20.6
+  },
+  {
+   "ward_no": "4",
+   "ward_name": "BAKHTAWAR PUR",
+   "cells": 64629,
+   "min_m": 203.6,
+   "mean_m": 210.6,
+   "max_m": 223.2,
+   "relief_m": 19.6
+  },
+  {
+   "ward_no": "3",
+   "ward_name": "ALIPUR",
+   "cells": 58699,
+   "min_m": 203.9,
+   "mean_m": 214.0,
+   "max_m": 238.0,
+   "relief_m": 34.1
+  },
+  {
+   "ward_no": "26",
+   "ward_name": "SAHIBABAD DAULAT PUR",
+   "cells": 15794,
+   "min_m": 208.2,
+   "mean_m": 216.7,
+   "max_m": 230.8,
+   "relief_m": 22.6
+  },
+  {
+   "ward_no": "2",
+   "ward_name": "BANKNER",
+   "cells": 25326,
+   "min_m": 203.5,
+   "mean_m": 216.8,
+   "max_m": 229.4,
+   "relief_m": 25.8
+  },
+  {
+   "ward_no": "9",
+   "ward_name": "MALKAGANJ",
+   "cells": 1189,
+   "min_m": 217.3,
+   "mean_m": 227.2,
+   "max_m": 248.3,
+   "relief_m": 31.0
+  },
+  {
+   "ward_no": "8",
+   "ward_name": "JHARODA",
+   "cells": 14953,
+   "min_m": 202.4,
+   "mean_m": 208.7,
+   "max_m": 219.3,
+   "relief_m": 16.9
+  },
+  {
+   "ward_no": "6",
+   "ward_name": "MUKUND PUR",
+   "cells": 6630,
+   "min_m": 203.1,
+   "mean_m": 209.8,
+   "max_m": 221.1,
+   "relief_m": 18.1
+  },
+  {
+   "ward_no": "28",
+   "ward_name": "BAWANA",
+   "cells": 67761,
+   "min_m": 211.7,
+   "mean_m": 218.7,
+   "max_m": 231.4,
+   "relief_m": 19.8
+  },
+  {
+   "ward_no": "19",
+   "ward_name": "BHALSWA",
+   "cells": 4273,
+   "min_m": 202.0,
+   "mean_m": 210.4,
+   "max_m": 248.5,
+   "relief_m": 46.5
+  },
+  {
+   "ward_no": "17",
+   "ward_name": "SAMAYPUR BADLI",
+   "cells": 3672,
+   "min_m": 204.4,
+   "mean_m": 215.1,
+   "max_m": 228.7,
+   "relief_m": 24.3
+  },
+  {
+   "ward_no": "16",
+   "ward_name": "JAHANGIRPURI-I",
+   "cells": 705,
+   "min_m": 207.2,
+   "mean_m": 213.4,
+   "max_m": 221.5,
+   "relief_m": 14.3
+  },
+  {
+   "ward_no": "15",
+   "ward_name": "SARAI PIPAL THALA",
+   "cells": 2102,
+   "min_m": 206.9,
+   "mean_m": 213.7,
+   "max_m": 224.1,
+   "relief_m": 17.2
+  },
+  {
+   "ward_no": "144",
+   "ward_name": "MAHIPALPUR",
+   "cells": 8935,
+   "min_m": 234.6,
+   "mean_m": 254.5,
+   "max_m": 280.1,
+   "relief_m": 45.6
+  },
+  {
+   "ward_no": "143",
+   "ward_name": "KAPASHERA",
+   "cells": 26055,
+   "min_m": 200.4,
+   "mean_m": 227.8,
+   "max_m": 261.3,
+   "relief_m": 60.9
+  },
+  {
+   "ward_no": "141",
+   "ward_name": "BIJWASAN",
+   "cells": 27439,
+   "min_m": 203.0,
+   "mean_m": 216.5,
+   "max_m": 234.8,
+   "relief_m": 31.8
+  },
+  {
+   "ward_no": "14",
+   "ward_name": "ADARASH  NAGAR",
+   "cells": 1605,
+   "min_m": 206.7,
+   "mean_m": 216.2,
+   "max_m": 225.0,
+   "relief_m": 18.3
+  },
+  {
+   "ward_no": "13",
+   "ward_name": "DHIR PUR",
+   "cells": 8311,
+   "min_m": 203.3,
+   "mean_m": 208.8,
+   "max_m": 223.6,
+   "relief_m": 20.3
+  },
+  {
+   "ward_no": "12",
+   "ward_name": "G.T.B. NAGAR",
+   "cells": 3244,
+   "min_m": 205.6,
+   "mean_m": 216.4,
+   "max_m": 231.1,
+   "relief_m": 25.6
+  },
+  {
+   "ward_no": "10",
+   "ward_name": "TIMAR PUR",
+   "cells": 5721,
+   "min_m": 201.0,
+   "mean_m": 218.0,
+   "max_m": 246.1,
+   "relief_m": 45.1
+  },
+  {
+   "ward_no": "101",
+   "ward_name": "RAJA GARDEN",
+   "cells": 2652,
+   "min_m": 204.6,
+   "mean_m": 218.3,
+   "max_m": 238.8,
+   "relief_m": 34.2
+  },
+  {
+   "ward_no": "102",
+   "ward_name": "RAGHUBIR NAGAR",
+   "cells": 745,
+   "min_m": 207.5,
+   "mean_m": 217.0,
+   "max_m": 224.5,
+   "relief_m": 17.0
+  },
+  {
+   "ward_no": "105",
+   "ward_name": "RAJOURI GARDEN",
+   "cells": 2710,
+   "min_m": 213.0,
+   "mean_m": 220.2,
+   "max_m": 236.5,
+   "relief_m": 23.5
+  },
+  {
+   "ward_no": "110",
+   "ward_name": "NANGAL RAYA",
+   "cells": 2871,
+   "min_m": 213.8,
+   "mean_m": 221.0,
+   "max_m": 230.3,
+   "relief_m": 16.5
+  },
+  {
+   "ward_no": "111",
+   "ward_name": "HARI NAGAR",
+   "cells": 2828,
+   "min_m": 209.9,
+   "mean_m": 220.5,
+   "max_m": 230.3,
+   "relief_m": 20.3
+  },
+  {
+   "ward_no": "112",
+   "ward_name": "SUBHASH NAGAR",
+   "cells": 1682,
+   "min_m": 208.2,
+   "mean_m": 220.0,
+   "max_m": 227.6,
+   "relief_m": 19.4
+  },
+  {
+   "ward_no": "148",
+   "ward_name": "MADHU VIHAR",
+   "cells": 1470,
+   "min_m": 213.0,
+   "mean_m": 219.0,
+   "max_m": 225.1,
+   "relief_m": 12.1
+  },
+  {
+   "ward_no": "23",
+   "ward_name": "BUDH VIHAR",
+   "cells": 2648,
+   "min_m": 213.1,
+   "mean_m": 219.0,
+   "max_m": 225.0,
+   "relief_m": 11.9
+  },
+  {
+   "ward_no": "31",
+   "ward_name": "NANGLOI JAT WEST",
+   "cells": 2320,
+   "min_m": 212.1,
+   "mean_m": 217.5,
+   "max_m": 229.4,
+   "relief_m": 17.3
+  },
+  {
+   "ward_no": "34",
+   "ward_name": "NITHARI",
+   "cells": 6746,
+   "min_m": 210.5,
+   "mean_m": 215.0,
+   "max_m": 229.2,
+   "relief_m": 18.6
+  },
+  {
+   "ward_no": "39",
+   "ward_name": "SULTANPUR MAJRA",
+   "cells": 796,
+   "min_m": 214.7,
+   "mean_m": 221.2,
+   "max_m": 227.4,
+   "relief_m": 12.7
+  },
+  {
+   "ward_no": "49",
+   "ward_name": "ROHINI NORTH",
+   "cells": 4033,
+   "min_m": 207.5,
+   "mean_m": 219.8,
+   "max_m": 229.3,
+   "relief_m": 21.8
+  },
+  {
+   "ward_no": "18",
+   "ward_name": "LIBAS PUR",
+   "cells": 7211,
+   "min_m": 203.0,
+   "mean_m": 212.3,
+   "max_m": 226.1,
+   "relief_m": 23.1
+  },
+  {
+   "ward_no": "254",
+   "ward_name": "BRAHAM PURI",
+   "cells": 1269,
+   "min_m": 200.0,
+   "mean_m": 210.8,
+   "max_m": 217.3,
+   "relief_m": 17.3
+  },
+  {
+   "ward_no": "139",
+   "ward_name": "DICHAON KALAN",
+   "cells": 36857,
+   "min_m": 206.0,
+   "mean_m": 213.1,
+   "max_m": 223.8,
+   "relief_m": 17.8
+  },
+  {
+   "ward_no": "99",
+   "ward_name": "MOTI NAGAR",
+   "cells": 1155,
+   "min_m": 207.5,
+   "mean_m": 218.0,
+   "max_m": 228.3,
+   "relief_m": 20.8
+  },
+  {
+   "ward_no": "47",
+   "ward_name": "MANGOLPURI",
+   "cells": 1048,
+   "min_m": 207.5,
+   "mean_m": 219.5,
+   "max_m": 227.2,
+   "relief_m": 19.7
+  },
+  {
+   "ward_no": "155",
+   "ward_name": "LAJPAT NAGAR",
+   "cells": 2059,
+   "min_m": 208.5,
+   "mean_m": 216.6,
+   "max_m": 227.0,
+   "relief_m": 18.5
+  },
+  {
+   "ward_no": "145",
+   "ward_name": "PALAM",
+   "cells": 3363,
+   "min_m": 209.0,
+   "mean_m": 219.8,
+   "max_m": 230.0,
+   "relief_m": 21.0
+  },
+  {
+   "ward_no": "172",
+   "ward_name": "KISHANGARH",
+   "cells": 26801,
+   "min_m": 231.9,
+   "mean_m": 261.7,
+   "max_m": 288.1,
+   "relief_m": 56.3
+  },
+  {
+   "ward_no": "226",
+   "ward_name": "VISHWASH NAGAR",
+   "cells": 1440,
+   "min_m": 200.9,
+   "mean_m": 209.2,
+   "max_m": 215.2,
+   "relief_m": 14.3
+  },
+  {
+   "ward_no": "104",
+   "ward_name": "MADIPUR",
+   "cells": 692,
+   "min_m": 212.0,
+   "mean_m": 218.6,
+   "max_m": 224.9,
+   "relief_m": 12.9
+  },
+  {
+   "ward_no": "149",
+   "ward_name": "RAJENDER NAGAR",
+   "cells": 5207,
+   "min_m": 226.0,
+   "mean_m": 242.5,
+   "max_m": 264.0,
+   "relief_m": 38.0
+  },
+  {
+   "ward_no": "167",
+   "ward_name": "R. K. PURAM",
+   "cells": 2743,
+   "min_m": 218.3,
+   "mean_m": 232.8,
+   "max_m": 248.2,
+   "relief_m": 29.9
+  },
+  {
+   "ward_no": "163",
+   "ward_name": "SAFDARJANG ENCLAVE",
+   "cells": 4385,
+   "min_m": 216.4,
+   "mean_m": 229.2,
+   "max_m": 242.2,
+   "relief_m": 25.8
+  },
+  {
+   "ward_no": "164",
+   "ward_name": "HAUZ KHAS",
+   "cells": 2748,
+   "min_m": 212.6,
+   "mean_m": 224.9,
+   "max_m": 240.4,
+   "relief_m": 27.8
+  },
+  {
+   "ward_no": "158",
+   "ward_name": "KOTLA MUBARAKPUR",
+   "cells": 1635,
+   "min_m": 206.0,
+   "mean_m": 219.1,
+   "max_m": 232.3,
+   "relief_m": 26.3
+  },
+  {
+   "ward_no": "130",
+   "ward_name": "MANGLAPURI",
+   "cells": 2934,
+   "min_m": 213.0,
+   "mean_m": 219.4,
+   "max_m": 227.1,
+   "relief_m": 14.0
+  },
+  {
+   "ward_no": "38",
+   "ward_name": "MANGOL PURI  NORTH",
+   "cells": 684,
+   "min_m": 207.5,
+   "mean_m": 218.9,
+   "max_m": 223.7,
+   "relief_m": 16.2
+  },
+  {
+   "ward_no": "106",
+   "ward_name": "TAGORE GARDEN",
+   "cells": 984,
+   "min_m": 211.4,
+   "mean_m": 219.4,
+   "max_m": 232.2,
+   "relief_m": 20.8
+  },
+  {
+   "ward_no": "169",
+   "ward_name": "LADOSARAI",
+   "cells": 7644,
+   "min_m": 222.1,
+   "mean_m": 249.7,
+   "max_m": 282.2,
+   "relief_m": 60.1
+  },
+  {
+   "ward_no": "1",
+   "ward_name": "NARELA",
+   "cells": 24268,
+   "min_m": 205.1,
+   "mean_m": 213.5,
+   "max_m": 229.2,
+   "relief_m": 24.1
+  },
+  {
+   "ward_no": "5",
+   "ward_name": "BHALASWA JAHAGIR PUR",
+   "cells": 15697,
+   "min_m": 204.0,
+   "mean_m": 209.2,
+   "max_m": 223.1,
+   "relief_m": 19.1
+  },
+  {
+   "ward_no": "7",
+   "ward_name": "BURARI",
+   "cells": 20753,
+   "min_m": 203.9,
+   "mean_m": 209.1,
+   "max_m": 222.0,
+   "relief_m": 18.1
+  },
+  {
+   "ward_no": "220",
+   "ward_name": "PATPARGANJ",
+   "cells": 1864,
+   "min_m": 201.0,
+   "mean_m": 208.9,
+   "max_m": 219.9,
+   "relief_m": 19.0
+  },
+  {
+   "ward_no": "224",
+   "ward_name": "PANDAV NAGAR",
+   "cells": 2118,
+   "min_m": 197.6,
+   "mean_m": 208.4,
+   "max_m": 221.3,
+   "relief_m": 23.8
+  },
+  {
+   "ward_no": "221",
+   "ward_name": "KISHAN KUNJ",
+   "cells": 1627,
+   "min_m": 200.5,
+   "mean_m": 208.9,
+   "max_m": 221.3,
+   "relief_m": 20.8
+  },
+  {
+   "ward_no": "233",
+   "ward_name": "DHARAMPURA",
+   "cells": 1385,
+   "min_m": 200.8,
+   "mean_m": 211.2,
+   "max_m": 221.5,
+   "relief_m": 20.7
+  },
+  {
+   "ward_no": "251",
+   "ward_name": "NEW USMANPUR",
+   "cells": 2340,
+   "min_m": 198.6,
+   "mean_m": 208.4,
+   "max_m": 219.3,
+   "relief_m": 20.6
+  },
+  {
+   "ward_no": "253",
+   "ward_name": "BHAJANPURA",
+   "cells": 1405,
+   "min_m": 200.0,
+   "mean_m": 210.4,
+   "max_m": 216.6,
+   "relief_m": 16.6
+  },
+  {
+   "ward_no": "267",
+   "ward_name": "NEHRU VIHAR",
+   "cells": 170,
+   "min_m": 206.7,
+   "mean_m": 212.3,
+   "max_m": 215.9,
+   "relief_m": 9.2
+  },
+  {
+   "ward_no": "177",
+   "ward_name": "SAID UL AJAIB",
+   "cells": 7780,
+   "min_m": 239.6,
+   "mean_m": 276.8,
+   "max_m": 299.5,
+   "relief_m": 59.9
+  },
+  {
+   "ward_no": "178",
+   "ward_name": "SANGAM VIHAR",
+   "cells": 3069,
+   "min_m": 239.1,
+   "mean_m": 262.7,
+   "max_m": 288.6,
+   "relief_m": 49.5
+  },
+  {
+   "ward_no": "170",
+   "ward_name": "MEHRAULI",
+   "cells": 3552,
+   "min_m": 231.8,
+   "mean_m": 251.0,
+   "max_m": 279.1,
+   "relief_m": 47.2
+  },
+  {
+   "ward_no": "186",
+   "ward_name": "SANGAM VIHAR WEST",
+   "cells": 3346,
+   "min_m": 233.6,
+   "mean_m": 248.2,
+   "max_m": 268.9,
+   "relief_m": 35.3
+  },
+  {
+   "ward_no": "179",
+   "ward_name": "TIGRI",
+   "cells": 2466,
+   "min_m": 231.9,
+   "mean_m": 241.6,
+   "max_m": 256.4,
+   "relief_m": 24.5
+  },
+  {
+   "ward_no": "205",
+   "ward_name": "ZAKIR NAGAR",
+   "cells": 3235,
+   "min_m": 197.5,
+   "mean_m": 208.7,
+   "max_m": 224.2,
+   "relief_m": 26.7
+  },
+  {
+   "ward_no": "138",
+   "ward_name": "NAJAFGARH",
+   "cells": 2398,
+   "min_m": 208.7,
+   "mean_m": 216.9,
+   "max_m": 225.7,
+   "relief_m": 17.0
+  },
+  {
+   "ward_no": "20",
+   "ward_name": "JAHANGIR PURI -II",
+   "cells": 905,
+   "min_m": 205.0,
+   "mean_m": 212.5,
+   "max_m": 220.3,
+   "relief_m": 15.3
+  },
+  {
+   "ward_no": "121",
+   "ward_name": "KUNWAR SINGH NAGAR",
+   "cells": 7809,
+   "min_m": 207.5,
+   "mean_m": 215.0,
+   "max_m": 235.9,
+   "relief_m": 28.4
+  },
+  {
+   "ward_no": "124",
+   "ward_name": "VIKAS NAGAR",
+   "cells": 2845,
+   "min_m": 207.5,
+   "mean_m": 216.1,
+   "max_m": 226.3,
+   "relief_m": 18.8
+  },
+  {
+   "ward_no": "123",
+   "ward_name": "VIKAS PURI",
+   "cells": 2078,
+   "min_m": 210.3,
+   "mean_m": 217.6,
+   "max_m": 227.3,
+   "relief_m": 17.0
+  },
+  {
+   "ward_no": "113",
+   "ward_name": "MAHAVIR NAGAR",
+   "cells": 1534,
+   "min_m": 208.3,
+   "mean_m": 219.2,
+   "max_m": 226.9,
+   "relief_m": 18.6
+  },
+  {
+   "ward_no": "153",
+   "ward_name": "DARYAGANJ",
+   "cells": 6148,
+   "min_m": 199.6,
+   "mean_m": 210.5,
+   "max_m": 228.7,
+   "relief_m": 29.1
+  },
+  {
+   "ward_no": "93",
+   "ward_name": "BALJIT NAGAR",
+   "cells": 467,
+   "min_m": 222.5,
+   "mean_m": 240.2,
+   "max_m": 258.1,
+   "relief_m": 35.5
+  },
+  {
+   "ward_no": "32",
+   "ward_name": "NILOTHI",
+   "cells": 4814,
+   "min_m": 210.3,
+   "mean_m": 217.4,
+   "max_m": 225.9,
+   "relief_m": 15.5
+  },
+  {
+   "ward_no": "36",
+   "ward_name": "PRATAP VIHAR",
+   "cells": 1335,
+   "min_m": 211.7,
+   "mean_m": 216.8,
+   "max_m": 220.5,
+   "relief_m": 8.8
+  },
+  {
+   "ward_no": "33",
+   "ward_name": "PREM NAGAR",
+   "cells": 936,
+   "min_m": 209.5,
+   "mean_m": 216.9,
+   "max_m": 221.3,
+   "relief_m": 11.8
+  },
+  {
+   "ward_no": "73",
+   "ward_name": "SHASTRI NAGAR",
+   "cells": 1723,
+   "min_m": 207.5,
+   "mean_m": 221.1,
+   "max_m": 232.3,
+   "relief_m": 24.8
+  },
+  {
+   "ward_no": "107",
+   "ward_name": "VISHNU GARDEN",
+   "cells": 581,
+   "min_m": 213.6,
+   "mean_m": 220.2,
+   "max_m": 224.7,
+   "relief_m": 11.1
+  },
+  {
+   "ward_no": "270",
+   "ward_name": "TUKHMIR PUR",
+   "cells": 574,
+   "min_m": 206.4,
+   "mean_m": 211.0,
+   "max_m": 215.1,
+   "relief_m": 8.7
+  },
+  {
+   "ward_no": "142",
+   "ward_name": "RAJ NAGAR",
+   "cells": 283,
+   "min_m": 215.8,
+   "mean_m": 219.1,
+   "max_m": 224.8,
+   "relief_m": 9.0
+  }
+ ]
+}
