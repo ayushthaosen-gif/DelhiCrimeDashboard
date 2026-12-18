@@ -1,3 +1,17 @@
+## [2026-12-18] - Claude (Anthropic) - Ward building heights and ground height in the 3D map
+
+- New staged data `data/staged/open_buildings_ward_heights/`: per legacy ward, building cover, average building height and building volume from Google Open Buildings 2.5D Temporal (2023). Made by `scripts/derive_ward_buildings.py` from 27 tiles (17.3 GB, each with address, size and SHA-256 in the file; the tiles were deleted after reading). Covers 98 to 100 percent of every ward's area; the wards add up to about 1,488 km². Heights are satellite estimates above the ground, not a survey. CC BY 4.0, credit Google Research.
+- 3D map: new "Terrain and buildings · ward" group with average building height, share of ground covered by buildings, building volume per km², and ground height above the lowest ward (Copernicus). Ground height is a surface model that includes buildings and trees. If the staged files cannot be fetched, those four measures read as flat and the rest of the page works.
+- Test: `test/ward_buildings.test.js`. Not yet in the ward profiles or Planning mode.
+
+## [2026-12-18] - Claude (Anthropic) - 3D map fixes, an extra source watch, and ward elevation
+
+- 3D map: the link and address bar now carry the selected ward (`&w=`) and opening such a link flies to it; on phones the ward card sits at the bottom of the map and the legend hides while a ward is open.
+- New weekly workflow `extra-source-watch.yml` (script `scripts/watch_extra_sources.mjs`, baseline `data/source_watch_baseline.json`): watches NCRB traffic tables for 2023 to 2025, the two Copernicus elevation tiles, the Open Buildings height manifests for Delhi's zone and the Ministry report file. It only reports; an unreachable source is not reported as a change. The Ministry's yearly report page cannot be read by a script, so it is a hand check each June.
+- New staged data `data/staged/copernicus_dem_ward_elevation/`: lowest, average and highest ground height per legacy ward from the Copernicus GLO-30 tiles (tile URLs, sizes and SHA-256 recorded). Not yet in the ward profiles or the 3D map.
+- Not downloaded: Open Buildings 2.5D Temporal (about 40 tiles of 50 MB per year for Delhi) and GHSL GHS-BUILT-H (the JRC server did not answer).
+- Tests: `test/extra_source_watch.test.js`, `test/ward_elevation.test.js`, and a 3D link test in `test/map_3d_page.test.js`.
+
 ## [2026-12-18] - Claude (Anthropic) - Road safety: national-highway figures for 2021 to 2024 (Ministry of Road Transport and Highways)
 
 - New staged data `data/staged/morth_ra2024_delhi/`: Delhi's row of Annexures 9 to 12 of *Road Accidents in India 2024* (national-highway crashes, deaths, injured, fatal crashes, 2021 to 2024), with URL, size and SHA-256. The annexures are scanned images, so each row was read from the page image.

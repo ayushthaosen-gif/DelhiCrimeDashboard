@@ -19,6 +19,10 @@
     { key: 'busStopsDensity', label: 'Bus stops per km²', g: 'infra' },
     { key: 'atmsDensity', label: 'ATMs per km²', g: 'infra' },
     { key: 'officialLiquorVendsDensity', label: 'Official liquor vends per km²', g: 'infra' },
+    { key: 'meanBuildingHeightM', label: 'Average building height (m)', g: 'terrain' },
+    { key: 'builtShare', label: 'Share of ground covered by buildings', g: 'terrain' },
+    { key: 'volumeDensity', label: 'Building volume (million m³ per km²)', g: 'terrain' },
+    { key: 'elevMeanM', label: 'Ground height above the lowest ward (m)', g: 'terrain' },
     { key: 'totalIPCDensity2024Inherited', label: 'IPC/BNS crime per km², 2024', g: 'crime' },
     { key: 'crimeAgainstWomenDensity2024Inherited', label: 'Crime against women per km², 2024', g: 'crime' },
     { key: 'theft', label: 'Theft per km², by year', kind: 'year', g: 'crime' },
@@ -28,6 +32,7 @@
   var GROUPS = [
     { k: 'road', title: 'Road safety · ward', note: 'Exploratory: crash zones are placed at approximate coordinates. The gap index multiplies how high a ward ranks for crash-zone density by how low it ranks for camera density (0 to 1); cameras are only one kind of safety infrastructure.' },
     { k: 'infra', title: 'Infrastructure · ward', note: 'OpenStreetMap is community-mapped: a low value can mean little mapping, not little infrastructure. Liquor vend positions are mostly approximate.' },
+    { k: 'terrain', title: 'Terrain and buildings · ward', note: 'Building height and cover come from Google Open Buildings 2.5D Temporal (2023), estimated from satellite images: heights are above the ground, may miss small or low buildings, and are not a survey. Ground height is the Copernicus 30 m surface model, so it includes buildings and trees; differences of a few metres inside a ward are within its error. Contains modified Copernicus data.' },
     { k: 'crime', title: 'Crime · district figure', note: 'Crime is published per police district only. Every ward shows its district\'s rate, so wards in one district look the same. Years with no comparable figure show grey.' }
   ];
   var RAMP = { light: ['#d8d3ca', '#f3e4cc', '#ecc093', '#df8f5e', '#c25a3b', '#8a2c22'], dark: ['#3a3f4a', '#5b4a3e', '#8a5a3c', '#c0703f', '#e2904f', '#f6bb7e'] };
@@ -94,7 +99,7 @@
     ui.labels = h('input', { type: 'checkbox', onchange: function (e) { st.labels = e.target.checked; applyLabels(); } });
     ui.buildings = h('input', { type: 'checkbox', onchange: function (e) { st.buildings = e.target.checked; applyBuildings(); } });
     ui.tilt = h('button', { type: 'button', onclick: function () { if (map) map.easeTo({ pitch: st.pitched ? 0 : 58, duration: 800 }); st.pitched = !st.pitched; sync(); } }, 'Top-down view');
-    ui.copy = h('button', { type: 'button', onclick: function (e) { D.copy(location.href.split('#')[0] + '#m=' + METRICS[st.metric].key + '&y=' + st.year, e.currentTarget, 'Link copied', 'Copy link'); } }, 'Copy link');
+    ui.copy = h('button', { type: 'button', onclick: function (e) { D.copy(location.href.split('#')[0] + hashNow(), e.currentTarget, 'Link copied', 'Copy link'); } }, 'Copy link');
     p.appendChild(h('div', { class: 'view' }, h('h2', null, 'View'), bm,
       h('label', { class: 'col' }, 'Extrusion height', ui.height),
       h('label', { class: 'check' }, ui.labels, 'Place and ward names'),
@@ -109,6 +114,20 @@
       h('a', { href: 'map_3d_mpd.html' }, 'Master Plan 2047 comparison')));
   }
 
+  // the link carries the measure, the year and the selected ward, so a shared link opens on the same ward
+  function hashNow() { var f = st.sel != null && wards ? wards.features[st.sel] : null; return '#m=' + METRICS[st.metric].key + '&y=' + st.year + (f && f.properties.Ward_No != null ? '&w=' + encodeURIComponent(f.properties.Ward_No) : ''); }
+  function syncHash() { try { history.replaceState(null, '', hashNow()); } catch (e) { /* the link just will not update */ } }
+  var isNarrow = function () { return window.matchMedia && window.matchMedia('(max-width: 760px)').matches; };
+
+  var wantWard = null;
+  function openLinkedWard() {
+    if (wantWard == null || !wards) return;
+    var f = wards.features.filter(function (x) { return String(x.properties.Ward_No) === wantWard; })[0]; wantWard = null;
+    if (!f) return;
+    map.fitBounds(bbox([f]), { padding: 60, pitch: 58, maxZoom: 12.6, duration: 0 });
+    selectWard(f.properties._id);
+  }
+
   function sync() {
     var m = METRICS[st.metric];
     ui.radios.forEach(function (r, i) { if (!r) return; r.input.checked = i === st.metric; r.lab.classList.toggle('on', i === st.metric); });
@@ -118,6 +137,7 @@
     Object.keys(ui.bm).forEach(function (k) { ui.bm[k].setAttribute('aria-pressed', String(st.basemap === k)); });
     ui.height.value = st.height; ui.labels.checked = st.labels; ui.buildings.checked = st.buildings;
     LAYERS.forEach(function (l) { ui['chk_' + l[0]].checked = st[l[0]]; });
+    if (wantWard == null) syncHash();
     ui.tilt.textContent = st.pitched ? 'Top-down view' : '3D view';
     ui.tourBtn.textContent = st.tour != null ? 'Stop tour' : zones.length ? 'Start tour' : 'Loading zones…';
     ui.tourBtn.disabled = !zones.length;
@@ -212,6 +232,9 @@
     st.sel = id;
     if (ready) map.setFilter('wards-pin', ['==', ['get', '_id'], id == null ? -1 : id]);
     renderDetail();
+    // on a phone the ward card covers most of the map, so the legend steps aside while a ward is open
+    if (ui.legend) ui.legend.hidden = st.sel != null && isNarrow();
+    syncHash();
   }
 
   // ---------- points (cameras, police, liquor): loaded when first switched on ----------
@@ -350,6 +373,7 @@
       ready = true;
       applyMetric(); applyBasemap(); applyLabels(); applyBuildings(); applyLayers();
       renderStatus('');
+      openLinkedWard();
       map.on('mousemove', 'wards-3d', function (e) { map.getCanvas().style.cursor = 'pointer'; showHover(e.features[0].properties._id, e.point.x, e.point.y); });
       map.on('mouseleave', 'wards-3d', function () { map.getCanvas().style.cursor = ''; showHover(null); });
       map.on('click', function (e) { var hit = map.queryRenderedFeatures(e.point, { layers: ['wards-3d'] })[0]; selectWard(hit ? Number(hit.properties._id) : null); });
@@ -366,9 +390,21 @@
   var hash = D.parseHash();
   if (hash.m) { var mi = METRICS.map(function (m) { return m.key; }).indexOf(hash.m); if (mi >= 0) st.metric = mi; }
   if (hash.y && YEARS.indexOf(+hash.y) >= 0) st.year = +hash.y;
+  if (hash.w) wantWard = String(hash.w);
   buildPanel(); sync();
   renderStatus('Loading map…');
-  json('data/delhi_wards_infra.geojson').then(function (g) {
+  var optional = function (u) { return json(u).catch(function () { return null; }); };
+  Promise.all([json('data/delhi_wards_infra.geojson'), optional('data/staged/open_buildings_ward_heights/ward_buildings_2023.json'), optional('data/staged/copernicus_dem_ward_elevation/ward_elevation_2026.json')]).then(function (all) {
+    var g = all[0], bld = {}, elv = {};
+    if (all[1]) all[1].wards.forEach(function (w) { bld[String(w.Ward_No)] = w; });
+    var lo = Infinity; if (all[2]) all[2].rows.forEach(function (w) { elv[String(w.ward_no)] = w; lo = Math.min(lo, w.mean_m); });
+    g.features.forEach(function (f) {
+      var b = bld[String(f.properties.Ward_No)], e = elv[String(f.properties.Ward_No)], a = Number(f.properties.areaSqKm) || (b && b.cellsKm2);
+      f.properties.meanBuildingHeightM = b ? b.meanBuildingHeightM : null;
+      f.properties.builtShare = b ? b.builtShare : null;
+      f.properties.volumeDensity = b && a ? Math.round(b.volumeMillionM3 / a * 100) / 100 : null;
+      f.properties.elevMeanM = e ? Math.round((e.mean_m - lo) * 10) / 10 : null;
+    });
     wards = g;
     g.features.forEach(function (f, i) { f.properties._id = i; });
     var pct = function (key) { var v = g.features.map(function (f) { return Number(f.properties[key]) || 0; }), s = v.slice().sort(function (a, b) { return a - b; }); return v.map(function (x) { var lo = s.indexOf(x), hi = s.lastIndexOf(x); return (lo + (hi - lo) / 2) / (s.length - 1); }); };

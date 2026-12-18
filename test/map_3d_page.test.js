@@ -150,3 +150,13 @@ test('police stations and liquor vends: data files exist with usable points, and
   assert.ok(script.includes('Liquor vends within 250 m / 500 m (approximate)') && script.includes('Nearest police station'));
   for (const id of ['pol', 'liq']) assert.ok(html.includes('id="' + id + '"'));
 });
+
+test('the 3D link carries the selected ward and opens on it; the phone layout keeps the ward card clear of the legend', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'assets', 'page-3d.js'), 'utf8').replace(/\r\n/g, '\n');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site.css'), 'utf8').replace(/\r\n/g, '\n');
+  assert.match(src, /'&w=' \+ encodeURIComponent\(f\.properties\.Ward_No\)/, 'the link includes the ward');
+  assert.match(src, /function openLinkedWard\(\)/);
+  assert.match(src, /if \(hash\.w\) wantWard = String\(hash\.w\);/);
+  assert.match(src, /ui\.legend\.hidden = st\.sel != null && isNarrow\(\)/);
+  assert.match(css, /\.m3-card:not\(\.tour-card\) \{ top: auto; bottom: 12px; max-height: 58%; \}/);
+});

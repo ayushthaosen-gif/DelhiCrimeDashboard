@@ -354,6 +354,7 @@ body.map3d { display: flex; flex-direction: column; }
 .m3-hover { position: absolute; pointer-events: none; z-index: 4; min-width: 180px; max-width: 260px; padding: 9px 12px; background: var(--ink); color: var(--bg); font-size: 13px; display: flex; flex-direction: column; gap: 1px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
 .m3-hover b { font-size: 14px; }
 .m3-card { position: absolute; top: 12px; right: 12px; width: min(330px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-top: 4px solid var(--accent); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.22); z-index: 5; }
+@media (max-width: 760px) { .m3-card:not(.tour-card) { top: auto; bottom: 12px; max-height: 58%; } .m3-legend[hidden] { display: none; } }
 .m3-card.tour-card { border-top-color: var(--bar); width: min(340px, calc(100% - 24px)); z-index: 6; }
 .m3-card h2 { font-size: 19px; font-weight: 700; }
 .m3-card .sub { font-size: 13px; color: var(--ink3); }

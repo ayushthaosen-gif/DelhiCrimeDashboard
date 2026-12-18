@@ -1,0 +1,2754 @@
+{
+ "source": "Google Open Buildings 2.5D Temporal, 2023-06-30 inference",
+ "cellMetres": 10.0,
+ "presenceThreshold": 0.5,
+ "tiles": [
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390dc_2023_06_30/tile_axZ3X4o2pdU.tif",
+   "bytes": 49476446,
+   "sha256": "d690f459bb1a3d6ae637d3dbb9ea931761c592b5bdc4d815fbda3ae0c0f067d0"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390dc_2023_06_30/tile_HwAIK8vZoyk.tif",
+   "bytes": 189412565,
+   "sha256": "4106949db9e448a69a7b180aab77552d729f784296af05eaf7a1d7d528d1560e"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390dc_2023_06_30/tile_5ac-b1moAvc.tif",
+   "bytes": 544392192,
+   "sha256": "cd03c180261454ac4591157369654503fcf2d67368015eea942fa0bddb2c1a07"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390dc_2023_06_30/tile_R59U4zgIrYs.tif",
+   "bytes": 240044676,
+   "sha256": "5ba8c95b92809600fc349baeaab0a7b81357950f66e2d2d9d8a689fc87dbad4e"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390dc_2023_06_30/tile_E58HED_KVEA.tif",
+   "bytes": 171371145,
+   "sha256": "5f458d4b626fa6e2bc0f70bc8a421194b675173d869d245611912bcfcb589735"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390dc_2023_06_30/tile_1vqCoEK-zH4.tif",
+   "bytes": 40546559,
+   "sha256": "c466c41908ab14620d6f633c4c13f01c1126d5b0614cf3c8e43c411af35a286d"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390cc_2023_06_30/tile_fBicCgTXWeo.tif",
+   "bytes": 670859881,
+   "sha256": "8ef4e1470a0cc783c87ead0549aa709572d8abf1c5bf7cb964bdaa69c670397d"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390cc_2023_06_30/tile_vTdEVzKK_CU.tif",
+   "bytes": 1338613444,
+   "sha256": "9e67cafbb7f83beaed5bb6682273c3ec3e396c036aa77be7bfc320089298c42d"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390cc_2023_06_30/tile_zhhKy_23IMc.tif",
+   "bytes": 1583127707,
+   "sha256": "d0fbbfa375ce11af78144928d090fc94c765f60472e48dcad0463557832206c3"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390cc_2023_06_30/tile_yvn9tJ50Crg.tif",
+   "bytes": 638082166,
+   "sha256": "abf114ce22f87deb2ce80311fed508f0fe8faf46e18908c80e6462020b1d34a8"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390cc_2023_06_30/tile_Qr2UuN0Uqew.tif",
+   "bytes": 872054114,
+   "sha256": "ebfe3717072ecb0623b021947f582b26dac422893756385a7ff50b7846d16d09"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390cc_2023_06_30/tile_HuFv2zjJQx4.tif",
+   "bytes": 1158347272,
+   "sha256": "bf239bb0694bc769091984a6492370cff99587cfffac510db3e6b7e2717ec391"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390cc_2023_06_30/tile_01tQ-ZTLgco.tif",
+   "bytes": 1233196038,
+   "sha256": "baf0e58dd07fc956c99012118a824eeecbcc1064a7c18f9635c29b84299893b3"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390c4_2023_06_30/tile_LEsoihBT0zI.tif",
+   "bytes": 146927514,
+   "sha256": "8261ca1a960f08958557ea809be4acb2fbc5d4c37093dcde7de596f2d6f32a68"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile_xoCrKcteQf8.tif",
+   "bytes": 235561490,
+   "sha256": "3f48b7c768040ea5a77a3edbc4e1f054c389174cab5ac6d63501f97c8a75acab"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile_Eygv2tvZJKw.tif",
+   "bytes": 226840597,
+   "sha256": "51aca0844536caab1598c728eb39f204d4677856df456021f4185086643aaf52"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile_6SDqm_0VADU.tif",
+   "bytes": 1248756284,
+   "sha256": "d395e86c7f4372e65c0f862df778054112c98be0379ece310cfa188c9d30d4ee"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile_BWyY-uBvqTM.tif",
+   "bytes": 232073132,
+   "sha256": "8fb979efd382534e4ddc484689937552f91ab50f991402ec5b70ba7ca8aa08ef"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile_HTIaU_-TOUM.tif",
+   "bytes": 1213881396,
+   "sha256": "440705488d10709374d4f9f4416c6f33d50244fb0413ff3e03455204f2894293"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile_waMkZY0gy1U.tif",
+   "bytes": 1021372631,
+   "sha256": "56b8149d75bc7bdca0ae1153e9575039c0639e3e484fcabf367c041f507c68cf"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile_XKtmDijESNM.tif",
+   "bytes": 794721126,
+   "sha256": "938c0b79f74d5f801cd1bbe80ca990c737a8f6658fc6ee0ad4d03761d368f5db"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile_b3ZZmoKjTF0.tif",
+   "bytes": 958816096,
+   "sha256": "83a07a1581d6f2bf206a2dff77bdef246107dac162630b692dc947adb64cdbea"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile_xnAYGAmlS9E.tif",
+   "bytes": 71525278,
+   "sha256": "76bf9440fb440e626fd96c507af6d754313409800b3326ad9011760b1e92cf4d"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile_puWc7qtWkjo.tif",
+   "bytes": 240777614,
+   "sha256": "2681faceb491a730aaf23ccb4c82c00999616098c76b7e7c75e8618bb29501b9"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile__s61Ka1ChoM.tif",
+   "bytes": 1410215515,
+   "sha256": "a7c2d27173229e0e55e203e13faa60e92f029dfa529d69a871e161bf0a60ea9a"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile_S6-rq5jEic8.tif",
+   "bytes": 266386141,
+   "sha256": "0392ccb08cfb4e60bafbd4b264eb6a414c85f38f557422a0ea80f9d53a4c3b5b"
+  },
+  {
+   "uri": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/390d4_2023_06_30/tile_xkz19n50B2g.tif",
+   "bytes": 515184486,
+   "sha256": "06758499c36cdcc13fc964ac88df19f059c0e66c77d3fed46b8076c43910907c"
+  }
+ ],
+ "wards": [
+  {
+   "Ward_No": "CANT_1",
+   "cellsKm2": 1.274,
+   "coverage": 1.0,
+   "footprintKm2": 0.14,
+   "builtShare": 0.1099,
+   "meanBuildingHeightM": 8.55,
+   "volumeMillionM3": 1.197
+  },
+  {
+   "Ward_No": "CANT_2",
+   "cellsKm2": 8.758,
+   "coverage": 1.0,
+   "footprintKm2": 0.5769,
+   "builtShare": 0.0659,
+   "meanBuildingHeightM": 6.86,
+   "volumeMillionM3": 3.958
+  },
+  {
+   "Ward_No": "CANT_4",
+   "cellsKm2": 8.375,
+   "coverage": 0.999,
+   "footprintKm2": 0.5725,
+   "builtShare": 0.0684,
+   "meanBuildingHeightM": 8.61,
+   "volumeMillionM3": 4.931
+  },
+  {
+   "Ward_No": "CANT_5",
+   "cellsKm2": 3.488,
+   "coverage": 1.0,
+   "footprintKm2": 0.3123,
+   "builtShare": 0.0895,
+   "meanBuildingHeightM": 8.04,
+   "volumeMillionM3": 2.51
+  },
+  {
+   "Ward_No": "CANT_6",
+   "cellsKm2": 15.246,
+   "coverage": 0.998,
+   "footprintKm2": 1.0323,
+   "builtShare": 0.0677,
+   "meanBuildingHeightM": 8.88,
+   "volumeMillionM3": 9.17
+  },
+  {
+   "Ward_No": "CANT_7",
+   "cellsKm2": 3.885,
+   "coverage": 1.0,
+   "footprintKm2": 0.3673,
+   "builtShare": 0.0946,
+   "meanBuildingHeightM": 6.53,
+   "volumeMillionM3": 2.398
+  },
+  {
+   "Ward_No": "CANT_8",
+   "cellsKm2": 1.752,
+   "coverage": 1.0,
+   "footprintKm2": 0.1487,
+   "builtShare": 0.0849,
+   "meanBuildingHeightM": 9.21,
+   "volumeMillionM3": 1.37
+  },
+  {
+   "Ward_No": "CANT_3",
+   "cellsKm2": 5.081,
+   "coverage": 1.0,
+   "footprintKm2": 0.3186,
+   "builtShare": 0.0627,
+   "meanBuildingHeightM": 7.03,
+   "volumeMillionM3": 2.238
+  },
+  {
+   "Ward_No": "NDMC_1",
+   "cellsKm2": 3.938,
+   "coverage": 0.996,
+   "footprintKm2": 0.588,
+   "builtShare": 0.1493,
+   "meanBuildingHeightM": 13.15,
+   "volumeMillionM3": 7.734
+  },
+  {
+   "Ward_No": "NDMC_2",
+   "cellsKm2": 1.837,
+   "coverage": 1.0,
+   "footprintKm2": 0.3626,
+   "builtShare": 0.1974,
+   "meanBuildingHeightM": 10.62,
+   "volumeMillionM3": 3.85
+  },
+  {
+   "Ward_No": "NDMC_3",
+   "cellsKm2": 8.976,
+   "coverage": 1.0,
+   "footprintKm2": 0.3647,
+   "builtShare": 0.0406,
+   "meanBuildingHeightM": 10.26,
+   "volumeMillionM3": 3.742
+  },
+  {
+   "Ward_No": "NDMC_4",
+   "cellsKm2": 4.377,
+   "coverage": 0.996,
+   "footprintKm2": 0.6532,
+   "builtShare": 0.1492,
+   "meanBuildingHeightM": 15.37,
+   "volumeMillionM3": 10.042
+  },
+  {
+   "Ward_No": "NDMC_5",
+   "cellsKm2": 7.963,
+   "coverage": 1.0,
+   "footprintKm2": 0.7551,
+   "builtShare": 0.0948,
+   "meanBuildingHeightM": 8.79,
+   "volumeMillionM3": 6.635
+  },
+  {
+   "Ward_No": "NDMC_7",
+   "cellsKm2": 3.026,
+   "coverage": 1.0,
+   "footprintKm2": 0.4453,
+   "builtShare": 0.1472,
+   "meanBuildingHeightM": 14.14,
+   "volumeMillionM3": 6.295
+  },
+  {
+   "Ward_No": "NDMC_8",
+   "cellsKm2": 1.081,
+   "coverage": 1.0,
+   "footprintKm2": 0.1349,
+   "builtShare": 0.1247,
+   "meanBuildingHeightM": 10.24,
+   "volumeMillionM3": 1.381
+  },
+  {
+   "Ward_No": "NDMC_9",
+   "cellsKm2": 11.014,
+   "coverage": 1.0,
+   "footprintKm2": 1.1432,
+   "builtShare": 0.1038,
+   "meanBuildingHeightM": 9.51,
+   "volumeMillionM3": 10.873
+  },
+  {
+   "Ward_No": "NDMC_6",
+   "cellsKm2": 1.356,
+   "coverage": 1.0,
+   "footprintKm2": 0.2512,
+   "builtShare": 0.1853,
+   "meanBuildingHeightM": 10.01,
+   "volumeMillionM3": 2.514
+  },
+  {
+   "Ward_No": "80",
+   "cellsKm2": 2.613,
+   "coverage": 1.0,
+   "footprintKm2": 0.6232,
+   "builtShare": 0.2386,
+   "meanBuildingHeightM": 8.19,
+   "volumeMillionM3": 5.104
+  },
+  {
+   "Ward_No": "81",
+   "cellsKm2": 2.526,
+   "coverage": 1.0,
+   "footprintKm2": 0.3981,
+   "builtShare": 0.1576,
+   "meanBuildingHeightM": 15.39,
+   "volumeMillionM3": 6.125
+  },
+  {
+   "Ward_No": "82",
+   "cellsKm2": 0.337,
+   "coverage": 1.0,
+   "footprintKm2": 0.2106,
+   "builtShare": 0.6254,
+   "meanBuildingHeightM": 7.59,
+   "volumeMillionM3": 1.598
+  },
+  {
+   "Ward_No": "83",
+   "cellsKm2": 0.357,
+   "coverage": 1.0,
+   "footprintKm2": 0.2282,
+   "builtShare": 0.6399,
+   "meanBuildingHeightM": 7.8,
+   "volumeMillionM3": 1.781
+  },
+  {
+   "Ward_No": "85",
+   "cellsKm2": 0.773,
+   "coverage": 1.0,
+   "footprintKm2": 0.2979,
+   "builtShare": 0.3855,
+   "meanBuildingHeightM": 9.02,
+   "volumeMillionM3": 2.687
+  },
+  {
+   "Ward_No": "108",
+   "cellsKm2": 1.42,
+   "coverage": 0.994,
+   "footprintKm2": 0.7737,
+   "builtShare": 0.545,
+   "meanBuildingHeightM": 9.63,
+   "volumeMillionM3": 7.454
+  },
+  {
+   "Ward_No": "109",
+   "cellsKm2": 2.934,
+   "coverage": 0.995,
+   "footprintKm2": 1.0183,
+   "builtShare": 0.347,
+   "meanBuildingHeightM": 10.19,
+   "volumeMillionM3": 10.376
+  },
+  {
+   "Ward_No": "11",
+   "cellsKm2": 2.58,
+   "coverage": 1.0,
+   "footprintKm2": 0.529,
+   "builtShare": 0.205,
+   "meanBuildingHeightM": 11.3,
+   "volumeMillionM3": 5.98
+  },
+  {
+   "Ward_No": "117",
+   "cellsKm2": 2.274,
+   "coverage": 1.0,
+   "footprintKm2": 0.6417,
+   "builtShare": 0.2822,
+   "meanBuildingHeightM": 11.02,
+   "volumeMillionM3": 7.073
+  },
+  {
+   "Ward_No": "118",
+   "cellsKm2": 2.17,
+   "coverage": 0.995,
+   "footprintKm2": 0.4318,
+   "builtShare": 0.199,
+   "meanBuildingHeightM": 8.94,
+   "volumeMillionM3": 3.86
+  },
+  {
+   "Ward_No": "119",
+   "cellsKm2": 1.487,
+   "coverage": 1.0,
+   "footprintKm2": 0.9712,
+   "builtShare": 0.6529,
+   "meanBuildingHeightM": 9.22,
+   "volumeMillionM3": 8.958
+  },
+  {
+   "Ward_No": "120",
+   "cellsKm2": 0.778,
+   "coverage": 1.0,
+   "footprintKm2": 0.4859,
+   "builtShare": 0.6242,
+   "meanBuildingHeightM": 9.04,
+   "volumeMillionM3": 4.392
+  },
+  {
+   "Ward_No": "133",
+   "cellsKm2": 77.919,
+   "coverage": 0.998,
+   "footprintKm2": 2.0065,
+   "builtShare": 0.0258,
+   "meanBuildingHeightM": 4.76,
+   "volumeMillionM3": 9.552
+  },
+  {
+   "Ward_No": "134",
+   "cellsKm2": 22.065,
+   "coverage": 0.999,
+   "footprintKm2": 2.3223,
+   "builtShare": 0.1052,
+   "meanBuildingHeightM": 5.83,
+   "volumeMillionM3": 13.532
+  },
+  {
+   "Ward_No": "135",
+   "cellsKm2": 9.786,
+   "coverage": 1.0,
+   "footprintKm2": 1.7643,
+   "builtShare": 0.1803,
+   "meanBuildingHeightM": 10.6,
+   "volumeMillionM3": 18.696
+  },
+  {
+   "Ward_No": "140",
+   "cellsKm2": 77.052,
+   "coverage": 0.999,
+   "footprintKm2": 2.6803,
+   "builtShare": 0.0348,
+   "meanBuildingHeightM": 4.79,
+   "volumeMillionM3": 12.847
+  },
+  {
+   "Ward_No": "241",
+   "cellsKm2": 2.148,
+   "coverage": 0.994,
+   "footprintKm2": 0.4669,
+   "builtShare": 0.2173,
+   "meanBuildingHeightM": 10.06,
+   "volumeMillionM3": 4.699
+  },
+  {
+   "Ward_No": "242",
+   "cellsKm2": 0.964,
+   "coverage": 1.0,
+   "footprintKm2": 0.2689,
+   "builtShare": 0.279,
+   "meanBuildingHeightM": 8.38,
+   "volumeMillionM3": 2.253
+  },
+  {
+   "Ward_No": "243",
+   "cellsKm2": 0.618,
+   "coverage": 0.987,
+   "footprintKm2": 0.1735,
+   "builtShare": 0.2808,
+   "meanBuildingHeightM": 9.53,
+   "volumeMillionM3": 1.654
+  },
+  {
+   "Ward_No": "244",
+   "cellsKm2": 1.054,
+   "coverage": 1.0,
+   "footprintKm2": 0.2785,
+   "builtShare": 0.2643,
+   "meanBuildingHeightM": 9.01,
+   "volumeMillionM3": 2.51
+  },
+  {
+   "Ward_No": "245",
+   "cellsKm2": 0.913,
+   "coverage": 0.997,
+   "footprintKm2": 0.5639,
+   "builtShare": 0.6178,
+   "meanBuildingHeightM": 9.07,
+   "volumeMillionM3": 5.113
+  },
+  {
+   "Ward_No": "246",
+   "cellsKm2": 0.937,
+   "coverage": 1.0,
+   "footprintKm2": 0.4681,
+   "builtShare": 0.4997,
+   "meanBuildingHeightM": 8.7,
+   "volumeMillionM3": 4.074
+  },
+  {
+   "Ward_No": "247",
+   "cellsKm2": 1.638,
+   "coverage": 1.0,
+   "footprintKm2": 0.7195,
+   "builtShare": 0.4392,
+   "meanBuildingHeightM": 8.97,
+   "volumeMillionM3": 6.454
+  },
+  {
+   "Ward_No": "248",
+   "cellsKm2": 1.206,
+   "coverage": 1.0,
+   "footprintKm2": 0.5765,
+   "builtShare": 0.4779,
+   "meanBuildingHeightM": 9.32,
+   "volumeMillionM3": 5.375
+  },
+  {
+   "Ward_No": "249",
+   "cellsKm2": 0.583,
+   "coverage": 1.0,
+   "footprintKm2": 0.382,
+   "builtShare": 0.6556,
+   "meanBuildingHeightM": 8.14,
+   "volumeMillionM3": 3.109
+  },
+  {
+   "Ward_No": "250",
+   "cellsKm2": 0.402,
+   "coverage": 1.0,
+   "footprintKm2": 0.1846,
+   "builtShare": 0.4592,
+   "meanBuildingHeightM": 9.31,
+   "volumeMillionM3": 1.719
+  },
+  {
+   "Ward_No": "252",
+   "cellsKm2": 0.751,
+   "coverage": 1.0,
+   "footprintKm2": 0.4887,
+   "builtShare": 0.6504,
+   "meanBuildingHeightM": 7.9,
+   "volumeMillionM3": 3.858
+  },
+  {
+   "Ward_No": "255",
+   "cellsKm2": 0.781,
+   "coverage": 1.0,
+   "footprintKm2": 0.5149,
+   "builtShare": 0.6596,
+   "meanBuildingHeightM": 7.78,
+   "volumeMillionM3": 4.004
+  },
+  {
+   "Ward_No": "256",
+   "cellsKm2": 1.326,
+   "coverage": 1.0,
+   "footprintKm2": 0.5868,
+   "builtShare": 0.4425,
+   "meanBuildingHeightM": 9.43,
+   "volumeMillionM3": 5.536
+  },
+  {
+   "Ward_No": "257",
+   "cellsKm2": 0.575,
+   "coverage": 1.0,
+   "footprintKm2": 0.3557,
+   "builtShare": 0.6184,
+   "meanBuildingHeightM": 8.55,
+   "volumeMillionM3": 3.042
+  },
+  {
+   "Ward_No": "258",
+   "cellsKm2": 1.473,
+   "coverage": 1.0,
+   "footprintKm2": 0.5937,
+   "builtShare": 0.4032,
+   "meanBuildingHeightM": 8.77,
+   "volumeMillionM3": 5.205
+  },
+  {
+   "Ward_No": "259",
+   "cellsKm2": 0.616,
+   "coverage": 1.0,
+   "footprintKm2": 0.2858,
+   "builtShare": 0.4642,
+   "meanBuildingHeightM": 9.01,
+   "volumeMillionM3": 2.574
+  },
+  {
+   "Ward_No": "260",
+   "cellsKm2": 0.711,
+   "coverage": 1.0,
+   "footprintKm2": 0.4652,
+   "builtShare": 0.6542,
+   "meanBuildingHeightM": 8.72,
+   "volumeMillionM3": 4.055
+  },
+  {
+   "Ward_No": "261",
+   "cellsKm2": 1.649,
+   "coverage": 1.0,
+   "footprintKm2": 0.7099,
+   "builtShare": 0.4304,
+   "meanBuildingHeightM": 7.18,
+   "volumeMillionM3": 5.098
+  },
+  {
+   "Ward_No": "262",
+   "cellsKm2": 1.183,
+   "coverage": 1.0,
+   "footprintKm2": 0.4978,
+   "builtShare": 0.4209,
+   "meanBuildingHeightM": 8.08,
+   "volumeMillionM3": 4.022
+  },
+  {
+   "Ward_No": "263",
+   "cellsKm2": 1.844,
+   "coverage": 0.991,
+   "footprintKm2": 0.9332,
+   "builtShare": 0.506,
+   "meanBuildingHeightM": 7.58,
+   "volumeMillionM3": 7.07
+  },
+  {
+   "Ward_No": "264",
+   "cellsKm2": 2.534,
+   "coverage": 1.0,
+   "footprintKm2": 1.0424,
+   "builtShare": 0.4113,
+   "meanBuildingHeightM": 7.54,
+   "volumeMillionM3": 7.857
+  },
+  {
+   "Ward_No": "265",
+   "cellsKm2": 1.741,
+   "coverage": 1.0,
+   "footprintKm2": 0.9522,
+   "builtShare": 0.5468,
+   "meanBuildingHeightM": 7.25,
+   "volumeMillionM3": 6.899
+  },
+  {
+   "Ward_No": "266",
+   "cellsKm2": 1.254,
+   "coverage": 1.0,
+   "footprintKm2": 0.8174,
+   "builtShare": 0.6516,
+   "meanBuildingHeightM": 7.97,
+   "volumeMillionM3": 6.516
+  },
+  {
+   "Ward_No": "268",
+   "cellsKm2": 1.288,
+   "coverage": 1.0,
+   "footprintKm2": 0.8111,
+   "builtShare": 0.6298,
+   "meanBuildingHeightM": 7.81,
+   "volumeMillionM3": 6.336
+  },
+  {
+   "Ward_No": "269",
+   "cellsKm2": 1.125,
+   "coverage": 1.0,
+   "footprintKm2": 0.6288,
+   "builtShare": 0.5587,
+   "meanBuildingHeightM": 8.03,
+   "volumeMillionM3": 5.048
+  },
+  {
+   "Ward_No": "271",
+   "cellsKm2": 2.081,
+   "coverage": 0.998,
+   "footprintKm2": 1.2268,
+   "builtShare": 0.5895,
+   "meanBuildingHeightM": 7.45,
+   "volumeMillionM3": 9.138
+  },
+  {
+   "Ward_No": "272",
+   "cellsKm2": 6.776,
+   "coverage": 0.998,
+   "footprintKm2": 1.4884,
+   "builtShare": 0.2197,
+   "meanBuildingHeightM": 6.94,
+   "volumeMillionM3": 10.323
+  },
+  {
+   "Ward_No": "154",
+   "cellsKm2": 7.393,
+   "coverage": 1.0,
+   "footprintKm2": 0.643,
+   "builtShare": 0.087,
+   "meanBuildingHeightM": 11.17,
+   "volumeMillionM3": 7.182
+  },
+  {
+   "Ward_No": "156",
+   "cellsKm2": 1.348,
+   "coverage": 1.0,
+   "footprintKm2": 0.3877,
+   "builtShare": 0.2875,
+   "meanBuildingHeightM": 10.99,
+   "volumeMillionM3": 4.26
+  },
+  {
+   "Ward_No": "157",
+   "cellsKm2": 3.031,
+   "coverage": 1.0,
+   "footprintKm2": 0.5078,
+   "builtShare": 0.1675,
+   "meanBuildingHeightM": 14.35,
+   "volumeMillionM3": 7.286
+  },
+  {
+   "Ward_No": "160",
+   "cellsKm2": 1.79,
+   "coverage": 1.0,
+   "footprintKm2": 0.4636,
+   "builtShare": 0.259,
+   "meanBuildingHeightM": 10.91,
+   "volumeMillionM3": 5.057
+  },
+  {
+   "Ward_No": "161",
+   "cellsKm2": 5.553,
+   "coverage": 1.0,
+   "footprintKm2": 0.8683,
+   "builtShare": 0.1564,
+   "meanBuildingHeightM": 11.07,
+   "volumeMillionM3": 9.616
+  },
+  {
+   "Ward_No": "162",
+   "cellsKm2": 1.028,
+   "coverage": 1.0,
+   "footprintKm2": 0.4439,
+   "builtShare": 0.432,
+   "meanBuildingHeightM": 11.08,
+   "volumeMillionM3": 4.917
+  },
+  {
+   "Ward_No": "159",
+   "cellsKm2": 3.383,
+   "coverage": 1.0,
+   "footprintKm2": 0.7971,
+   "builtShare": 0.2356,
+   "meanBuildingHeightM": 11.04,
+   "volumeMillionM3": 8.802
+  },
+  {
+   "Ward_No": "165",
+   "cellsKm2": 5.73,
+   "coverage": 1.0,
+   "footprintKm2": 0.8243,
+   "builtShare": 0.1439,
+   "meanBuildingHeightM": 9.51,
+   "volumeMillionM3": 7.838
+  },
+  {
+   "Ward_No": "166",
+   "cellsKm2": 1.212,
+   "coverage": 1.0,
+   "footprintKm2": 0.2751,
+   "builtShare": 0.2271,
+   "meanBuildingHeightM": 8.48,
+   "volumeMillionM3": 2.333
+  },
+  {
+   "Ward_No": "168",
+   "cellsKm2": 3.206,
+   "coverage": 1.0,
+   "footprintKm2": 0.5143,
+   "builtShare": 0.1604,
+   "meanBuildingHeightM": 8.95,
+   "volumeMillionM3": 4.603
+  },
+  {
+   "Ward_No": "171",
+   "cellsKm2": 5.698,
+   "coverage": 0.996,
+   "footprintKm2": 0.4067,
+   "builtShare": 0.0714,
+   "meanBuildingHeightM": 9.86,
+   "volumeMillionM3": 4.01
+  },
+  {
+   "Ward_No": "180",
+   "cellsKm2": 1.409,
+   "coverage": 1.0,
+   "footprintKm2": 0.2262,
+   "builtShare": 0.1606,
+   "meanBuildingHeightM": 10.42,
+   "volumeMillionM3": 2.357
+  },
+  {
+   "Ward_No": "181",
+   "cellsKm2": 3.497,
+   "coverage": 0.994,
+   "footprintKm2": 0.9599,
+   "builtShare": 0.2745,
+   "meanBuildingHeightM": 8.09,
+   "volumeMillionM3": 7.763
+  },
+  {
+   "Ward_No": "182",
+   "cellsKm2": 0.497,
+   "coverage": 1.0,
+   "footprintKm2": 0.1938,
+   "builtShare": 0.3901,
+   "meanBuildingHeightM": 10.52,
+   "volumeMillionM3": 2.038
+  },
+  {
+   "Ward_No": "183",
+   "cellsKm2": 0.493,
+   "coverage": 1.0,
+   "footprintKm2": 0.2214,
+   "builtShare": 0.4488,
+   "meanBuildingHeightM": 10.68,
+   "volumeMillionM3": 2.364
+  },
+  {
+   "Ward_No": "184",
+   "cellsKm2": 1.817,
+   "coverage": 1.0,
+   "footprintKm2": 0.2962,
+   "builtShare": 0.163,
+   "meanBuildingHeightM": 9.64,
+   "volumeMillionM3": 2.856
+  },
+  {
+   "Ward_No": "185",
+   "cellsKm2": 2.756,
+   "coverage": 0.996,
+   "footprintKm2": 0.5993,
+   "builtShare": 0.2175,
+   "meanBuildingHeightM": 9.51,
+   "volumeMillionM3": 5.701
+  },
+  {
+   "Ward_No": "187",
+   "cellsKm2": 1.703,
+   "coverage": 1.0,
+   "footprintKm2": 0.4606,
+   "builtShare": 0.2705,
+   "meanBuildingHeightM": 7.06,
+   "volumeMillionM3": 3.251
+  },
+  {
+   "Ward_No": "188",
+   "cellsKm2": 4.395,
+   "coverage": 0.997,
+   "footprintKm2": 0.7425,
+   "builtShare": 0.1689,
+   "meanBuildingHeightM": 7.36,
+   "volumeMillionM3": 5.466
+  },
+  {
+   "Ward_No": "189",
+   "cellsKm2": 2.307,
+   "coverage": 1.0,
+   "footprintKm2": 0.6133,
+   "builtShare": 0.2658,
+   "meanBuildingHeightM": 10.71,
+   "volumeMillionM3": 6.569
+  },
+  {
+   "Ward_No": "190",
+   "cellsKm2": 2.277,
+   "coverage": 1.0,
+   "footprintKm2": 0.6183,
+   "builtShare": 0.2715,
+   "meanBuildingHeightM": 10.94,
+   "volumeMillionM3": 6.763
+  },
+  {
+   "Ward_No": "191",
+   "cellsKm2": 4.385,
+   "coverage": 1.0,
+   "footprintKm2": 0.7094,
+   "builtShare": 0.1618,
+   "meanBuildingHeightM": 10.25,
+   "volumeMillionM3": 7.275
+  },
+  {
+   "Ward_No": "192",
+   "cellsKm2": 3.736,
+   "coverage": 1.0,
+   "footprintKm2": 0.9843,
+   "builtShare": 0.2635,
+   "meanBuildingHeightM": 12.01,
+   "volumeMillionM3": 11.818
+  },
+  {
+   "Ward_No": "193",
+   "cellsKm2": 4.325,
+   "coverage": 1.0,
+   "footprintKm2": 0.7333,
+   "builtShare": 0.1695,
+   "meanBuildingHeightM": 10.38,
+   "volumeMillionM3": 7.615
+  },
+  {
+   "Ward_No": "194",
+   "cellsKm2": 2.773,
+   "coverage": 1.0,
+   "footprintKm2": 0.5603,
+   "builtShare": 0.2021,
+   "meanBuildingHeightM": 11.0,
+   "volumeMillionM3": 6.164
+  },
+  {
+   "Ward_No": "195",
+   "cellsKm2": 0.524,
+   "coverage": 1.0,
+   "footprintKm2": 0.233,
+   "builtShare": 0.4448,
+   "meanBuildingHeightM": 10.27,
+   "volumeMillionM3": 2.392
+  },
+  {
+   "Ward_No": "196",
+   "cellsKm2": 1.225,
+   "coverage": 1.0,
+   "footprintKm2": 0.4595,
+   "builtShare": 0.3751,
+   "meanBuildingHeightM": 9.86,
+   "volumeMillionM3": 4.53
+  },
+  {
+   "Ward_No": "197",
+   "cellsKm2": 6.579,
+   "coverage": 0.996,
+   "footprintKm2": 0.7849,
+   "builtShare": 0.1193,
+   "meanBuildingHeightM": 7.21,
+   "volumeMillionM3": 5.656
+  },
+  {
+   "Ward_No": "198",
+   "cellsKm2": 2.968,
+   "coverage": 1.0,
+   "footprintKm2": 0.5614,
+   "builtShare": 0.1892,
+   "meanBuildingHeightM": 8.61,
+   "volumeMillionM3": 4.832
+  },
+  {
+   "Ward_No": "199",
+   "cellsKm2": 4.171,
+   "coverage": 0.995,
+   "footprintKm2": 0.9077,
+   "builtShare": 0.2176,
+   "meanBuildingHeightM": 9.11,
+   "volumeMillionM3": 8.269
+  },
+  {
+   "Ward_No": "200",
+   "cellsKm2": 2.288,
+   "coverage": 1.0,
+   "footprintKm2": 0.5635,
+   "builtShare": 0.2463,
+   "meanBuildingHeightM": 8.53,
+   "volumeMillionM3": 4.809
+  },
+  {
+   "Ward_No": "201",
+   "cellsKm2": 3.66,
+   "coverage": 0.992,
+   "footprintKm2": 1.0643,
+   "builtShare": 0.2908,
+   "meanBuildingHeightM": 7.29,
+   "volumeMillionM3": 7.763
+  },
+  {
+   "Ward_No": "202",
+   "cellsKm2": 2.709,
+   "coverage": 1.0,
+   "footprintKm2": 1.4352,
+   "builtShare": 0.5298,
+   "meanBuildingHeightM": 6.92,
+   "volumeMillionM3": 9.934
+  },
+  {
+   "Ward_No": "203",
+   "cellsKm2": 2.459,
+   "coverage": 0.989,
+   "footprintKm2": 0.5989,
+   "builtShare": 0.2436,
+   "meanBuildingHeightM": 8.56,
+   "volumeMillionM3": 5.13
+  },
+  {
+   "Ward_No": "204",
+   "cellsKm2": 1.444,
+   "coverage": 1.0,
+   "footprintKm2": 0.64,
+   "builtShare": 0.4431,
+   "meanBuildingHeightM": 8.02,
+   "volumeMillionM3": 5.131
+  },
+  {
+   "Ward_No": "206",
+   "cellsKm2": 3.694,
+   "coverage": 1.0,
+   "footprintKm2": 0.9407,
+   "builtShare": 0.2546,
+   "meanBuildingHeightM": 9.83,
+   "volumeMillionM3": 9.252
+  },
+  {
+   "Ward_No": "84",
+   "cellsKm2": 0.238,
+   "coverage": 1.0,
+   "footprintKm2": 0.1561,
+   "builtShare": 0.6549,
+   "meanBuildingHeightM": 8.22,
+   "volumeMillionM3": 1.283
+  },
+  {
+   "Ward_No": "86",
+   "cellsKm2": 0.53,
+   "coverage": 1.0,
+   "footprintKm2": 0.3482,
+   "builtShare": 0.6573,
+   "meanBuildingHeightM": 7.64,
+   "volumeMillionM3": 2.66
+  },
+  {
+   "Ward_No": "87",
+   "cellsKm2": 0.424,
+   "coverage": 1.0,
+   "footprintKm2": 0.2405,
+   "builtShare": 0.5671,
+   "meanBuildingHeightM": 8.14,
+   "volumeMillionM3": 1.957
+  },
+  {
+   "Ward_No": "88",
+   "cellsKm2": 0.75,
+   "coverage": 1.0,
+   "footprintKm2": 0.3234,
+   "builtShare": 0.4312,
+   "meanBuildingHeightM": 9.04,
+   "volumeMillionM3": 2.923
+  },
+  {
+   "Ward_No": "89",
+   "cellsKm2": 1.037,
+   "coverage": 1.0,
+   "footprintKm2": 0.4647,
+   "builtShare": 0.448,
+   "meanBuildingHeightM": 9.47,
+   "volumeMillionM3": 4.4
+  },
+  {
+   "Ward_No": "146",
+   "cellsKm2": 0.804,
+   "coverage": 0.995,
+   "footprintKm2": 0.508,
+   "builtShare": 0.6315,
+   "meanBuildingHeightM": 8.21,
+   "volumeMillionM3": 4.171
+  },
+  {
+   "Ward_No": "150",
+   "cellsKm2": 9.504,
+   "coverage": 1.0,
+   "footprintKm2": 0.645,
+   "builtShare": 0.0679,
+   "meanBuildingHeightM": 8.68,
+   "volumeMillionM3": 5.596
+  },
+  {
+   "Ward_No": "151",
+   "cellsKm2": 1.106,
+   "coverage": 1.0,
+   "footprintKm2": 0.3374,
+   "builtShare": 0.305,
+   "meanBuildingHeightM": 9.78,
+   "volumeMillionM3": 3.302
+  },
+  {
+   "Ward_No": "152",
+   "cellsKm2": 1.884,
+   "coverage": 1.0,
+   "footprintKm2": 0.6493,
+   "builtShare": 0.3446,
+   "meanBuildingHeightM": 9.32,
+   "volumeMillionM3": 6.054
+  },
+  {
+   "Ward_No": "173",
+   "cellsKm2": 10.386,
+   "coverage": 0.999,
+   "footprintKm2": 1.3454,
+   "builtShare": 0.1295,
+   "meanBuildingHeightM": 8.38,
+   "volumeMillionM3": 11.279
+  },
+  {
+   "Ward_No": "174",
+   "cellsKm2": 13.088,
+   "coverage": 1.0,
+   "footprintKm2": 2.2322,
+   "builtShare": 0.1706,
+   "meanBuildingHeightM": 8.45,
+   "volumeMillionM3": 18.865
+  },
+  {
+   "Ward_No": "175",
+   "cellsKm2": 31.917,
+   "coverage": 1.0,
+   "footprintKm2": 2.2193,
+   "builtShare": 0.0695,
+   "meanBuildingHeightM": 6.15,
+   "volumeMillionM3": 13.646
+  },
+  {
+   "Ward_No": "176",
+   "cellsKm2": 46.508,
+   "coverage": 1.0,
+   "footprintKm2": 2.4416,
+   "builtShare": 0.0525,
+   "meanBuildingHeightM": 5.95,
+   "volumeMillionM3": 14.535
+  },
+  {
+   "Ward_No": "207",
+   "cellsKm2": 8.22,
+   "coverage": 0.999,
+   "footprintKm2": 0.6853,
+   "builtShare": 0.0834,
+   "meanBuildingHeightM": 7.56,
+   "volumeMillionM3": 5.183
+  },
+  {
+   "Ward_No": "208",
+   "cellsKm2": 7.354,
+   "coverage": 0.998,
+   "footprintKm2": 0.9901,
+   "builtShare": 0.1346,
+   "meanBuildingHeightM": 10.32,
+   "volumeMillionM3": 10.214
+  },
+  {
+   "Ward_No": "231",
+   "cellsKm2": 1.015,
+   "coverage": 1.0,
+   "footprintKm2": 0.6097,
+   "builtShare": 0.6006,
+   "meanBuildingHeightM": 10.51,
+   "volumeMillionM3": 6.405
+  },
+  {
+   "Ward_No": "232",
+   "cellsKm2": 0.871,
+   "coverage": 1.0,
+   "footprintKm2": 0.5685,
+   "builtShare": 0.6524,
+   "meanBuildingHeightM": 10.3,
+   "volumeMillionM3": 5.853
+  },
+  {
+   "Ward_No": "234",
+   "cellsKm2": 0.988,
+   "coverage": 1.0,
+   "footprintKm2": 0.4393,
+   "builtShare": 0.4447,
+   "meanBuildingHeightM": 9.69,
+   "volumeMillionM3": 4.255
+  },
+  {
+   "Ward_No": "235",
+   "cellsKm2": 0.881,
+   "coverage": 1.0,
+   "footprintKm2": 0.4977,
+   "builtShare": 0.5648,
+   "meanBuildingHeightM": 9.62,
+   "volumeMillionM3": 4.786
+  },
+  {
+   "Ward_No": "236",
+   "cellsKm2": 1.3,
+   "coverage": 1.0,
+   "footprintKm2": 0.627,
+   "builtShare": 0.4823,
+   "meanBuildingHeightM": 9.18,
+   "volumeMillionM3": 5.757
+  },
+  {
+   "Ward_No": "237",
+   "cellsKm2": 0.88,
+   "coverage": 1.0,
+   "footprintKm2": 0.4963,
+   "builtShare": 0.5636,
+   "meanBuildingHeightM": 9.43,
+   "volumeMillionM3": 4.681
+  },
+  {
+   "Ward_No": "238",
+   "cellsKm2": 1.21,
+   "coverage": 0.994,
+   "footprintKm2": 0.4977,
+   "builtShare": 0.4112,
+   "meanBuildingHeightM": 9.48,
+   "volumeMillionM3": 4.718
+  },
+  {
+   "Ward_No": "239",
+   "cellsKm2": 2.407,
+   "coverage": 0.998,
+   "footprintKm2": 0.7311,
+   "builtShare": 0.3038,
+   "meanBuildingHeightM": 10.88,
+   "volumeMillionM3": 7.956
+  },
+  {
+   "Ward_No": "240",
+   "cellsKm2": 0.965,
+   "coverage": 1.0,
+   "footprintKm2": 0.2854,
+   "builtShare": 0.2958,
+   "meanBuildingHeightM": 9.63,
+   "volumeMillionM3": 2.748
+  },
+  {
+   "Ward_No": "103",
+   "cellsKm2": 3.127,
+   "coverage": 1.0,
+   "footprintKm2": 0.938,
+   "builtShare": 0.3,
+   "meanBuildingHeightM": 10.15,
+   "volumeMillionM3": 9.522
+  },
+  {
+   "Ward_No": "96",
+   "cellsKm2": 0.834,
+   "coverage": 1.0,
+   "footprintKm2": 0.3724,
+   "builtShare": 0.4463,
+   "meanBuildingHeightM": 9.85,
+   "volumeMillionM3": 3.67
+  },
+  {
+   "Ward_No": "97",
+   "cellsKm2": 3.376,
+   "coverage": 0.995,
+   "footprintKm2": 1.2537,
+   "builtShare": 0.3714,
+   "meanBuildingHeightM": 9.96,
+   "volumeMillionM3": 12.484
+  },
+  {
+   "Ward_No": "98",
+   "cellsKm2": 1.595,
+   "coverage": 1.0,
+   "footprintKm2": 0.5699,
+   "builtShare": 0.3573,
+   "meanBuildingHeightM": 10.33,
+   "volumeMillionM3": 5.888
+  },
+  {
+   "Ward_No": "122",
+   "cellsKm2": 9.839,
+   "coverage": 0.997,
+   "footprintKm2": 2.8489,
+   "builtShare": 0.2895,
+   "meanBuildingHeightM": 6.65,
+   "volumeMillionM3": 18.934
+  },
+  {
+   "Ward_No": "71",
+   "cellsKm2": 1.054,
+   "coverage": 1.0,
+   "footprintKm2": 0.3329,
+   "builtShare": 0.3158,
+   "meanBuildingHeightM": 9.55,
+   "volumeMillionM3": 3.179
+  },
+  {
+   "Ward_No": "72",
+   "cellsKm2": 2.813,
+   "coverage": 1.0,
+   "footprintKm2": 0.7074,
+   "builtShare": 0.2515,
+   "meanBuildingHeightM": 10.48,
+   "volumeMillionM3": 7.412
+  },
+  {
+   "Ward_No": "69",
+   "cellsKm2": 2.415,
+   "coverage": 1.0,
+   "footprintKm2": 0.6556,
+   "builtShare": 0.2715,
+   "meanBuildingHeightM": 10.24,
+   "volumeMillionM3": 6.711
+  },
+  {
+   "Ward_No": "74",
+   "cellsKm2": 2.489,
+   "coverage": 1.0,
+   "footprintKm2": 0.8596,
+   "builtShare": 0.3454,
+   "meanBuildingHeightM": 8.51,
+   "volumeMillionM3": 7.319
+  },
+  {
+   "Ward_No": "75",
+   "cellsKm2": 1.221,
+   "coverage": 1.0,
+   "footprintKm2": 0.3119,
+   "builtShare": 0.2555,
+   "meanBuildingHeightM": 9.34,
+   "volumeMillionM3": 2.913
+  },
+  {
+   "Ward_No": "76",
+   "cellsKm2": 1.076,
+   "coverage": 1.0,
+   "footprintKm2": 0.5148,
+   "builtShare": 0.4785,
+   "meanBuildingHeightM": 8.97,
+   "volumeMillionM3": 4.62
+  },
+  {
+   "Ward_No": "77",
+   "cellsKm2": 3.458,
+   "coverage": 1.0,
+   "footprintKm2": 0.5168,
+   "builtShare": 0.1495,
+   "meanBuildingHeightM": 7.81,
+   "volumeMillionM3": 4.037
+  },
+  {
+   "Ward_No": "78",
+   "cellsKm2": 3.661,
+   "coverage": 1.0,
+   "footprintKm2": 0.5908,
+   "builtShare": 0.1614,
+   "meanBuildingHeightM": 8.57,
+   "volumeMillionM3": 5.062
+  },
+  {
+   "Ward_No": "79",
+   "cellsKm2": 0.773,
+   "coverage": 1.0,
+   "footprintKm2": 0.3498,
+   "builtShare": 0.4523,
+   "meanBuildingHeightM": 8.22,
+   "volumeMillionM3": 2.876
+  },
+  {
+   "Ward_No": "114",
+   "cellsKm2": 1.532,
+   "coverage": 0.995,
+   "footprintKm2": 0.599,
+   "builtShare": 0.3911,
+   "meanBuildingHeightM": 10.28,
+   "volumeMillionM3": 6.158
+  },
+  {
+   "Ward_No": "115",
+   "cellsKm2": 0.974,
+   "coverage": 0.985,
+   "footprintKm2": 0.4453,
+   "builtShare": 0.4574,
+   "meanBuildingHeightM": 9.71,
+   "volumeMillionM3": 4.322
+  },
+  {
+   "Ward_No": "116",
+   "cellsKm2": 2.65,
+   "coverage": 0.995,
+   "footprintKm2": 0.615,
+   "builtShare": 0.2321,
+   "meanBuildingHeightM": 10.08,
+   "volumeMillionM3": 6.2
+  },
+  {
+   "Ward_No": "125",
+   "cellsKm2": 1.779,
+   "coverage": 1.0,
+   "footprintKm2": 0.9618,
+   "builtShare": 0.5406,
+   "meanBuildingHeightM": 8.62,
+   "volumeMillionM3": 8.289
+  },
+  {
+   "Ward_No": "126",
+   "cellsKm2": 0.856,
+   "coverage": 1.0,
+   "footprintKm2": 0.4918,
+   "builtShare": 0.5744,
+   "meanBuildingHeightM": 8.74,
+   "volumeMillionM3": 4.3
+  },
+  {
+   "Ward_No": "127",
+   "cellsKm2": 0.814,
+   "coverage": 1.0,
+   "footprintKm2": 0.4973,
+   "builtShare": 0.6113,
+   "meanBuildingHeightM": 9.63,
+   "volumeMillionM3": 4.791
+  },
+  {
+   "Ward_No": "128",
+   "cellsKm2": 1.945,
+   "coverage": 1.0,
+   "footprintKm2": 1.2595,
+   "builtShare": 0.6475,
+   "meanBuildingHeightM": 8.47,
+   "volumeMillionM3": 10.662
+  },
+  {
+   "Ward_No": "129",
+   "cellsKm2": 1.42,
+   "coverage": 0.993,
+   "footprintKm2": 0.7605,
+   "builtShare": 0.5357,
+   "meanBuildingHeightM": 8.95,
+   "volumeMillionM3": 6.809
+  },
+  {
+   "Ward_No": "136",
+   "cellsKm2": 12.168,
+   "coverage": 1.0,
+   "footprintKm2": 1.8855,
+   "builtShare": 0.155,
+   "meanBuildingHeightM": 13.71,
+   "volumeMillionM3": 25.852
+  },
+  {
+   "Ward_No": "137",
+   "cellsKm2": 10.682,
+   "coverage": 1.0,
+   "footprintKm2": 3.349,
+   "builtShare": 0.3135,
+   "meanBuildingHeightM": 5.93,
+   "volumeMillionM3": 19.865
+  },
+  {
+   "Ward_No": "209",
+   "cellsKm2": 1.659,
+   "coverage": 0.988,
+   "footprintKm2": 0.4747,
+   "builtShare": 0.2861,
+   "meanBuildingHeightM": 8.69,
+   "volumeMillionM3": 4.127
+  },
+  {
+   "Ward_No": "21",
+   "cellsKm2": 4.832,
+   "coverage": 1.0,
+   "footprintKm2": 0.9714,
+   "builtShare": 0.201,
+   "meanBuildingHeightM": 10.44,
+   "volumeMillionM3": 10.139
+  },
+  {
+   "Ward_No": "210",
+   "cellsKm2": 0.912,
+   "coverage": 1.0,
+   "footprintKm2": 0.3117,
+   "builtShare": 0.3416,
+   "meanBuildingHeightM": 8.73,
+   "volumeMillionM3": 2.721
+  },
+  {
+   "Ward_No": "211",
+   "cellsKm2": 3.634,
+   "coverage": 0.999,
+   "footprintKm2": 0.0709,
+   "builtShare": 0.0195,
+   "meanBuildingHeightM": 15.0,
+   "volumeMillionM3": 1.064
+  },
+  {
+   "Ward_No": "212",
+   "cellsKm2": 1.638,
+   "coverage": 0.994,
+   "footprintKm2": 0.5437,
+   "builtShare": 0.332,
+   "meanBuildingHeightM": 11.04,
+   "volumeMillionM3": 6.005
+  },
+  {
+   "Ward_No": "213",
+   "cellsKm2": 0.455,
+   "coverage": 1.0,
+   "footprintKm2": 0.1476,
+   "builtShare": 0.3242,
+   "meanBuildingHeightM": 8.39,
+   "volumeMillionM3": 1.238
+  },
+  {
+   "Ward_No": "214",
+   "cellsKm2": 4.568,
+   "coverage": 0.998,
+   "footprintKm2": 0.8259,
+   "builtShare": 0.1808,
+   "meanBuildingHeightM": 9.61,
+   "volumeMillionM3": 7.934
+  },
+  {
+   "Ward_No": "215",
+   "cellsKm2": 1.566,
+   "coverage": 1.0,
+   "footprintKm2": 0.4731,
+   "builtShare": 0.3021,
+   "meanBuildingHeightM": 9.38,
+   "volumeMillionM3": 4.436
+  },
+  {
+   "Ward_No": "216",
+   "cellsKm2": 2.039,
+   "coverage": 0.994,
+   "footprintKm2": 0.4153,
+   "builtShare": 0.2037,
+   "meanBuildingHeightM": 8.33,
+   "volumeMillionM3": 3.458
+  },
+  {
+   "Ward_No": "217",
+   "cellsKm2": 0.895,
+   "coverage": 0.986,
+   "footprintKm2": 0.2924,
+   "builtShare": 0.3266,
+   "meanBuildingHeightM": 10.91,
+   "volumeMillionM3": 3.19
+  },
+  {
+   "Ward_No": "68",
+   "cellsKm2": 2.036,
+   "coverage": 1.0,
+   "footprintKm2": 0.6076,
+   "builtShare": 0.2984,
+   "meanBuildingHeightM": 9.64,
+   "volumeMillionM3": 5.856
+  },
+  {
+   "Ward_No": "67",
+   "cellsKm2": 1.911,
+   "coverage": 1.0,
+   "footprintKm2": 0.456,
+   "builtShare": 0.2386,
+   "meanBuildingHeightM": 10.18,
+   "volumeMillionM3": 4.64
+  },
+  {
+   "Ward_No": "66",
+   "cellsKm2": 2.354,
+   "coverage": 1.0,
+   "footprintKm2": 0.4789,
+   "builtShare": 0.2034,
+   "meanBuildingHeightM": 10.99,
+   "volumeMillionM3": 5.264
+  },
+  {
+   "Ward_No": "65",
+   "cellsKm2": 1.261,
+   "coverage": 1.0,
+   "footprintKm2": 0.2512,
+   "builtShare": 0.1993,
+   "meanBuildingHeightM": 9.96,
+   "volumeMillionM3": 2.501
+  },
+  {
+   "Ward_No": "64",
+   "cellsKm2": 1.018,
+   "coverage": 1.0,
+   "footprintKm2": 0.2147,
+   "builtShare": 0.211,
+   "meanBuildingHeightM": 17.37,
+   "volumeMillionM3": 3.729
+  },
+  {
+   "Ward_No": "63",
+   "cellsKm2": 2.041,
+   "coverage": 1.0,
+   "footprintKm2": 0.7133,
+   "builtShare": 0.3494,
+   "meanBuildingHeightM": 11.96,
+   "volumeMillionM3": 8.529
+  },
+  {
+   "Ward_No": "62",
+   "cellsKm2": 2.508,
+   "coverage": 1.0,
+   "footprintKm2": 0.7465,
+   "builtShare": 0.2977,
+   "meanBuildingHeightM": 9.63,
+   "volumeMillionM3": 7.193
+  },
+  {
+   "Ward_No": "61",
+   "cellsKm2": 0.953,
+   "coverage": 1.0,
+   "footprintKm2": 0.5515,
+   "builtShare": 0.5787,
+   "meanBuildingHeightM": 9.37,
+   "volumeMillionM3": 5.168
+  },
+  {
+   "Ward_No": "60",
+   "cellsKm2": 3.981,
+   "coverage": 1.0,
+   "footprintKm2": 0.884,
+   "builtShare": 0.222,
+   "meanBuildingHeightM": 10.85,
+   "volumeMillionM3": 9.587
+  },
+  {
+   "Ward_No": "59",
+   "cellsKm2": 3.331,
+   "coverage": 1.0,
+   "footprintKm2": 0.6178,
+   "builtShare": 0.1855,
+   "meanBuildingHeightM": 9.21,
+   "volumeMillionM3": 5.691
+  },
+  {
+   "Ward_No": "58",
+   "cellsKm2": 2.157,
+   "coverage": 1.0,
+   "footprintKm2": 0.5236,
+   "builtShare": 0.2428,
+   "meanBuildingHeightM": 10.46,
+   "volumeMillionM3": 5.479
+  },
+  {
+   "Ward_No": "57",
+   "cellsKm2": 2.959,
+   "coverage": 0.993,
+   "footprintKm2": 0.667,
+   "builtShare": 0.2254,
+   "meanBuildingHeightM": 10.41,
+   "volumeMillionM3": 6.944
+  },
+  {
+   "Ward_No": "56",
+   "cellsKm2": 2.142,
+   "coverage": 1.0,
+   "footprintKm2": 0.4991,
+   "builtShare": 0.233,
+   "meanBuildingHeightM": 11.26,
+   "volumeMillionM3": 5.619
+  },
+  {
+   "Ward_No": "55",
+   "cellsKm2": 2.22,
+   "coverage": 1.0,
+   "footprintKm2": 0.4896,
+   "builtShare": 0.2205,
+   "meanBuildingHeightM": 11.16,
+   "volumeMillionM3": 5.463
+  },
+  {
+   "Ward_No": "54",
+   "cellsKm2": 2.47,
+   "coverage": 1.0,
+   "footprintKm2": 0.5422,
+   "builtShare": 0.2195,
+   "meanBuildingHeightM": 10.52,
+   "volumeMillionM3": 5.705
+  },
+  {
+   "Ward_No": "53",
+   "cellsKm2": 2.383,
+   "coverage": 1.0,
+   "footprintKm2": 0.6047,
+   "builtShare": 0.2538,
+   "meanBuildingHeightM": 11.08,
+   "volumeMillionM3": 6.698
+  },
+  {
+   "Ward_No": "52",
+   "cellsKm2": 1.209,
+   "coverage": 1.0,
+   "footprintKm2": 0.4337,
+   "builtShare": 0.3588,
+   "meanBuildingHeightM": 10.98,
+   "volumeMillionM3": 4.76
+  },
+  {
+   "Ward_No": "51",
+   "cellsKm2": 2.262,
+   "coverage": 1.0,
+   "footprintKm2": 0.6451,
+   "builtShare": 0.2852,
+   "meanBuildingHeightM": 12.17,
+   "volumeMillionM3": 7.854
+  },
+  {
+   "Ward_No": "50",
+   "cellsKm2": 3.026,
+   "coverage": 1.0,
+   "footprintKm2": 0.4923,
+   "builtShare": 0.1627,
+   "meanBuildingHeightM": 13.36,
+   "volumeMillionM3": 6.58
+  },
+  {
+   "Ward_No": "48",
+   "cellsKm2": 1.457,
+   "coverage": 1.0,
+   "footprintKm2": 0.3823,
+   "builtShare": 0.2624,
+   "meanBuildingHeightM": 10.96,
+   "volumeMillionM3": 4.189
+  },
+  {
+   "Ward_No": "46",
+   "cellsKm2": 0.888,
+   "coverage": 0.984,
+   "footprintKm2": 0.2915,
+   "builtShare": 0.3283,
+   "meanBuildingHeightM": 11.37,
+   "volumeMillionM3": 3.313
+  },
+  {
+   "Ward_No": "45",
+   "cellsKm2": 2.175,
+   "coverage": 1.0,
+   "footprintKm2": 0.6841,
+   "builtShare": 0.3146,
+   "meanBuildingHeightM": 10.5,
+   "volumeMillionM3": 7.182
+  },
+  {
+   "Ward_No": "44",
+   "cellsKm2": 5.63,
+   "coverage": 0.996,
+   "footprintKm2": 1.9077,
+   "builtShare": 0.3388,
+   "meanBuildingHeightM": 7.44,
+   "volumeMillionM3": 14.193
+  },
+  {
+   "Ward_No": "43",
+   "cellsKm2": 2.44,
+   "coverage": 1.0,
+   "footprintKm2": 1.2308,
+   "builtShare": 0.5044,
+   "meanBuildingHeightM": 7.41,
+   "volumeMillionM3": 9.118
+  },
+  {
+   "Ward_No": "42",
+   "cellsKm2": 1.873,
+   "coverage": 0.994,
+   "footprintKm2": 0.6621,
+   "builtShare": 0.3535,
+   "meanBuildingHeightM": 10.78,
+   "volumeMillionM3": 7.136
+  },
+  {
+   "Ward_No": "41",
+   "cellsKm2": 2.775,
+   "coverage": 0.999,
+   "footprintKm2": 0.6883,
+   "builtShare": 0.2481,
+   "meanBuildingHeightM": 11.23,
+   "volumeMillionM3": 7.732
+  },
+  {
+   "Ward_No": "40",
+   "cellsKm2": 0.855,
+   "coverage": 1.0,
+   "footprintKm2": 0.335,
+   "builtShare": 0.3919,
+   "meanBuildingHeightM": 7.75,
+   "volumeMillionM3": 2.597
+  },
+  {
+   "Ward_No": "37",
+   "cellsKm2": 0.813,
+   "coverage": 1.0,
+   "footprintKm2": 0.2457,
+   "builtShare": 0.3021,
+   "meanBuildingHeightM": 8.92,
+   "volumeMillionM3": 2.191
+  },
+  {
+   "Ward_No": "35",
+   "cellsKm2": 2.977,
+   "coverage": 1.0,
+   "footprintKm2": 1.6322,
+   "builtShare": 0.5482,
+   "meanBuildingHeightM": 6.8,
+   "volumeMillionM3": 11.101
+  },
+  {
+   "Ward_No": "29",
+   "cellsKm2": 37.745,
+   "coverage": 0.999,
+   "footprintKm2": 2.4188,
+   "builtShare": 0.0641,
+   "meanBuildingHeightM": 5.41,
+   "volumeMillionM3": 13.075
+  },
+  {
+   "Ward_No": "27",
+   "cellsKm2": 46.55,
+   "coverage": 0.998,
+   "footprintKm2": 3.5411,
+   "builtShare": 0.0761,
+   "meanBuildingHeightM": 6.96,
+   "volumeMillionM3": 24.642
+  },
+  {
+   "Ward_No": "25",
+   "cellsKm2": 8.463,
+   "coverage": 0.998,
+   "footprintKm2": 2.1755,
+   "builtShare": 0.2571,
+   "meanBuildingHeightM": 8.86,
+   "volumeMillionM3": 19.277
+  },
+  {
+   "Ward_No": "24",
+   "cellsKm2": 2.088,
+   "coverage": 0.991,
+   "footprintKm2": 0.8515,
+   "builtShare": 0.4079,
+   "meanBuildingHeightM": 9.12,
+   "volumeMillionM3": 7.765
+  },
+  {
+   "Ward_No": "230",
+   "cellsKm2": 1.253,
+   "coverage": 1.0,
+   "footprintKm2": 0.4827,
+   "builtShare": 0.3852,
+   "meanBuildingHeightM": 10.98,
+   "volumeMillionM3": 5.299
+  },
+  {
+   "Ward_No": "229",
+   "cellsKm2": 2.041,
+   "coverage": 1.0,
+   "footprintKm2": 0.7908,
+   "builtShare": 0.3875,
+   "meanBuildingHeightM": 9.63,
+   "volumeMillionM3": 7.617
+  },
+  {
+   "Ward_No": "228",
+   "cellsKm2": 3.493,
+   "coverage": 0.996,
+   "footprintKm2": 0.9673,
+   "builtShare": 0.2769,
+   "meanBuildingHeightM": 12.03,
+   "volumeMillionM3": 11.638
+  },
+  {
+   "Ward_No": "227",
+   "cellsKm2": 4.524,
+   "coverage": 0.997,
+   "footprintKm2": 0.8455,
+   "builtShare": 0.1869,
+   "meanBuildingHeightM": 11.18,
+   "volumeMillionM3": 9.456
+  },
+  {
+   "Ward_No": "225",
+   "cellsKm2": 4.4,
+   "coverage": 0.995,
+   "footprintKm2": 1.0265,
+   "builtShare": 0.2333,
+   "meanBuildingHeightM": 12.25,
+   "volumeMillionM3": 12.58
+  },
+  {
+   "Ward_No": "UNWARDED_1",
+   "cellsKm2": 37.108,
+   "coverage": 0.998,
+   "footprintKm2": 0.6059,
+   "builtShare": 0.0163,
+   "meanBuildingHeightM": 10.53,
+   "volumeMillionM3": 6.378
+  },
+  {
+   "Ward_No": "223",
+   "cellsKm2": 1.151,
+   "coverage": 0.995,
+   "footprintKm2": 0.5392,
+   "builtShare": 0.4687,
+   "meanBuildingHeightM": 9.85,
+   "volumeMillionM3": 5.31
+  },
+  {
+   "Ward_No": "222",
+   "cellsKm2": 0.918,
+   "coverage": 1.0,
+   "footprintKm2": 0.5664,
+   "builtShare": 0.6168,
+   "meanBuildingHeightM": 10.53,
+   "volumeMillionM3": 5.966
+  },
+  {
+   "Ward_No": "22",
+   "cellsKm2": 2.082,
+   "coverage": 1.0,
+   "footprintKm2": 0.6163,
+   "builtShare": 0.296,
+   "meanBuildingHeightM": 10.74,
+   "volumeMillionM3": 6.621
+  },
+  {
+   "Ward_No": "219",
+   "cellsKm2": 2.332,
+   "coverage": 0.988,
+   "footprintKm2": 0.4305,
+   "builtShare": 0.1846,
+   "meanBuildingHeightM": 10.19,
+   "volumeMillionM3": 4.386
+  },
+  {
+   "Ward_No": "218",
+   "cellsKm2": 0.904,
+   "coverage": 0.999,
+   "footprintKm2": 0.4941,
+   "builtShare": 0.5463,
+   "meanBuildingHeightM": 8.76,
+   "volumeMillionM3": 4.33
+  },
+  {
+   "Ward_No": "100",
+   "cellsKm2": 2.243,
+   "coverage": 1.0,
+   "footprintKm2": 0.381,
+   "builtShare": 0.1699,
+   "meanBuildingHeightM": 13.41,
+   "volumeMillionM3": 5.11
+  },
+  {
+   "Ward_No": "147",
+   "cellsKm2": 2.32,
+   "coverage": 1.0,
+   "footprintKm2": 0.9678,
+   "builtShare": 0.4171,
+   "meanBuildingHeightM": 9.81,
+   "volumeMillionM3": 9.494
+  },
+  {
+   "Ward_No": "131",
+   "cellsKm2": 0.654,
+   "coverage": 1.0,
+   "footprintKm2": 0.2973,
+   "builtShare": 0.4545,
+   "meanBuildingHeightM": 8.81,
+   "volumeMillionM3": 2.618
+  },
+  {
+   "Ward_No": "132",
+   "cellsKm2": 0.63,
+   "coverage": 1.0,
+   "footprintKm2": 0.4172,
+   "builtShare": 0.6622,
+   "meanBuildingHeightM": 8.7,
+   "volumeMillionM3": 3.63
+  },
+  {
+   "Ward_No": "30",
+   "cellsKm2": 53.025,
+   "coverage": 0.998,
+   "footprintKm2": 5.441,
+   "builtShare": 0.1026,
+   "meanBuildingHeightM": 6.75,
+   "volumeMillionM3": 36.712
+  },
+  {
+   "Ward_No": "95",
+   "cellsKm2": 2.375,
+   "coverage": 0.996,
+   "footprintKm2": 0.698,
+   "builtShare": 0.2939,
+   "meanBuildingHeightM": 10.74,
+   "volumeMillionM3": 7.494
+  },
+  {
+   "Ward_No": "94",
+   "cellsKm2": 1.059,
+   "coverage": 0.995,
+   "footprintKm2": 0.4199,
+   "builtShare": 0.3965,
+   "meanBuildingHeightM": 8.81,
+   "volumeMillionM3": 3.701
+  },
+  {
+   "Ward_No": "92",
+   "cellsKm2": 0.755,
+   "coverage": 0.999,
+   "footprintKm2": 0.2934,
+   "builtShare": 0.3884,
+   "meanBuildingHeightM": 9.76,
+   "volumeMillionM3": 2.863
+  },
+  {
+   "Ward_No": "91",
+   "cellsKm2": 2.283,
+   "coverage": 1.0,
+   "footprintKm2": 0.7593,
+   "builtShare": 0.3326,
+   "meanBuildingHeightM": 12.49,
+   "volumeMillionM3": 9.485
+  },
+  {
+   "Ward_No": "90",
+   "cellsKm2": 1.454,
+   "coverage": 1.0,
+   "footprintKm2": 0.3672,
+   "builtShare": 0.2525,
+   "meanBuildingHeightM": 10.52,
+   "volumeMillionM3": 3.862
+  },
+  {
+   "Ward_No": "70",
+   "cellsKm2": 1.372,
+   "coverage": 1.0,
+   "footprintKm2": 0.5164,
+   "builtShare": 0.3764,
+   "meanBuildingHeightM": 9.87,
+   "volumeMillionM3": 5.099
+  },
+  {
+   "Ward_No": "4",
+   "cellsKm2": 53.954,
+   "coverage": 0.999,
+   "footprintKm2": 2.8805,
+   "builtShare": 0.0534,
+   "meanBuildingHeightM": 6.14,
+   "volumeMillionM3": 17.689
+  },
+  {
+   "Ward_No": "3",
+   "cellsKm2": 49.022,
+   "coverage": 0.997,
+   "footprintKm2": 4.9552,
+   "builtShare": 0.1011,
+   "meanBuildingHeightM": 7.31,
+   "volumeMillionM3": 36.238
+  },
+  {
+   "Ward_No": "26",
+   "cellsKm2": 13.2,
+   "coverage": 0.998,
+   "footprintKm2": 1.78,
+   "builtShare": 0.1349,
+   "meanBuildingHeightM": 7.65,
+   "volumeMillionM3": 13.609
+  },
+  {
+   "Ward_No": "2",
+   "cellsKm2": 21.135,
+   "coverage": 0.998,
+   "footprintKm2": 1.9104,
+   "builtShare": 0.0904,
+   "meanBuildingHeightM": 6.07,
+   "volumeMillionM3": 11.592
+  },
+  {
+   "Ward_No": "9",
+   "cellsKm2": 0.992,
+   "coverage": 1.0,
+   "footprintKm2": 0.393,
+   "builtShare": 0.3961,
+   "meanBuildingHeightM": 8.16,
+   "volumeMillionM3": 3.206
+  },
+  {
+   "Ward_No": "8",
+   "cellsKm2": 12.499,
+   "coverage": 0.998,
+   "footprintKm2": 1.9025,
+   "builtShare": 0.1522,
+   "meanBuildingHeightM": 8.04,
+   "volumeMillionM3": 15.298
+  },
+  {
+   "Ward_No": "6",
+   "cellsKm2": 5.534,
+   "coverage": 1.0,
+   "footprintKm2": 2.1779,
+   "builtShare": 0.3935,
+   "meanBuildingHeightM": 7.72,
+   "volumeMillionM3": 16.806
+  },
+  {
+   "Ward_No": "28",
+   "cellsKm2": 56.58,
+   "coverage": 0.998,
+   "footprintKm2": 3.5826,
+   "builtShare": 0.0633,
+   "meanBuildingHeightM": 8.06,
+   "volumeMillionM3": 28.871
+  },
+  {
+   "Ward_No": "19",
+   "cellsKm2": 3.575,
+   "coverage": 1.0,
+   "footprintKm2": 0.9236,
+   "builtShare": 0.2583,
+   "meanBuildingHeightM": 7.32,
+   "volumeMillionM3": 6.763
+  },
+  {
+   "Ward_No": "17",
+   "cellsKm2": 3.069,
+   "coverage": 1.0,
+   "footprintKm2": 0.7824,
+   "builtShare": 0.2549,
+   "meanBuildingHeightM": 8.1,
+   "volumeMillionM3": 6.339
+  },
+  {
+   "Ward_No": "16",
+   "cellsKm2": 0.587,
+   "coverage": 1.0,
+   "footprintKm2": 0.2209,
+   "builtShare": 0.3763,
+   "meanBuildingHeightM": 9.38,
+   "volumeMillionM3": 2.072
+  },
+  {
+   "Ward_No": "15",
+   "cellsKm2": 1.753,
+   "coverage": 1.0,
+   "footprintKm2": 0.5335,
+   "builtShare": 0.3043,
+   "meanBuildingHeightM": 8.83,
+   "volumeMillionM3": 4.71
+  },
+  {
+   "Ward_No": "144",
+   "cellsKm2": 7.487,
+   "coverage": 0.997,
+   "footprintKm2": 1.4944,
+   "builtShare": 0.1996,
+   "meanBuildingHeightM": 8.24,
+   "volumeMillionM3": 12.319
+  },
+  {
+   "Ward_No": "143",
+   "cellsKm2": 21.821,
+   "coverage": 0.996,
+   "footprintKm2": 2.0117,
+   "builtShare": 0.0922,
+   "meanBuildingHeightM": 8.77,
+   "volumeMillionM3": 17.638
+  },
+  {
+   "Ward_No": "141",
+   "cellsKm2": 22.961,
+   "coverage": 0.997,
+   "footprintKm2": 2.4383,
+   "builtShare": 0.1062,
+   "meanBuildingHeightM": 9.17,
+   "volumeMillionM3": 22.371
+  },
+  {
+   "Ward_No": "14",
+   "cellsKm2": 1.34,
+   "coverage": 1.0,
+   "footprintKm2": 0.5645,
+   "builtShare": 0.4212,
+   "meanBuildingHeightM": 9.5,
+   "volumeMillionM3": 5.362
+  },
+  {
+   "Ward_No": "13",
+   "cellsKm2": 6.948,
+   "coverage": 1.0,
+   "footprintKm2": 0.5613,
+   "builtShare": 0.0808,
+   "meanBuildingHeightM": 9.93,
+   "volumeMillionM3": 5.572
+  },
+  {
+   "Ward_No": "12",
+   "cellsKm2": 2.711,
+   "coverage": 1.0,
+   "footprintKm2": 0.6239,
+   "builtShare": 0.2302,
+   "meanBuildingHeightM": 10.44,
+   "volumeMillionM3": 6.511
+  },
+  {
+   "Ward_No": "10",
+   "cellsKm2": 4.779,
+   "coverage": 1.0,
+   "footprintKm2": 0.6794,
+   "builtShare": 0.1422,
+   "meanBuildingHeightM": 9.94,
+   "volumeMillionM3": 6.75
+  },
+  {
+   "Ward_No": "101",
+   "cellsKm2": 2.217,
+   "coverage": 0.991,
+   "footprintKm2": 0.7163,
+   "builtShare": 0.3231,
+   "meanBuildingHeightM": 10.7,
+   "volumeMillionM3": 7.663
+  },
+  {
+   "Ward_No": "102",
+   "cellsKm2": 0.623,
+   "coverage": 0.991,
+   "footprintKm2": 0.1992,
+   "builtShare": 0.32,
+   "meanBuildingHeightM": 10.25,
+   "volumeMillionM3": 2.042
+  },
+  {
+   "Ward_No": "105",
+   "cellsKm2": 2.267,
+   "coverage": 1.0,
+   "footprintKm2": 0.8366,
+   "builtShare": 0.369,
+   "meanBuildingHeightM": 10.03,
+   "volumeMillionM3": 8.388
+  },
+  {
+   "Ward_No": "110",
+   "cellsKm2": 2.403,
+   "coverage": 1.0,
+   "footprintKm2": 0.7469,
+   "builtShare": 0.3108,
+   "meanBuildingHeightM": 9.29,
+   "volumeMillionM3": 6.937
+  },
+  {
+   "Ward_No": "111",
+   "cellsKm2": 2.373,
+   "coverage": 1.0,
+   "footprintKm2": 0.8446,
+   "builtShare": 0.356,
+   "meanBuildingHeightM": 9.75,
+   "volumeMillionM3": 8.239
+  },
+  {
+   "Ward_No": "112",
+   "cellsKm2": 1.397,
+   "coverage": 1.0,
+   "footprintKm2": 0.4573,
+   "builtShare": 0.3273,
+   "meanBuildingHeightM": 10.67,
+   "volumeMillionM3": 4.878
+  },
+  {
+   "Ward_No": "148",
+   "cellsKm2": 1.224,
+   "coverage": 1.0,
+   "footprintKm2": 0.8391,
+   "builtShare": 0.6854,
+   "meanBuildingHeightM": 8.49,
+   "volumeMillionM3": 7.123
+  },
+  {
+   "Ward_No": "23",
+   "cellsKm2": 2.215,
+   "coverage": 0.997,
+   "footprintKm2": 1.1845,
+   "builtShare": 0.5347,
+   "meanBuildingHeightM": 7.66,
+   "volumeMillionM3": 9.076
+  },
+  {
+   "Ward_No": "31",
+   "cellsKm2": 1.927,
+   "coverage": 1.0,
+   "footprintKm2": 0.9418,
+   "builtShare": 0.4888,
+   "meanBuildingHeightM": 7.31,
+   "volumeMillionM3": 6.881
+  },
+  {
+   "Ward_No": "34",
+   "cellsKm2": 5.638,
+   "coverage": 1.0,
+   "footprintKm2": 1.4569,
+   "builtShare": 0.2584,
+   "meanBuildingHeightM": 6.05,
+   "volumeMillionM3": 8.816
+  },
+  {
+   "Ward_No": "39",
+   "cellsKm2": 0.672,
+   "coverage": 1.0,
+   "footprintKm2": 0.2372,
+   "builtShare": 0.3528,
+   "meanBuildingHeightM": 9.27,
+   "volumeMillionM3": 2.198
+  },
+  {
+   "Ward_No": "49",
+   "cellsKm2": 3.368,
+   "coverage": 1.0,
+   "footprintKm2": 0.6819,
+   "builtShare": 0.2025,
+   "meanBuildingHeightM": 10.25,
+   "volumeMillionM3": 6.988
+  },
+  {
+   "Ward_No": "18",
+   "cellsKm2": 6.016,
+   "coverage": 0.998,
+   "footprintKm2": 2.5662,
+   "builtShare": 0.4265,
+   "meanBuildingHeightM": 7.15,
+   "volumeMillionM3": 18.358
+  },
+  {
+   "Ward_No": "254",
+   "cellsKm2": 1.063,
+   "coverage": 1.0,
+   "footprintKm2": 0.5766,
+   "builtShare": 0.5426,
+   "meanBuildingHeightM": 8.19,
+   "volumeMillionM3": 4.721
+  },
+  {
+   "Ward_No": "139",
+   "cellsKm2": 30.829,
+   "coverage": 0.997,
+   "footprintKm2": 2.472,
+   "builtShare": 0.0802,
+   "meanBuildingHeightM": 5.41,
+   "volumeMillionM3": 13.363
+  },
+  {
+   "Ward_No": "99",
+   "cellsKm2": 0.965,
+   "coverage": 1.0,
+   "footprintKm2": 0.3162,
+   "builtShare": 0.3277,
+   "meanBuildingHeightM": 10.66,
+   "volumeMillionM3": 3.371
+  },
+  {
+   "Ward_No": "47",
+   "cellsKm2": 0.878,
+   "coverage": 0.995,
+   "footprintKm2": 0.3017,
+   "builtShare": 0.3438,
+   "meanBuildingHeightM": 10.11,
+   "volumeMillionM3": 3.05
+  },
+  {
+   "Ward_No": "155",
+   "cellsKm2": 1.73,
+   "coverage": 1.0,
+   "footprintKm2": 0.3696,
+   "builtShare": 0.2136,
+   "meanBuildingHeightM": 10.91,
+   "volumeMillionM3": 4.031
+  },
+  {
+   "Ward_No": "145",
+   "cellsKm2": 2.817,
+   "coverage": 0.998,
+   "footprintKm2": 1.364,
+   "builtShare": 0.4843,
+   "meanBuildingHeightM": 8.97,
+   "volumeMillionM3": 12.235
+  },
+  {
+   "Ward_No": "172",
+   "cellsKm2": 22.445,
+   "coverage": 1.0,
+   "footprintKm2": 1.6594,
+   "builtShare": 0.0739,
+   "meanBuildingHeightM": 7.75,
+   "volumeMillionM3": 12.864
+  },
+  {
+   "Ward_No": "226",
+   "cellsKm2": 1.205,
+   "coverage": 1.0,
+   "footprintKm2": 0.5571,
+   "builtShare": 0.4623,
+   "meanBuildingHeightM": 9.62,
+   "volumeMillionM3": 5.361
+  },
+  {
+   "Ward_No": "104",
+   "cellsKm2": 0.577,
+   "coverage": 1.0,
+   "footprintKm2": 0.1936,
+   "builtShare": 0.3353,
+   "meanBuildingHeightM": 10.53,
+   "volumeMillionM3": 2.037
+  },
+  {
+   "Ward_No": "149",
+   "cellsKm2": 4.354,
+   "coverage": 1.0,
+   "footprintKm2": 0.9189,
+   "builtShare": 0.211,
+   "meanBuildingHeightM": 11.41,
+   "volumeMillionM3": 10.486
+  },
+  {
+   "Ward_No": "167",
+   "cellsKm2": 2.301,
+   "coverage": 1.0,
+   "footprintKm2": 0.3663,
+   "builtShare": 0.1592,
+   "meanBuildingHeightM": 11.44,
+   "volumeMillionM3": 4.191
+  },
+  {
+   "Ward_No": "163",
+   "cellsKm2": 3.677,
+   "coverage": 1.0,
+   "footprintKm2": 0.7448,
+   "builtShare": 0.2026,
+   "meanBuildingHeightM": 10.69,
+   "volumeMillionM3": 7.958
+  },
+  {
+   "Ward_No": "164",
+   "cellsKm2": 2.294,
+   "coverage": 1.0,
+   "footprintKm2": 0.643,
+   "builtShare": 0.2803,
+   "meanBuildingHeightM": 11.1,
+   "volumeMillionM3": 7.136
+  },
+  {
+   "Ward_No": "158",
+   "cellsKm2": 1.368,
+   "coverage": 1.0,
+   "footprintKm2": 0.4812,
+   "builtShare": 0.3517,
+   "meanBuildingHeightM": 10.72,
+   "volumeMillionM3": 5.159
+  },
+  {
+   "Ward_No": "130",
+   "cellsKm2": 2.448,
+   "coverage": 0.996,
+   "footprintKm2": 1.1769,
+   "builtShare": 0.4809,
+   "meanBuildingHeightM": 8.94,
+   "volumeMillionM3": 10.521
+  },
+  {
+   "Ward_No": "38",
+   "cellsKm2": 0.58,
+   "coverage": 1.0,
+   "footprintKm2": 0.2102,
+   "builtShare": 0.3624,
+   "meanBuildingHeightM": 9.84,
+   "volumeMillionM3": 2.069
+  },
+  {
+   "Ward_No": "106",
+   "cellsKm2": 0.827,
+   "coverage": 1.0,
+   "footprintKm2": 0.3323,
+   "builtShare": 0.4019,
+   "meanBuildingHeightM": 9.93,
+   "volumeMillionM3": 3.3
+  },
+  {
+   "Ward_No": "169",
+   "cellsKm2": 6.396,
+   "coverage": 1.0,
+   "footprintKm2": 1.1706,
+   "builtShare": 0.183,
+   "meanBuildingHeightM": 9.69,
+   "volumeMillionM3": 11.339
+  },
+  {
+   "Ward_No": "1",
+   "cellsKm2": 20.27,
+   "coverage": 1.0,
+   "footprintKm2": 2.6568,
+   "builtShare": 0.1311,
+   "meanBuildingHeightM": 10.12,
+   "volumeMillionM3": 26.886
+  },
+  {
+   "Ward_No": "5",
+   "cellsKm2": 13.108,
+   "coverage": 0.998,
+   "footprintKm2": 1.5019,
+   "builtShare": 0.1146,
+   "meanBuildingHeightM": 6.63,
+   "volumeMillionM3": 9.959
+  },
+  {
+   "Ward_No": "7",
+   "cellsKm2": 17.333,
+   "coverage": 1.0,
+   "footprintKm2": 2.1934,
+   "builtShare": 0.1265,
+   "meanBuildingHeightM": 6.94,
+   "volumeMillionM3": 15.215
+  },
+  {
+   "Ward_No": "220",
+   "cellsKm2": 1.555,
+   "coverage": 1.0,
+   "footprintKm2": 0.4572,
+   "builtShare": 0.294,
+   "meanBuildingHeightM": 11.08,
+   "volumeMillionM3": 5.067
+  },
+  {
+   "Ward_No": "224",
+   "cellsKm2": 1.772,
+   "coverage": 0.993,
+   "footprintKm2": 0.4332,
+   "builtShare": 0.2444,
+   "meanBuildingHeightM": 10.16,
+   "volumeMillionM3": 4.4
+  },
+  {
+   "Ward_No": "221",
+   "cellsKm2": 1.374,
+   "coverage": 1.0,
+   "footprintKm2": 0.4514,
+   "builtShare": 0.3285,
+   "meanBuildingHeightM": 10.3,
+   "volumeMillionM3": 4.649
+  },
+  {
+   "Ward_No": "233",
+   "cellsKm2": 1.154,
+   "coverage": 1.0,
+   "footprintKm2": 0.4248,
+   "builtShare": 0.368,
+   "meanBuildingHeightM": 9.75,
+   "volumeMillionM3": 4.141
+  },
+  {
+   "Ward_No": "251",
+   "cellsKm2": 1.953,
+   "coverage": 1.0,
+   "footprintKm2": 0.4998,
+   "builtShare": 0.2559,
+   "meanBuildingHeightM": 9.4,
+   "volumeMillionM3": 4.699
+  },
+  {
+   "Ward_No": "253",
+   "cellsKm2": 1.172,
+   "coverage": 1.0,
+   "footprintKm2": 0.506,
+   "builtShare": 0.4317,
+   "meanBuildingHeightM": 7.61,
+   "volumeMillionM3": 3.852
+  },
+  {
+   "Ward_No": "267",
+   "cellsKm2": 0.142,
+   "coverage": 1.0,
+   "footprintKm2": 0.0859,
+   "builtShare": 0.6065,
+   "meanBuildingHeightM": 7.13,
+   "volumeMillionM3": 0.613
+  },
+  {
+   "Ward_No": "177",
+   "cellsKm2": 6.525,
+   "coverage": 1.0,
+   "footprintKm2": 0.0785,
+   "builtShare": 0.012,
+   "meanBuildingHeightM": 15.46,
+   "volumeMillionM3": 1.214
+  },
+  {
+   "Ward_No": "178",
+   "cellsKm2": 2.566,
+   "coverage": 1.0,
+   "footprintKm2": 0.2752,
+   "builtShare": 0.1073,
+   "meanBuildingHeightM": 7.63,
+   "volumeMillionM3": 2.1
+  },
+  {
+   "Ward_No": "170",
+   "cellsKm2": 2.979,
+   "coverage": 1.0,
+   "footprintKm2": 0.3388,
+   "builtShare": 0.1137,
+   "meanBuildingHeightM": 9.07,
+   "volumeMillionM3": 3.074
+  },
+  {
+   "Ward_No": "186",
+   "cellsKm2": 2.796,
+   "coverage": 1.0,
+   "footprintKm2": 0.9203,
+   "builtShare": 0.3292,
+   "meanBuildingHeightM": 7.58,
+   "volumeMillionM3": 6.978
+  },
+  {
+   "Ward_No": "179",
+   "cellsKm2": 2.074,
+   "coverage": 0.999,
+   "footprintKm2": 1.0477,
+   "builtShare": 0.5053,
+   "meanBuildingHeightM": 7.33,
+   "volumeMillionM3": 7.679
+  },
+  {
+   "Ward_No": "205",
+   "cellsKm2": 2.715,
+   "coverage": 1.0,
+   "footprintKm2": 0.7738,
+   "builtShare": 0.285,
+   "meanBuildingHeightM": 9.64,
+   "volumeMillionM3": 7.46
+  },
+  {
+   "Ward_No": "138",
+   "cellsKm2": 1.997,
+   "coverage": 1.0,
+   "footprintKm2": 0.9284,
+   "builtShare": 0.4648,
+   "meanBuildingHeightM": 5.91,
+   "volumeMillionM3": 5.485
+  },
+  {
+   "Ward_No": "20",
+   "cellsKm2": 0.755,
+   "coverage": 1.0,
+   "footprintKm2": 0.2342,
+   "builtShare": 0.3101,
+   "meanBuildingHeightM": 9.08,
+   "volumeMillionM3": 2.127
+  },
+  {
+   "Ward_No": "121",
+   "cellsKm2": 6.521,
+   "coverage": 0.997,
+   "footprintKm2": 2.3844,
+   "builtShare": 0.3656,
+   "meanBuildingHeightM": 6.97,
+   "volumeMillionM3": 16.612
+  },
+  {
+   "Ward_No": "124",
+   "cellsKm2": 2.378,
+   "coverage": 1.0,
+   "footprintKm2": 0.5888,
+   "builtShare": 0.2477,
+   "meanBuildingHeightM": 10.47,
+   "volumeMillionM3": 6.165
+  },
+  {
+   "Ward_No": "123",
+   "cellsKm2": 1.739,
+   "coverage": 1.0,
+   "footprintKm2": 0.7582,
+   "builtShare": 0.4359,
+   "meanBuildingHeightM": 9.02,
+   "volumeMillionM3": 6.836
+  },
+  {
+   "Ward_No": "113",
+   "cellsKm2": 1.285,
+   "coverage": 1.0,
+   "footprintKm2": 0.5095,
+   "builtShare": 0.3965,
+   "meanBuildingHeightM": 9.29,
+   "volumeMillionM3": 4.734
+  },
+  {
+   "Ward_No": "153",
+   "cellsKm2": 5.132,
+   "coverage": 0.998,
+   "footprintKm2": 0.4766,
+   "builtShare": 0.0929,
+   "meanBuildingHeightM": 12.33,
+   "volumeMillionM3": 5.878
+  },
+  {
+   "Ward_No": "93",
+   "cellsKm2": 0.388,
+   "coverage": 0.983,
+   "footprintKm2": 0.2136,
+   "builtShare": 0.5509,
+   "meanBuildingHeightM": 8.47,
+   "volumeMillionM3": 1.809
+  },
+  {
+   "Ward_No": "32",
+   "cellsKm2": 4.028,
+   "coverage": 0.999,
+   "footprintKm2": 1.7004,
+   "builtShare": 0.4222,
+   "meanBuildingHeightM": 6.92,
+   "volumeMillionM3": 11.769
+  },
+  {
+   "Ward_No": "36",
+   "cellsKm2": 1.106,
+   "coverage": 1.0,
+   "footprintKm2": 0.608,
+   "builtShare": 0.5499,
+   "meanBuildingHeightM": 6.76,
+   "volumeMillionM3": 4.108
+  },
+  {
+   "Ward_No": "33",
+   "cellsKm2": 0.789,
+   "coverage": 1.0,
+   "footprintKm2": 0.3713,
+   "builtShare": 0.4706,
+   "meanBuildingHeightM": 6.8,
+   "volumeMillionM3": 2.524
+  },
+  {
+   "Ward_No": "73",
+   "cellsKm2": 1.439,
+   "coverage": 1.0,
+   "footprintKm2": 0.5153,
+   "builtShare": 0.3582,
+   "meanBuildingHeightM": 10.4,
+   "volumeMillionM3": 5.358
+  },
+  {
+   "Ward_No": "107",
+   "cellsKm2": 0.481,
+   "coverage": 0.998,
+   "footprintKm2": 0.2488,
+   "builtShare": 0.5167,
+   "meanBuildingHeightM": 10.15,
+   "volumeMillionM3": 2.526
+  },
+  {
+   "Ward_No": "270",
+   "cellsKm2": 0.481,
+   "coverage": 1.0,
+   "footprintKm2": 0.2539,
+   "builtShare": 0.5276,
+   "meanBuildingHeightM": 6.96,
+   "volumeMillionM3": 1.767
+  },
+  {
+   "Ward_No": "142",
+   "cellsKm2": 0.234,
+   "coverage": 1.0,
+   "footprintKm2": 0.0633,
+   "builtShare": 0.27,
+   "meanBuildingHeightM": 8.77,
+   "volumeMillionM3": 0.555
+  }
+ ]
+}

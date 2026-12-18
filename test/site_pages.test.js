@@ -361,8 +361,10 @@ test('the 3D map reads only ward fields that exist, loads its data by relative p
   const props = new Set(); wards.features.forEach(f => Object.keys(f.properties).forEach(k => props.add(k)));
   const block = src.slice(src.indexOf('var METRICS = ['), src.indexOf('var GROUPS'));
   const entries = [...block.matchAll(/\{ key: '([^']+)'(?:, label: '[^']*')?(?:, kind: '([^']+)')?/g)];
-  assert.equal(entries.length, 12);
-  for (const [, key, kind] of entries) if (!kind) assert.ok(props.has(key), 'ward data has no field ' + key);
+  assert.equal(entries.length, 16);
+  const merged = ['meanBuildingHeightM', 'builtShare', 'volumeDensity', 'elevMeanM']; // joined at load from the staged building and elevation files
+  for (const [, key, kind] of entries) if (!kind && !merged.includes(key)) assert.ok(props.has(key), 'ward data has no field ' + key);
+  for (const f of ['data/staged/open_buildings_ward_heights/ward_buildings_2023.json', 'data/staged/copernicus_dem_ward_elevation/ward_elevation_2026.json']) { assert.ok(src.includes("'" + f + "'"), f); assert.ok(fs.existsSync(path.join(ROOT, f)), f); }
   for (const f of ['data/delhi_wards_infra.geojson', 'data/delhi_crash_prone_zones_2024_all_named_approx.geojson', 'data/poi_markers_latlng.json', 'data/police_markers_latlng.json', 'data/delhi_liquor_vends_all_coordinates_approx.geojson']) {
     assert.ok(src.includes("'" + f + "'"), f);
     assert.ok(fs.existsSync(path.join(ROOT, f)), f);

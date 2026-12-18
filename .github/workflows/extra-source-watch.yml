@@ -1,0 +1,34 @@
+name: Watch extra sources
+on:
+  workflow_dispatch:
+  schedule: [{cron: '41 5 * * 1'}]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - name: Compare with the committed baseline
+        id: diff
+        run: node scripts/watch_extra_sources.mjs --out watch.md
+      # One open issue is kept up to date; a report identical to the last note is not posted again. Nothing is collected here.
+      - name: Open or update the issue
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Extra source watch: new or changed sources"
+          digest=$(sha256sum watch.md | cut -c1-16)
+          printf '\n<!-- watch-digest: %s -->\n' "$digest" >> watch.md
+          existing=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            last=$(gh issue view "$existing" --json body,comments --jq '[.body] + [.comments[].body] | last')
+            if printf '%s' "$last" | grep -q "watch-digest: $digest"; then echo "Same note as the last one; not posting again."; exit 0; fi
+            gh issue comment "$existing" --body-file watch.md
+          else
+            gh issue create --title "$title" --body-file watch.md
+          fi
