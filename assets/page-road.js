@@ -410,6 +410,20 @@
   function syncZoneSeg() {
     D.$('#zones').querySelectorAll('[data-key^="zy-"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-key') === 'zy-' + st.year)); });
   }
+  // ---- national highways, Ministry of Road Transport and Highways, 2021 to 2024: a different road classification from the Bureau's, shown apart ----
+  function appendMorth(sec) {
+    var M = S.morthRoad || {}, nh = M.nh && M.nh[st.year], al = M.all && M.all[st.year];
+    if (!nh || !al) return;
+    sec.appendChild(h('h3', { style: 'font-size:15px;font-weight:600;margin-top:14px' }, 'National highways, Ministry of Road Transport and Highways'));
+    sec.appendChild(h('div', { class: 'overflow' }, h('table', { class: 'tbl' },
+      h('caption', { class: 'sr-only' }, 'Road crashes, persons injured and persons killed on national highways and on all other roads, Delhi, ' + st.year + ', Ministry of Road Transport and Highways'),
+      h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Road'), h('th', { scope: 'col', class: 'num' }, 'Crashes'), h('th', { scope: 'col', class: 'num' }, 'Injured'), h('th', { scope: 'col', class: 'num' }, 'Killed'), h('th', { scope: 'col', class: 'num' }, 'Share of deaths'))),
+      h('tbody', null,
+        h('tr', null, h('th', { scope: 'row' }, 'National highways'), h('td', { class: 'num' }, n(nh.accidents)), h('td', { class: 'num' }, n(nh.injured)), h('td', { class: 'num' }, n(nh.killed)), h('td', { class: 'num' }, Math.round(nh.killed / al.killed * 100) + '%')),
+        h('tr', null, h('th', { scope: 'row' }, 'All other roads'), h('td', { class: 'num' }, n(al.accidents - nh.accidents)), h('td', { class: 'num' }, al.injured == null ? 'not held' : n(al.injured - nh.injured)), h('td', { class: 'num' }, n(al.killed - nh.killed)), h('td', { class: 'num' }, Math.round((al.killed - nh.killed) / al.killed * 100) + '%'))))));
+    sec.appendChild(h('p', { class: 'muted', style: 'font-size:13px' }, 'The Ministry counts Delhi\'s roads differently from the Bureau: it shows no state highways for Delhi and counts expressways with national highways, and its national-highway counts differ from the Bureau\'s in both size and direction (2021: 457 crashes against 565; 2022: 799 against 517). Treat the two tables as two views, not one series. "All other roads" is all roads less national highways. Source: ',
+      h('a', { href: M.source }, 'Road Accidents in India 2024, Annexures 9 to 12'), '. Held for 2021 to 2024.'));
+  }
   // ---- when, where and on what road: NCRB ADSI tables, Delhi (UT), 2014 to 2022 ----
   function renderNcrb() {
     var sec = D.clear(D.$('#ncrb-detail')), N = S.ncrbRoad || {}, r = N[st.year];
@@ -418,6 +432,7 @@
     if (!r) {
       sec.appendChild(scopeLine('Road crashes · Delhi as a whole · National Crime Records Bureau · year in view: ' + st.year));
       sec.appendChild(h('p', { class: 'callout warn', role: 'status' }, h('strong', null, st.year + ': no figure. '), 'The Bureau\'s time-of-day, road-type and place tables are held here for 2014 to 2022.'));
+      appendMorth(sec);
       return;
     }
     sec.appendChild(D.plain('At what time of day crashes happen, on what kind of road, and in what kind of place people are killed, for the year you pick.'));
@@ -455,6 +470,7 @@
     sec.appendChild(bars(PL.map(function (c) { return { l: c[1], v: P[c[0]] }; }).sort(function (a, b) { return b.v - a.v; }), P.grand_total));
     sec.appendChild(h('p', { class: 'muted', style: 'font-size:13px' }, 'A place such as a school or religious place means the crash happened near it; it says nothing about who was killed. "Other places" is whatever the police did not place in another group. Source tables: ',
       h('a', { href: r.sources.time }, '1A.6 time'), ', ', h('a', { href: r.sources.road }, '1A.7 road'), ', ', h('a', { href: r.sources.place }, '1A.11 place'), '. Held for 2014 to 2022.'));
+    appendMorth(sec);
   }
 
   function renderAll() { renderYearBar(); renderTrend(); renderModes(); renderEnforcement(); renderNcrb(); renderDistrictTables(); renderZones(); syncZoneSeg(); renderRoads(); renderStretches(); }

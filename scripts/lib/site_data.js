@@ -119,6 +119,9 @@ function buildSite(continuity) {
       sources: { time: r.sources['1A.6'].url, road: r.sources['1A.7'].url, place: r.sources['1A.11'].url }
     };
   });
+  // Ministry of Road Transport and Highways, Road Accidents in India 2024, Annexures 9 to 12, Delhi national highways 2021 to 2024 (data/staged/morth_ra2024_delhi/); a different road classification from NCRB, kept apart
+  const morthFile = read('data/staged/morth_ra2024_delhi/delhi_national_highways_2021_2024.json');
+  const morthRoad = { source: morthFile.source.url, nh: morthFile.national_highways_delhi, all: morthFile.all_roads_delhi_as_printed };
   const victims = {};
   trendsFile.victims.forEach(v => {
     victims[v.year] = {
@@ -163,7 +166,7 @@ function buildSite(continuity) {
     measure: r.measure, year: r.reference_year, value: r.value, kind: r.value_kind, reportYear: r.report_year, pdfPage: r.source_pdf_page, printedPage: r.source_printed_page,
     url: r.source_url, sha256: r.source_sha256, review: r.review_status, note: r.note
   }));
-  return { trends, trendsEarlier, ncrbRoad, victims, victimsEarly, victimsEarlier, enforcement, enforcementHistory, series, updated: status.updated };
+  return { trends, trendsEarlier, ncrbRoad, morthRoad, victims, victimsEarly, victimsEarlier, enforcement, enforcementHistory, series, updated: status.updated };
 }
 
 function buildRoads() {

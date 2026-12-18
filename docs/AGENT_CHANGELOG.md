@@ -1,3 +1,10 @@
+## [2026-12-18] - Claude (Anthropic) - Road safety: national-highway figures for 2021 to 2024 (Ministry of Road Transport and Highways)
+
+- New staged data `data/staged/morth_ra2024_delhi/`: Delhi's row of Annexures 9 to 12 of *Road Accidents in India 2024* (national-highway crashes, deaths, injured, fatal crashes, 2021 to 2024), with URL, size and SHA-256. The annexures are scanned images, so each row was read from the page image.
+- The report's Delhi all-roads crashes, deaths and fatal crashes equal the Traffic Police series for 2021 to 2024; injured equals it for 2023 and 2024.
+- Road safety page: under "Kind of road", a separate table for national highways and all other roads (2021 to 2024), with a note that the Ministry classifies Delhi's roads differently from the National Crime Records Bureau (no state highways for Delhi, expressways counted with national highways; 2021 national highways 457 crashes against the Bureau's 565, 2022 799 against 517). The two are never joined, and this fills the 2023 and 2024 gap in the Bureau's road-type table only as a separate view.
+- Test: `test/morth_ra2024_delhi.test.js`.
+
 ## [2026-11-05] - Claude (Anthropic) - Road safety: enforcement back to 2011, district tables back to 2011
 
 - New staged data `data/staged/tp_enforcement_2011_2018/`: drink-driving prosecutions and over-speeding challans on the spot 2011 to 2018 (Table 9.3 of the 2015 and 2018 reports; the 2014 and 2015 columns agree between the two), and hit-and-run fatal crashes 2015 to 2018 and share 2014 to 2018 (chapter 8 text), each with URL and SHA-256. Over-speeding challans (to 2018) and camera notices (from 2019) are two rows, never joined. The 2017 hit-and-run share is computed (44.7%): the 2017 report prints 41.8%, a repeat of 2016.
