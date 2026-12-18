@@ -153,3 +153,12 @@ test('Planning mode usability: a ward pick reaches the detail on narrow screens,
   assert.match(src, /id: 'plMap'/);
   assert.match(css, /\.pl-backmap/);
 });
+
+test('Planning offers the building and ground-height layers, with the satellite-estimate caveat', () => {
+  const src = read('assets/page-planning.js'), plan = load('assets/planning-data.js', 'DSO_PLAN');
+  for (const f of ['building_height_m', 'building_cover_pct', 'building_volume_million_m3_per_km2', 'ground_height_m']) {
+    assert.ok(src.includes("field: '" + f + "'"), f + ' has no layer');
+    assert.ok(plan.cols.includes(f), f + ' is not in the Planning data');
+  }
+  assert.match(src, /Estimated from satellite images, not a survey/);
+});

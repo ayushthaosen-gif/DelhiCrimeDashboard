@@ -1,3 +1,8 @@
+## [2026-12-18] - Claude (Anthropic) - Building height and ground height in Planning mode
+
+- Planning mode gains a "Buildings and terrain" group with four ward layers: average building height, ground covered by buildings, building volume per km², and average ground height above sea level. They read the profile columns added in the previous change. Each layer's note says they are satellite estimates, not a survey. No per-km² toggle: the figures are already per area.
+- Test: one added to `test/planning.test.js`.
+
 ## [2026-12-18] - Claude (Anthropic) - Building height and ground height in the ward profiles
 
 - Ward profiles (json, csv, geojson, schema) gain four columns in a new group "built_form": average building height (m), ground covered by buildings (% of ward), building volume (million m³ per km²) and average ground height above sea level (m). They come from the staged Open Buildings and Copernicus files, under a new uncertainty class "Estimated from satellite images" (not a survey; low or small buildings can be missed; the ground model includes buildings and trees). A ward with no row in either file stops the build.
