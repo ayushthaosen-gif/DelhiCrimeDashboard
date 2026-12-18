@@ -19,20 +19,22 @@ The tables below are a summary. The full year-by-year matrix (2011 to 2026, ever
 | Historical district counts | 2011 to 2018 | Original reporting districts | Counts only; no SLL or crimes against women for 2011 to 2013. |
 | Historical district counts, earlier | 2001 to 2010 | Original reporting units of each year | Shown on the Historical crime page; 2002 to 2010 are also on Explore (inferred maps: 2002 to 2007 from the 2004 Rajya Sabha station list on the 2014 station shapes, 2008 to 2010 on the 2014 district shapes). 2001 has no Explore measure. Not in the matrix. IPC offence heads; 2001 has only murder to dacoity. No SLL or women-specific totals. See [the staged README](../data/staged/delhi_ut_total_2001_2010/README.md). |
 | Delhi UT printed totals | 2011 to 2024 | Delhi as a whole | Theft, robbery, burglary for 2016 to 2020 read from Table 1A.4 page images (sums checked and independently re-read); 2016 uses different headings than 2017 on. |
+| Delhi UT printed totals, earlier | 2001 to 2010 | Delhi as a whole | Staged (`data/staged/delhi_ut_total_2001_2010/`): total IPC, theft, robbery and burglary, each year read from that year's edition of Crime in India; shown on Trends and patterns. Crimes against women and special and local laws are not held at Delhi level for these years. A step across 2010 and 2011 is indicative only. |
 | NCRB 2025 | none | | Not published; monitored weekly. |
 
 ## Road safety
 
 | Series | Years | Unit | Notes |
 |---|---|---|---|
-| Citywide road trend | 2011 to 2024 | Delhi | Counts, not rates. |
-| District crashes and selected-zone counts | 2016 to 2024 | Traffic Police districts as printed | Counts within crash-prone zones only. |
+| Citywide road trend | 1986 to 2024 | Delhi | Counts, not rates. 1986 to 2007 are Table 2.4 of the 2015 report (2004 deaths use 1,977: the table prints 1,832, which conflicts with its own fatal-crash count); 2008 to 2024 the statistics page and later releases. Persons injured 2001 to 2024 from the victims tables. |
+| Road crashes by time of day, road type and place | 2014 to 2022 | Delhi (UT), NCRB | NCRB's counts, which differ from the Traffic Police's in some years. Nothing for 2023 and 2024 (not listed by NCRB). |
+| District crashes and selected-zone counts | 2011 to 2024 | Traffic Police districts as printed | Counts within crash-prone zones only. |
 | Named zones | 2013 to 2024 | 128, 137, 176, 108, 145, 110, 119, 77, 87, 117, 107, 93 zones | 2013 and 2014 are from a PWD compilation, not an annual report, and print no grand total. The 2015 and 2016 lists are alphabetical (position is not a rank). |
 | Roads tables | 2017 to 2024 (printed); 2014 and 2015 (calculated) | Roads | 2016 prints none (not printed); 2013 none (not printed in the compilation); the 2014 and 2015 groups are calculated by exact printed label, not a printed table. The 2021 zone table prints no road. |
 | Highway and ring-road stretches | 2011, 2012 and 2014 | 13 printed stretches a year | From a retrospective table in the 2015 report; not zone sums; zone lists for 2011 and 2012: source not found. |
 | Zone positions on the map | 2023, 2024 | Points | Hand-placed, 150 m to 5 km. |
 | Deaths by mode of travel | 2011 to 2024 | Delhi | Persons, not crashes. 2011 to 2018 are the older annual reports' Table 3.1 (the release also holds 2004 to 2010); 2019 to 2024 are the later series. Compare 2018 with 2019 with caution. 2001 to 2003 are printed but do not add up, so are not included. |
-| Enforcement | 2019 to 2024 | Delhi | Not split by district. |
+| Enforcement | 2011 to 2024 | Delhi | Not split by district. 2011 to 2018 are staged (drink-driving prosecutions and over-speeding challans on the spot; hit-and-run counts from 2015). Over-speeding challans (to 2018) and camera notices (from 2019) are different measures. |
 | iRAD district reports | 2022 to 2026 (monthly district rows; varies by district and month) | Revenue districts, stations | Staged or provisional. |
 | Traffic Police 2025 report | none | | Not published; monitored weekly. |
 

@@ -1,0 +1,68 @@
+{
+  "source": {
+    "title": "Road Accidents in India 2024, Ministry of Road Transport and Highways, Transport Research Wing",
+    "url": "https://morth.gov.in/backend/documents/uploaded/1781177676_V1gUW8tJWT.pdf",
+    "bytes": 21376701,
+    "sha256": "b45b0e4d8e14a8d4653790f9080a01b9b95b79008359ba93dc12497064be69b2",
+    "pdf_pages": {
+      "annexure_9_accidents": 174,
+      "annexure_10_killed": 175,
+      "annexure_11_injured": 176,
+      "annexure_12_fatal_accidents": 177
+    },
+    "read_on": "2026-12-18",
+    "method": "The annexures are scanned images with no text layer; the Delhi row of each was read from the rendered page."
+  },
+  "national_highways_delhi": {
+    "2021": {
+      "accidents": 457,
+      "killed": 201,
+      "injured": 427,
+      "fatal_accidents": 200
+    },
+    "2022": {
+      "accidents": 799,
+      "killed": 252,
+      "injured": 717,
+      "fatal_accidents": 242
+    },
+    "2023": {
+      "accidents": 745,
+      "killed": 230,
+      "injured": 657,
+      "fatal_accidents": 219
+    },
+    "2024": {
+      "accidents": 593,
+      "killed": 258,
+      "injured": 508,
+      "fatal_accidents": 233
+    }
+  },
+  "all_roads_delhi_as_printed": {
+    "2021": {
+      "accidents": 4720,
+      "killed": 1239,
+      "fatal_accidents": 1206
+    },
+    "2022": {
+      "accidents": 5652,
+      "killed": 1461,
+      "fatal_accidents": 1428
+    },
+    "2023": {
+      "accidents": 5834,
+      "killed": 1457,
+      "fatal_accidents": 1432,
+      "injured": 5470
+    },
+    "2024": {
+      "accidents": 5657,
+      "killed": 1551,
+      "fatal_accidents": 1504,
+      "injured": 5224
+    }
+  },
+  "state_highways_delhi": "Annexures 14 to 16 print 0 accidents, 0 killed and 0 injured for Delhi in every year; the ministry has no state-highway class for Delhi.",
+  "not_comparable_with": "NCRB Table 1A.7 (data/staged/ncrb_adsi_delhi_road). NCRB counts 565 (2021) and 517 (2022) national-highway cases and 232 and 157 deaths, and reports state highways and expressways separately. Do not join the two series."
+}

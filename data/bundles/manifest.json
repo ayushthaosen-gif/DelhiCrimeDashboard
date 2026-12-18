@@ -337,7 +337,7 @@
         "OpenStreetMap counts are lower bounds: a low count may mean little has been mapped.",
         "An evidence tier says how strong the crash evidence is, not how dangerous a place is or what to build."
       ],
-      "version": "2026-10-20-860220d3",
+      "version": "2026-10-20-d8fc4705",
       "bytes": 239543,
       "files": [
         {
@@ -373,7 +373,7 @@
         {
           "path": "data/profiles/manifest.json",
           "bytes": 6411,
-          "sha256": "6937a948d1de0a5e180e8bc4643a825289204e1c94fe90a5a0ff0de81964a445"
+          "sha256": "ab92f8354ecb9fc075b513391f6690cc2aa719db5c88addb6755a2df9a152fd5"
         },
         {
           "path": "data/profiles/pedestrian_corridors_2024.csv",
