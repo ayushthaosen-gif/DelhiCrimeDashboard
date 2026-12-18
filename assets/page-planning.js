@@ -28,7 +28,7 @@
     { k: 'ins', g: 'Land use', label: 'Institutional land cover', field: 'institutional_pct', unit: '% of mapped area', zero: 'none mapped as institutional' },
     { k: 'grn', g: 'Land use', label: 'Green and open land cover', field: 'green_open_pct', unit: '% of mapped area', zero: 'none mapped as green or open' }
   ];
-  var st = { layer: 'zfatal', calc: 'count', sel: null, hover: null, zones: false };
+  var st = { layer: 'zfatal', calc: 'count', sel: null, hover: null, zones: false, all: false, miss: '' };
 
   function layerOf(k) { return LAYERS.filter(function (l) { return l.k === k; })[0] || LAYERS[0]; }
   function fieldOf(l) { return st.calc === 'rate' && l.rate ? l.rate : l.field; }
@@ -45,13 +45,15 @@
   // ---------- URL hash ----------
   function readHash() {
     var p = D.parseHash();
-    if (p.layer && LAYERS.some(function (l) { return l.k === p.layer; })) st.layer = p.layer;
-    if (p.calc === 'rate' || p.calc === 'count') st.calc = p.calc;
-    if (p.ward && byNo[p.ward]) st.sel = p.ward;
-    if (p.zones === '1') st.zones = true;
+    // a link that leaves a part out means that part is back to its default, so a pasted link or the Back button never keeps an earlier choice
+    st.layer = p.layer && LAYERS.some(function (l) { return l.k === p.layer; }) ? p.layer : 'zfatal';
+    st.calc = p.calc === 'rate' ? 'rate' : 'count';
+    st.sel = p.ward && byNo[p.ward] ? p.ward : null;
+    st.zones = p.zones === '1';
   }
   function hashNow() { return D.hashOf({ layer: st.layer, calc: layerOf(st.layer).rate ? st.calc : 'count', ward: st.sel, zones: st.zones ? '1' : '' }); }
-  function syncHash() { try { history.replaceState(null, '', hashNow()); } catch (e) { /* the link just will not update */ } }
+  // choosing a different ward adds a history entry so Back returns to the previous ward; every other change replaces the current one
+  function syncHash(push) { try { history[push ? 'pushState' : 'replaceState'](null, '', hashNow()); } catch (e) { /* the link just will not update */ } }
 
   // ---------- state helpers ----------
   var root = { toolbar: D.$('#plToolbar'), work: D.$('#plWork') };
@@ -60,7 +62,14 @@
     fn();
     if (key) { var el = document.querySelector('[data-key="' + key + '"]'); if (el && !el.disabled) el.focus({ preventScroll: true }); }
   }
-  function set(o) { for (var k in o) st[k] = o[k]; keepFocus(render); syncHash(); }
+  function set(o) { var was = st.sel; for (var k in o) st[k] = o[k]; keepFocus(render); syncHash('sel' in o && o.sel !== was); }
+  // choose a ward; on a narrow screen the detail sits below the map, so take the reader to it and move focus there
+  function pick(no) {
+    set({ sel: no });
+    if (no && window.matchMedia && window.matchMedia('(max-width: 1139px)').matches) {
+      var d = document.getElementById('plDetail'); if (d) { d.focus({ preventScroll: true }); d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+  }
 
   // ---------- ranking and colours ----------
   var cache = null;
@@ -113,8 +122,8 @@
       var p = h('path', { class: 'wpath', d: w.path, tabindex: 0, role: 'button', 'data-key': 'w-' + w.no, style: 'fill:' + fillOf(w, l, rk),
         'aria-label': w.row.ward_name + ' (' + (w.row.assigned_district || 'no district') + '): ' + fmtV(v, l) + (v === 0 ? ', ' + l.zero : '') + (st.sel === w.no ? ', selected' : ''),
         onmouseenter: function () { setHover(w.no); }, onfocus: function () { setHover(w.no); }, onblur: function () { setHover(null); },
-        onclick: function () { set({ sel: st.sel === w.no ? null : w.no }); },
-        onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set({ sel: st.sel === w.no ? null : w.no }); } } });
+        onclick: function () { pick(st.sel === w.no ? null : w.no); },
+        onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(st.sel === w.no ? null : w.no); } } });
       paths[w.no] = p; svg.appendChild(p);
     });
     var hov = h('path', { class: 'whov', d: '' }), sel = h('path', { class: 'wsel', d: st.sel ? byNo[st.sel].path : '' });
@@ -145,7 +154,7 @@
       h('div', { class: 'none' }, h('svg', { width: 22, height: 12, 'aria-hidden': 'true' }, h('rect', { width: 22, height: 12, rx: 2, style: 'fill:url(#plHatch)' })), 'No figure'));
     var s = P.schema.ward[fieldOf(l)];
     var warn = (l.k === 'met') ? 'Delhi Metro gate locations: Delhi Metro Rail Corporation, via the Delhi Transport Stack (Department of Transport, GNCTD), last updated by the publisher on 2 December 2024. Counts per ward are derived by this project and are not the original data. Provided without warranty: neither DMRC nor the Delhi Transport Stack guarantees its accuracy, and the file has defects (repeated rows, missing codes).' : (l.g === 'Crash severity') ? 'Crash-zone positions were placed by hand (accurate to 150 m up to 5 km), so a zone can belong to a neighbouring ward. Counts are within zones, not ward totals.' : (s && s[2] === 'mapped_osm') ? 'Mapped in OpenStreetMap: a low or zero value often means the area is not mapped.' : '';
-    return h('section', { class: 'panel map pl-map', 'aria-label': 'Ward map' }, h('a', { class: 'skip skip-map', href: '#plDetail' }, 'Skip the ward map (290 wards to tab through)'), h('div', { class: 'map-body' }, box, legend, warn ? h('p', { class: 'callout warn pl-cau', style: 'font-size:13.5px' }, warn) : null,
+    return h('section', { class: 'panel map pl-map', id: 'plMap', 'aria-label': 'Ward map' }, h('a', { class: 'skip skip-map', href: '#plDetail' }, 'Skip the ward map (290 wards to tab through)'), h('div', { class: 'map-body' }, box, legend, warn ? h('p', { class: 'callout warn pl-cau', style: 'font-size:13.5px' }, warn) : null,
       h('p', { class: 'pl-note' }, 'In plain words: each ward is shaded by the measure you choose, and darker means a higher value. Legacy ward geography (290 wards, before the 2022 delimitation), not the current 250 MCD wards. Boundaries are simplified for display.')));
   }
   function setHover(no) {
@@ -172,19 +181,20 @@
     return h('span', { class: 'pl-approx', title: 'Rank ' + a[3] + ' to ' + a[5] + ' (5th to 95th percentile) when zone positions vary within their stated accuracy' }, ' ≈');
   }
   function renderList(rk, l) {
-    var top = rk.rows.slice(0, 15);
+    var top = st.all ? rk.rows : rk.rows.slice(0, 15);
     var datalist = h('datalist', { id: 'plWards' }, wards.map(function (w) { return h('option', { value: w.row.ward_name + ' (' + w.no + ')' }); }));
-    var input = h('input', { type: 'search', list: 'plWards', placeholder: 'Find a ward by name or number', 'aria-label': 'Find a ward', onchange: function (e) {
+    var input = h('input', { type: 'search', list: 'plWards', placeholder: 'Find a ward by name or number', 'aria-label': 'Find a ward', 'data-key': 'wardSearch', onchange: function (e) {
       var q = e.target.value.trim().toLowerCase(), m = q.match(/\(([^)]+)\)\s*$/), hit = m ? byNo[m[1]] : wards.filter(function (w) { return w.row.ward_name.toLowerCase() === q || w.no.toLowerCase() === q; })[0];
-      if (hit) set({ sel: hit.no }); else e.target.setCustomValidity('No ward matches'); } });
+      if (hit) { st.miss = ''; pick(hit.no); } else if (q) { st.miss = e.target.value.trim(); keepFocus(render); } } });
     return h('section', { class: 'panel list', 'aria-label': 'Highest wards' },
-      h('div', { class: 'list-head' }, h('h2', null, 'Highest, ' + (st.calc === 'rate' && l.rate ? 'per km²' : 'count')), h('span', null, rk.rows.length + ' wards above zero')),
-      h('div', { style: 'padding:0 12px 8px' }, h('div', { class: 'pl-search' }, input, datalist)),
+      h('div', { class: 'list-head' }, h('h2', null, (st.all ? 'All wards, ' : 'Highest, ') + (st.calc === 'rate' && l.rate ? 'per km²' : 'count')), h('span', null, rk.rows.length + ' wards above zero')),
+      h('div', { style: 'padding:0 12px 8px' }, h('div', { class: 'pl-search' }, input, datalist), h('p', { class: 'pl-note', role: 'status', style: 'margin:6px 0 0' }, st.miss ? 'No ward matches "' + st.miss + '". Pick a name from the suggestions, or type a ward number.' : '')),
       h('ol', { class: 'rank-list' }, top.map(function (r, i) {
-        return h('li', null, h('button', { type: 'button', 'data-name': r.w.no, 'data-key': 'row-' + r.w.no, 'aria-pressed': String(st.sel === r.w.no), onclick: function () { set({ sel: st.sel === r.w.no ? null : r.w.no }); }, onmouseenter: function () { setHover(r.w.no); }, onmouseleave: function () { setHover(null); } },
+        return h('li', null, h('button', { type: 'button', 'data-name': r.w.no, 'data-key': 'row-' + r.w.no, 'aria-pressed': String(st.sel === r.w.no), onclick: function () { pick(st.sel === r.w.no ? null : r.w.no); }, onmouseenter: function () { setHover(r.w.no); }, onmouseleave: function () { setHover(null); } },
           h('span', { class: 'r' }, i + 1), h('span', { class: 'n' }, r.w.row.ward_name, approxMark(r.w, l)), h('span', { class: 'v' }, fmtV(r.v, l)),
           h('span', { class: 'b' }, h('i', { style: 'width:' + Math.max(2, r.v / top[0].v * 100) + '%;background:' + D.rampVars[rk.bin[r.w.no]] }))));
       })),
+      rk.rows.length > 15 ? h('div', { style: 'padding:0 12px 8px' }, h('button', { type: 'button', class: 'btn', 'data-key': 'showAll', 'aria-pressed': String(st.all), onclick: function () { set({ all: !st.all }); } }, st.all ? 'Show only the highest 15' : 'Show all ' + rk.rows.length + ' wards')) : null,
       h('p', { class: 'pl-note', style: 'padding:0 14px 12px' }, 'Not available by ward: the streetlight survey is published by district only (see Explore). Metro gates are the official DMRC list, last updated 2024-12-02, shown with its attribution below the map.'));
   }
 
@@ -245,6 +255,7 @@
     var w = byNo[st.sel], why = D.why.buildWard(ctxFor(w));
     body.appendChild(h('div', { class: 'head' }, h('div', null, h('span', { class: 'eyebrow' }, 'Ward ' + w.no), h('h2', null, why.title), h('div', { class: 'muted', style: 'font-size:13px' }, why.subtitle)),
       h('button', { type: 'button', class: 'pill-btn', 'data-key': 'clear', 'aria-label': 'Clear selection', onclick: function () { set({ sel: null }); } }, 'Clear')));
+    body.appendChild(h('a', { class: 'pl-backmap', href: '#plMap', onclick: function (e) { e.preventDefault(); var m = document.getElementById('plMap'); if (m) { m.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }, 'Back to the map'));
     body.appendChild(h('div', { class: 'pl-actions' },
       h('button', { type: 'button', class: 'btn primary', 'data-key': 'pack', onclick: function (e) { evidencePack(w, e.currentTarget); } }, 'Download evidence pack (ZIP)'),
       h('button', { type: 'button', class: 'btn', 'data-key': 'wcsv', onclick: function () { D.download('delhi_ward_' + w.no + '_profile.csv', profileCsv(w)); } }, 'Ward profile (CSV)')));
