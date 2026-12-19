@@ -1,3 +1,8 @@
+## [2026-12-18] - Claude (Anthropic) - 3D map ward card: units and caveat for building and ground height
+
+- The ward card already listed the four building and ground-height measures (they are in the measure list). Building cover now reads as a percentage (it showed a bare 0.66), heights and ground height carry "m" in the card and the hover, and the card's footnote says they are satellite estimates, not a survey, and that ground height includes buildings and trees.
+- Test: one added to `test/map_3d_page.test.js`.
+
 ## [2026-12-18] - Claude (Anthropic) - Building height and ground height in Planning mode
 
 - Planning mode gains a "Buildings and terrain" group with four ward layers: average building height, ground covered by buildings, building volume per km², and average ground height above sea level. They read the profile columns added in the previous change. Each layer's note says they are satellite estimates, not a survey. No per-km² toggle: the figures are already per area.
