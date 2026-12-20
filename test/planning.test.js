@@ -162,3 +162,12 @@ test('Planning offers the building and ground-height layers, with the satellite-
   }
   assert.match(src, /Estimated from satellite images, not a survey/);
 });
+
+test('infrastructure layers default to per km², rough zone positions are drawn differently, and the toolbar folds on phones', () => {
+  const src = read('assets/page-planning.js'), css = read('assets/site.css');
+  assert.ok(src.includes("p.calc === 'count' ? 'count' : 'rate'"));
+  assert.ok(src.includes("z[5] > 1000 ? 'zdot rough' : 'zdot'"));
+  assert.ok(src.includes("'pl-open'"));
+  assert.match(css, /\.pl-map \.zdot\.rough/);
+  assert.match(css, /#plToolbar:not\(\.pl-open\) \.actions/);
+});

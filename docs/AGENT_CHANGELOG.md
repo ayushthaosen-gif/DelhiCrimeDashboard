@@ -1,3 +1,9 @@
+## [2026-12-20] - Claude (Anthropic) - Phone and reading fixes in Planning mode and the 3D map
+
+- Planning mode: layers that have a per km² figure now open per km² (raw counts favour big wards); a link with `calc=count` still opens counts. Zone dots whose hand-placed position could be off by more than 1 km are dashed, with a legend line. On phones the zone, copy-link and source controls fold under "More options".
+- 3D map: on phones a measure picker sits on the map, so changing the measure no longer means scrolling below it.
+- Not changed: the citywide road-trend download still starts in 2011. It is a validated release, and the 1986 to 2010 figures are staged separately.
+
 ## [2026-12-18] - Claude (Anthropic) - 3D map ward card: units and caveat for building and ground height
 
 - The ward card already listed the four building and ground-height measures (they are in the measure list). Building cover now reads as a percentage (it showed a bare 0.66), heights and ground height carry "m" in the card and the hover, and the card's footnote says they are satellite estimates, not a survey, and that ground height includes buildings and trees.
