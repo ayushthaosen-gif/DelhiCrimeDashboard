@@ -7,6 +7,23 @@
   var B = PT.crime.bnsHurt;
   var st = { measure: 'totalIPC' };
 
+  // ---------- key findings: one line per section, each with its limit ----------
+  function renderKey() {
+    var sec = D.clear(D.$('#ptKey')), F = PT.crime.facts, Dd = PT.districts, X = PT.matrix.modes.density, Rd = PT.roads;
+    var top = Dd.ranked[0], low = Dd.ranked[Dd.ranked.length - 1], rep = Rd.repeat[Rd.repeat.length - 1];
+    var item = function (id, label, text, limit) {
+      return h('li', null, h('strong', null, label + ': '), text, ' ', h('span', { class: 'muted' }, limit), ' ',
+        h('a', { href: '#' + id, onclick: function (e) { e.preventDefault(); D.$('#' + id).scrollIntoView({ behavior: 'smooth' }); } }, 'See ' + label.toLowerCase()));
+    };
+    sec.appendChild(h('h2', null, 'Key findings'));
+    sec.appendChild(h('ul', { class: 'why-list' },
+      item('ptCrime', 'Registered crime', D.n(F.ipc2016) + ' cases in 2016, ' + D.n(F.ipc2023) + ' in 2023 and ' + D.n(F.ipc2024) + ' in 2024.', 'The law changed during 2024, so compare that year with caution.'),
+      item('ptDistricts', 'Districts', top.district + ' had the highest registered rate in ' + Dd.year + ' (' + D.n(top.perLakh) + ' per lakh residents) and ' + low.district + ' the lowest (' + D.n(low.perLakh) + ').', 'Visitors and registration practice affect these rates.'),
+      item('ptMatrix', 'Infrastructure', X.adjusted.spearman + ' of ' + X.tests + ' district comparisons pass a test that allows for the number of comparisons (rank correlation, per km\u00b2).', 'At most 15 districts; none of this shows cause.'),
+      item('ptRepeat', 'Repeat places', rep.five.listedAgain + ' of the ' + rep.five.places + ' places named in five or more reports before ' + rep.year + ' were named again that year.', 'This is not a forecast.'),
+      item('ptRoads', 'Roads', 'Ring Road, Outer Ring Road and GTK Road had ' + D.n(Rd.fatal2023.top3) + ' of ' + D.n(Rd.fatal2023.total) + ' fatal crashes counted in the 2023 crash-prone zones.', 'There are no traffic volumes, so this is not a measure of risk.')));
+  }
+
   // ---------- crime over time ----------
   var MEASURES = [['totalIPC', 'All IPC/BNS'], ['theft', 'Theft'], ['robbery', 'Robbery'], ['burglary', 'Burglary'], ['crimeAgainstWomen', 'Crimes against women']];
   function crimeChart(key) {
@@ -84,7 +101,7 @@
   }
 
   // ---------- infrastructure and crime: the matrix ----------
-  var MX = PT.matrix, mst = { coeff: 'spearman', mode: 'density', mi: null, ii: null };
+  var MX = PT.matrix, mst = { coeff: 'spearman', mode: 'density', mi: null, ii: null, open: false };
   function sgn(v, d) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d == null ? 2 : d); }
   function pTxt(p) { return p < 0.001 ? '<0.001' : p.toFixed(3); }
   function cellBadge(c) { return c.q < 0.05 ? '★' : c.p < 0.05 ? '†' : ''; }
@@ -126,7 +143,10 @@
     sec.appendChild(h('div', { class: 'title-row' }, h('h2', null, 'Infrastructure and recorded crime: associations across districts, ' + MX.year),
       D.tip('How to read this', 'Each cell compares one measure with one infrastructure layer across the Delhi Police districts that have data for both. The coefficient is a rank correlation (Spearman) or a straight-line correlation (Pearson). Spearman p-values come from 100,000 random reshuffles of the districts (a permutation test); Pearson p-values are Student t tests, which assume roughly bell-shaped data. Because ' + X.tests + ' cells are tested at once, all p-values are adjusted together (Benjamini–Hochberg). ★ survives that adjustment; † is below 0.05 only before it.')));
     sec.appendChild(D.plain('Each cell asks whether districts with more of one thing (a kind of infrastructure) also tend to have more or less of something else (a crime or crash count). It shows how the numbers line up across at most 15 districts. It does not show cause.'));
-    sec.appendChild(h('div', { class: 'callout warn pl-cau' }, h('ul', { class: 'why-list' },
+    var fold = h('details', { class: 'plain', ontoggle: function () { mst.open = fold.open; } }, h('summary', null, 'Show the full comparison grid and its warnings'));
+    fold.open = mst.open;
+    sec.appendChild(fold);
+    fold.appendChild(h('div', { class: 'callout warn pl-cau' }, h('ul', { class: 'why-list' },
       h('li', null, 'These are geographic associations across at most 15 districts. They do not establish causation, and with so many comparisons they are leads to check, not findings.'),
       h('li', null, 'Both sides of each cell are divided by the same thing (district area, or population). That alone can create a correlation: a very small or very large district moves both numbers together. Spearman and the partial value in each cell are the checks on this; the per 100k view is the most exposed (New Delhi has about 142,000 residents).'),
       h('li', null, 'Police posts follow crime and population rather than cause them. Mapped layers (OpenStreetMap) may be incomplete. A district\'s total includes visitors and commuters who are not in its resident count.'))));
@@ -135,7 +155,7 @@
         [['spearman', 'Rank (Spearman ρ)'], ['pearson', 'Straight-line (Pearson r)']].map(function (o) { return h('button', { type: 'button', 'aria-pressed': k === o[0] ? 'true' : 'false', onclick: function () { mst.coeff = o[0]; renderMatrix(); } }, o[1]); })),
       h('div', { class: 'seg', role: 'group', 'aria-label': 'Basis' },
         [['density', 'Per km²'], ['perCapita', 'Per 100k residents']].map(function (o) { return h('button', { type: 'button', 'aria-pressed': mst.mode === o[0] ? 'true' : 'false', onclick: function () { mst.mode = o[0]; renderMatrix(); } }, o[1]); })));
-    sec.appendChild(ctr);
+    fold.appendChild(ctr);
     var head = h('tr', null, h('th', { scope: 'col', style: 'text-align:left' }, 'Measure'), MX.infra.map(function (i) { return h('th', { scope: 'col' }, i.label); }));
     var lastGroup = null, rows = [];
     MX.metrics.forEach(function (m, mi) {
@@ -147,10 +167,10 @@
         return h('td', { class: 'n' }, h('button', { type: 'button', class: 'cm-cell' + (strong ? ' cm-strong' : '') + (on ? ' cm-on' : ''), 'aria-label': m.label + ' against ' + inf.label + ': ' + (k === 'spearman' ? 'rho ' : 'r ') + s.r.toFixed(2) + ', ' + c.n + ' districts, p ' + pTxt(s.p) + (s.q < 0.05 ? ', survives correction' : '') + '. Open scatterplot', onclick: function () { mst.mi = mi; mst.ii = ii; renderMatrix(); var d = D.$('#cmDetail'); if (d && d.scrollIntoView) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }, sgn(s.r) + (cellBadge(s) ? ' ' + cellBadge(s) : '')));
       })));
     });
-    sec.appendChild(h('div', { class: 'overflow' }, h('table', { class: 'tbl', style: 'min-width:760px' }, h('thead', null, head), h('tbody', null, rows))));
-    sec.appendChild(h('p', { class: 'muted', style: 'font-size:13px' }, 'Of ' + X.tests + ' cells, ' + X.raw[k] + ' are below p = 0.05 before adjustment (†) and ' + X.adjusted[k] + ' after it (★). Cells share districts and measures, so they are not independent tests. With 15 districts, a value between about −0.5 and +0.5 cannot be told apart from chance. Blank metrics for a district are left out, not counted as zero; the streetlight and underpass layers cover 9 of 15 districts.'));
+    fold.appendChild(h('div', { class: 'overflow' }, h('table', { class: 'tbl', style: 'min-width:760px' }, h('thead', null, head), h('tbody', null, rows))));
+    fold.appendChild(h('p', { class: 'muted', style: 'font-size:13px' }, 'Of ' + X.tests + ' cells, ' + X.raw[k] + ' are below p = 0.05 before adjustment (†) and ' + X.adjusted[k] + ' after it (★). Cells share districts and measures, so they are not independent tests. With 15 districts, a value between about −0.5 and +0.5 cannot be told apart from chance. Blank metrics for a district are left out, not counted as zero; the streetlight and underpass layers cover 9 of 15 districts.'));
     var box = h('div', { id: 'cmDetail', class: 'cm-detail' });
-    sec.appendChild(box);
+    fold.appendChild(box);
     renderMatrixDetail(box);
   }
 
@@ -276,5 +296,5 @@
     }
   }
 
-  renderCrime(); renderChange(); renderDistricts(); renderMatrix(); renderRepeat(); renderRoads(); renderHelp();
+  renderKey(); renderCrime(); renderChange(); renderDistricts(); renderMatrix(); renderRepeat(); renderRoads(); renderHelp();
 })();

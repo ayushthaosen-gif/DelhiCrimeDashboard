@@ -1,3 +1,9 @@
+## [2026-12-20] - Claude (Anthropic) - Patterns: key findings first, district grid folded
+
+- A "Key findings" card opens the Patterns page: one line each for registered crime, districts, infrastructure comparisons, repeat places and roads, each with its limit and a link to its section. The figures are read from the page data, not typed in.
+- The infrastructure and crime grid, its controls and its warnings are folded until opened. It stays open while you switch coefficient or basis.
+- Test: one added to `test/patterns.test.js`.
+
 ## [2026-12-20] - Claude (Anthropic) - Patterns: "Do the same places come back?"
 
 - New section on the Patterns page: for each year from 2019 to 2024, the share of places listed in earlier reports (at all, 3 or more, 5 or more) that were named again, and how many of that year's places were new. Only reports before the year checked are used to group places. In 2024, 34 of the 68 places with five or more earlier listings came back, and 17 of the 93 listed were new.
