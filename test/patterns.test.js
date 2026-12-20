@@ -168,3 +168,17 @@ test('matrix cells reproduce a hand-checked value: persons killed (zones, 2024) 
   assert.ok(Math.abs(c.pearson.r - 0.682) < 0.002);
   assert.ok(Math.abs(c.pearson.p - 0.0072) < 0.0003);
 });
+
+test('repeat-place shares are computed from earlier reports only and match the committed lists', () => {
+  const fsR = require('node:fs'), pathR = require('node:path');
+  const places = JSON.parse(fsR.readFileSync(pathR.join(__dirname, '..', 'data/profiles/recurring_locations.json'), 'utf8')).places;
+  const R = require('../scripts/lib/patterns').build(pathR.join(__dirname, '..')).roads.repeat;
+  require('node:assert').deepStrictEqual(R.map(r => r.year), [2019, 2020, 2021, 2022, 2023, 2024]);
+  for (const r of R) {
+    const listed = places.filter(p => p.years_listed.includes(r.year));
+    require('node:assert').strictEqual(r.listed, listed.length);
+    require('node:assert').strictEqual(r.firstTime + r.once.listedAgain, r.listed, 'every listed place is new or a repeat, ' + r.year);
+    for (const g of [r.once, r.three, r.five]) require('node:assert').ok(g.listedAgain <= g.places);
+  }
+  require('node:assert').deepStrictEqual(R[5].five, { places: 68, listedAgain: 34 });
+});

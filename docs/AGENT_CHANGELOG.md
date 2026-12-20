@@ -1,3 +1,9 @@
+## [2026-12-20] - Claude (Anthropic) - Patterns: "Do the same places come back?"
+
+- New section on the Patterns page: for each year from 2019 to 2024, the share of places listed in earlier reports (at all, 3 or more, 5 or more) that were named again, and how many of that year's places were new. Only reports before the year checked are used to group places. In 2024, 34 of the 68 places with five or more earlier listings came back, and 17 of the 93 listed were new.
+- It says it is not a forecast, that matching is by printed name, and that dropping off a list does not show a place became safer.
+- Test: one added to `test/patterns.test.js`.
+
 ## [2026-12-20] - Claude (Anthropic) - Phone and reading fixes in Planning mode and the 3D map
 
 - Planning mode: layers that have a per km² figure now open per km² (raw counts favour big wards); a link with `calc=count` still opens counts. Zone dots whose hand-placed position could be off by more than 1 km are dashed, with a legend line. On phones the zone, copy-link and source controls fold under "More options".
