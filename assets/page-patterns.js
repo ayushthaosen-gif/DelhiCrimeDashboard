@@ -7,6 +7,8 @@
   var B = PT.crime.bnsHurt;
   var st = { measure: 'totalIPC' };
 
+  function roadNames(F) { var n = F.byRoad.map(function (r) { return r.road; }); return n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; }
+
   // ---------- key findings: one line per section, each with its limit ----------
   function renderKey() {
     var sec = D.clear(D.$('#ptKey')), F = PT.crime.facts, Dd = PT.districts, X = PT.matrix.modes.density, Rd = PT.roads;
@@ -21,7 +23,7 @@
       item('ptDistricts', 'Districts', top.district + ' had the highest registered rate in ' + Dd.year + ' (' + D.n(top.perLakh) + ' per lakh residents) and ' + low.district + ' the lowest (' + D.n(low.perLakh) + ').', 'Visitors and registration practice affect these rates.'),
       item('ptMatrix', 'Infrastructure', X.adjusted.spearman + ' of ' + X.tests + ' district comparisons pass a test that allows for the number of comparisons (rank correlation, per km\u00b2).', 'At most 15 districts; none of this shows cause.'),
       item('ptRepeat', 'Repeat places', rep.five.listedAgain + ' of the ' + rep.five.places + ' places named in five or more reports before ' + rep.year + ' were named again that year.', 'This is not a forecast.'),
-      item('ptRoads', 'Roads', 'Ring Road, Outer Ring Road and GTK Road had ' + D.n(Rd.fatal2023.top3) + ' of ' + D.n(Rd.fatal2023.total) + ' fatal crashes counted in the 2023 crash-prone zones.', 'There are no traffic volumes, so this is not a measure of risk.')));
+      item('ptRoads', 'Roads', roadNames(Rd.fatalByRoad) + ' had ' + D.n(Rd.fatalByRoad.top3) + ' of ' + D.n(Rd.fatalByRoad.total) + ' fatal crashes counted in the ' + Rd.fatalByRoad.year + ' crash-prone zones' + (Rd.fatalByRoad.previous.leads ? ', and also led in ' + Rd.fatalByRoad.previous.year : '') + '.', 'There are no traffic volumes, so this is not a measure of risk.')));
   }
 
   // ---------- crime over time ----------
@@ -183,7 +185,7 @@
     sec.appendChild(h('p', null, Rd.placesInFiveOrMoreLists + ' of ' + Rd.totalPlaces + ' named places appear in five or more of the nine lists; ' + Rd.placesInSevenOrMoreLists + ' appear in seven or more. By the road printed beside them:'));
     sec.appendChild(bars(Rd.byRoad, 'places', 'road', function () { return ' places'; }));
     sec.appendChild(h('div', { class: 'kpis', style: 'margin-top:6px' },
-      h('div', { class: 'kpi' }, h('h3', null, D.n(Rd.fatal2023.top3) + ' of ' + D.n(Rd.fatal2023.total)), h('span', { class: 'period' }, 'fatal crashes in the 2023 zone list were on Ring Road, Outer Ring Road or GTK Road (' + Rd.fatal2023.byRoad.map(function (r) { return r.road + ' ' + r.fatal; }).join(', ') + ').')),
+      h('div', { class: 'kpi' }, h('h3', null, D.n(Rd.fatalByRoad.top3) + ' of ' + D.n(Rd.fatalByRoad.total)), h('span', { class: 'period' }, 'fatal crashes in the ' + Rd.fatalByRoad.year + ' zone list were on ' + roadNames(Rd.fatalByRoad) + ' (' + Rd.fatalByRoad.byRoad.map(function (r) { return r.road + ' ' + r.fatal; }).join(', ') + '). In ' + Rd.fatalByRoad.previous.year + ': ' + D.n(Rd.fatalByRoad.previous.top3) + ' of ' + D.n(Rd.fatalByRoad.previous.total) + '.')),
       h('div', { class: 'kpi' }, h('h3', null, A.tier1or2 + ' of ' + A.zones), h('span', { class: 'period' }, 'named 2024 zones are in evidence tiers 1 and 2 and hold ' + D.n(A.fatalTier1or2) + ' of the ' + D.n(A.fatalAll) + ' fatal crashes counted in the 2024 zones.')),
       h('div', { class: 'kpi' }, h('h3', null, A.pedestrianZones + ' zones'), h('span', { class: 'period' }, 'are pedestrian crash-prone in 2024, with ' + A.pedestrianFatal + ' pedestrian fatal crashes counted in them.'))));
     sec.appendChild(h('div', { class: 'callout warn pl-cau' }, h('ul', { class: 'why-list' },

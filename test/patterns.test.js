@@ -69,13 +69,13 @@ test('roads: persistent places by printed road, 2023 fatal crashes by road, 2024
   assert.equal(P.roads.placesInFiveOrMoreLists, rec.filter(p => p.reports_listed_of_9 >= 5).length);
   assert.equal(P.roads.byRoad.reduce((a, r) => a + r.places, 0) <= P.roads.placesInFiveOrMoreLists, true);
   assert.deepEqual(P.roads.byRoad.slice(0, 3).map(r => r.road), ['Ring Road', 'Outer Ring Road', 'GTK Road']);
-  const rawZ = JSON.parse(read('data/crash_zones_2023_raw.json')), byLabel = {}; rawZ.forEach(z => { byLabel[z.road] = (byLabel[z.road] || 0) + z.fatal; });
-  assert.deepEqual(P.roads.fatal2023.byRoad.map(r => r.fatal), [byLabel['Ring Road'], byLabel['Outer Ring Road'], byLabel['GTK Road']], 'G.T. Road is a different printed label and is not counted as GTK Road');
-  assert.deepEqual(P.roads.fatal2023.byRoad.map(r => r.fatal), [69, 64, 55]);
-  assert.equal(P.roads.fatal2023.top3, 188);
-  const raw = JSON.parse(read('data/crash_zones_2023_raw.json'));
-  assert.equal(P.roads.fatal2023.total, raw.reduce((a, z) => a + z.fatal, 0));
-  assert.ok(P.roads.fatal2023.top3 < P.roads.fatal2023.total && P.roads.fatal2023.top3 === P.roads.fatal2023.byRoad.reduce((a, r) => a + r.fatal, 0));
+  const F = P.roads.fatalByRoad, table = read('data/source/crash_report_2024/delhi_crash_road_summary_2024.csv').trim().split(/\r?\n/).slice(1).map(l => l.split(','));
+  const fatal24 = name => Number(table.find(r => r[1] === name)[4]);
+  assert.deepEqual([F.year, F.zones, F.previous.year, F.previous.zones], [2024, 111, 2023, 107]);
+  assert.equal(F.total, table.reduce((x, r) => x + Number(r[4]), 0));
+  assert.deepEqual(F.byRoad.map(r => r.road), ['Ring Road', 'GTK Road', 'Outer Ring Road']);
+  assert.deepEqual(F.byRoad.map(r => r.fatal), F.byRoad.map(r => fatal24(r.road)), 'matches report table 6.33; Grand Trunk Road is a different printed label');
+  assert.deepEqual([F.top3, F.total, F.previous.top3, F.previous.total, F.previous.leads], [189, 427, 188, 366, true]);
   const aud = JSON.parse(read('data/profiles/audit_candidates_2024.json')).rows;
   const A = P.roads.areas2024;
   assert.deepEqual([A.zones, A.tier1or2, A.sparselyMapped], [93, aud.filter(z => z.evidence_tier <= 2).length, aud.filter(z => z.sparsely_mapped_surroundings).length]);
@@ -188,6 +188,6 @@ test('patterns page: key findings come from the data and the district grid start
   const key = src.slice(src.indexOf('function renderKey'), src.indexOf('// ---------- crime over time'));
   for (const id of ['ptCrime', 'ptDistricts', 'ptMatrix', 'ptRepeat', 'ptRoads']) assert.ok(key.includes("item('" + id + "'"), id);
   const P = require('../scripts/lib/patterns').build(require('node:path').join(__dirname, '..'));
-  for (const v of [P.crime.facts.ipc2023, P.districts.ranked[0].perLakh, P.roads.fatal2023.total]) assert.ok(!key.includes(String(v)) && !key.includes(v.toLocaleString('en-IN')), 'figure typed into the findings: ' + v);
+  for (const v of [P.crime.facts.ipc2023, P.districts.ranked[0].perLakh, P.roads.fatalByRoad.total]) assert.ok(!key.includes(String(v)) && !key.includes(v.toLocaleString('en-IN')), 'figure typed into the findings: ' + v);
   assert.ok(src.includes('open: false') && src.includes('fold.open = mst.open'));
 });

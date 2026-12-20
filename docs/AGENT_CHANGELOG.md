@@ -1,3 +1,8 @@
+## [2026-12-20] - Claude (Anthropic) - Patterns and planner brief: road findings on the 2024 list
+
+- The fatal-crashes-by-road figure now uses the 2024 report's road table (Table 6.33, 111 zones) with 2023 beside it, instead of 2023 alone.
+- Traffic volumes are still not used: no consistent official count by road for these years was found, so no crash rates are made.
+
 ## [2026-12-20] - Claude (Anthropic) - Patterns: key findings first, district grid folded
 
 - A "Key findings" card opens the Patterns page: one line each for registered crime, districts, infrastructure comparisons, repeat places and roads, each with its limit and a link to its section. The figures are read from the page data, not typed in.
