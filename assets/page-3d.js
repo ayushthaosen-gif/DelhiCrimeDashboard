@@ -82,6 +82,11 @@
     });
     p.appendChild(fs);
 
+    // on a phone the controls sit below the map, so the measure can also be picked on the map itself
+    ui.pick = h('select', { class: 'm3-pick', 'aria-label': 'Measure shown on the map', onchange: function (e) { if (st.tour != null) stopTour(); st.metric = +e.target.value; applyMetric(); sync(); } },
+      GROUPS.map(function (g) { return h('optgroup', { label: g.title }, METRICS.map(function (m, i) { return m.g === g.k ? h('option', { value: i }, m.label) : null; })); }));
+    D.$('#m3overlays').appendChild(ui.pick);
+
     ui.yearVal = h('b', null, ''); ui.play = h('button', { type: 'button', onclick: togglePlay }, '▶ Play');
     ui.slider = h('input', { type: 'range', min: 2016, max: 2024, step: 1, 'aria-label': 'Year', oninput: function (e) { clearInterval(playT); st.playing = false; st.year = +e.target.value; applyMetric(); sync(); } });
     ui.yearbox = h('div', { class: 'yearbox' },
@@ -139,6 +144,7 @@
     var m = METRICS[st.metric];
     ui.radios.forEach(function (r, i) { if (!r) return; r.input.checked = i === st.metric; r.lab.classList.toggle('on', i === st.metric); });
     ui.yearbox.hidden = m.kind !== 'year';
+    ui.pick.value = String(st.metric);
     ui.yearVal.textContent = st.year; ui.slider.value = st.year;
     ui.play.textContent = st.playing ? 'Pause' : '▶ Play';
     Object.keys(ui.bm).forEach(function (k) { ui.bm[k].setAttribute('aria-pressed', String(st.basemap === k)); });

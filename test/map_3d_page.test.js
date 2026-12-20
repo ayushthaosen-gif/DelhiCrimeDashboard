@@ -168,3 +168,10 @@ test('the ward card shows building cover as a percentage, heights in metres, and
   assert.match(src, /satellite estimates, not a survey/);
   assert.ok(src.includes("fmtM(v, x)") && src.includes("fmtM(p._v, m)"));
 });
+
+test('on a phone the measure can be picked on the map', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'assets', 'page-3d.js'), 'utf8').replace(/\r\n/g, '\n');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site.css'), 'utf8').replace(/\r\n/g, '\n');
+  assert.ok(src.includes("class: 'm3-pick'") && src.includes('ui.pick.value = String(st.metric)'));
+  assert.match(css, /\.m3-pick \{ display: none; \}/);
+});

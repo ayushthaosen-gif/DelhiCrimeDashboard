@@ -32,7 +32,7 @@
     { k: 'ins', g: 'Land use', label: 'Institutional land cover', field: 'institutional_pct', unit: '% of mapped area', zero: 'none mapped as institutional' },
     { k: 'grn', g: 'Land use', label: 'Green and open land cover', field: 'green_open_pct', unit: '% of mapped area', zero: 'none mapped as green or open' }
   ];
-  var st = { layer: 'zfatal', calc: 'count', sel: null, hover: null, zones: false, all: false, miss: '' };
+  var st = { more: false, layer: 'zfatal', calc: 'rate', sel: null, hover: null, zones: false, all: false, miss: '' };
 
   function layerOf(k) { return LAYERS.filter(function (l) { return l.k === k; })[0] || LAYERS[0]; }
   function fieldOf(l) { return st.calc === 'rate' && l.rate ? l.rate : l.field; }
@@ -53,11 +53,11 @@
     var p = D.parseHash();
     // a link that leaves a part out means that part is back to its default, so a pasted link or the Back button never keeps an earlier choice
     st.layer = p.layer && LAYERS.some(function (l) { return l.k === p.layer; }) ? p.layer : 'zfatal';
-    st.calc = p.calc === 'rate' ? 'rate' : 'count';
+    st.calc = p.calc === 'count' ? 'count' : 'rate'; // per km² is the default where a layer has it: raw counts favour big wards
     st.sel = p.ward && byNo[p.ward] ? p.ward : null;
     st.zones = p.zones === '1';
   }
-  function hashNow() { return D.hashOf({ layer: st.layer, calc: layerOf(st.layer).rate ? st.calc : 'count', ward: st.sel, zones: st.zones ? '1' : '' }); }
+  function hashNow() { return D.hashOf({ layer: st.layer, calc: layerOf(st.layer).rate ? st.calc : '', ward: st.sel, zones: st.zones ? '1' : '' }); }
   // choosing a different ward adds a history entry so Back returns to the previous ward; every other change replaces the current one
   function syncHash(push) { try { history[push ? 'pushState' : 'replaceState'](null, '', hashNow()); } catch (e) { /* the link just will not update */ } }
 
@@ -107,13 +107,15 @@
     }));
     var s = P.schema.ward[fieldOf(l)];
     var cls = s ? s[2] : null;
+    root.toolbar.classList.toggle('pl-open', st.more);
     D.clear(root.toolbar).appendChild(h('div', { class: 'row' }, h('label', { for: 'plLayer', class: 'label' }, 'Layer'), sel, h('span', { class: 'group' }, h('span', { class: 'label' }, 'Show as'), calc),
+      h('button', { type: 'button', class: 'btn pl-more', 'aria-expanded': String(st.more), 'data-key': 'more', onclick: function () { set({ more: !st.more }); } }, st.more ? 'Fewer options' : 'More options'),
       h('div', { class: 'actions' },
         h('label', { class: 'btn', style: 'display:flex;gap:6px;align-items:center' }, h('input', { type: 'checkbox', checked: st.zones, 'data-key': 'zonesToggle', onchange: function (e) { set({ zones: e.target.checked }); } }), 'Show 2024 crash-prone zones'),
         h('button', { type: 'button', class: 'btn', 'data-key': 'copy', onclick: function (e) { D.copy(location.href.split('#')[0] + hashNow(), e.currentTarget, 'Link copied', 'Copy link to view'); } }, 'Copy link to view'))));
     root.toolbar.appendChild(h('div', { class: 'pl-badges' },
       cls ? h('span', { class: 'why-chip', title: P.uncertaintyClasses[cls].meaning }, P.uncertaintyClasses[cls].label) : null,
-      s ? h('span', null, 'Data year: ' + s[4] + ' · Source: ' + s[3]) : null,
+      s ? h('span', { class: 'pl-src' }, 'Data year: ' + s[4] + ' · Source: ' + s[3]) : null,
       D.tip('About this layer', [s ? s[2] === 'mapped_osm' ? P.uncertaintyClasses.mapped_osm.meaning : P.uncertaintyClasses[s[2]].meaning : '', 'Zero here means: ' + l.zero + '.'])));
   }
 
@@ -140,7 +142,7 @@
         var accU = z[5] == null ? 0 : z[5] / PL.metersPerUnit;
         var inSel = st.sel && byNo[st.sel].zones.some(function (q) { return q.name === z[0]; });
         if (inSel && accU > 0) zl.appendChild(h('circle', { class: 'zring', cx: z[7], cy: z[8], r: Math.max(accU, 2) }));
-        zl.appendChild(h('circle', { class: 'zdot', cx: z[7], cy: z[8], r: 3.2 }, h('title', null, z[0] + (z[3] != null ? ': ' + z[3] + ' fatal crashes' : '') + (z[5] != null ? '; position accurate to about ' + D.n(z[5]) + ' m' : ''))));
+        zl.appendChild(h('circle', { class: z[5] == null || z[5] > 1000 ? 'zdot rough' : 'zdot', cx: z[7], cy: z[8], r: 3.2 }, h('title', null, z[0] + (z[3] != null ? ': ' + z[3] + ' fatal crashes' : '') + (z[5] != null ? '; position accurate to about ' + D.n(z[5]) + ' m' : ''))));
       });
       svg.appendChild(zl);
     }
@@ -157,7 +159,8 @@
     var legend = h('div', { class: 'legend' },
       h('div', null, h('div', { class: 't' }, 'Colour = rank among wards with a value above zero', D.tip('About the colour scale', 'Wards with a value above zero are split into five groups by rank, so one extreme ward cannot wash out the rest. Colours are not comparable between layers.')), h('div', { class: 'steps' }, ranges)),
       h('div', { class: 'none' }, h('i', { style: 'width:22px;height:12px;border-radius:2px;background:var(--surface2);border:1px solid var(--line)' }), 'Zero: ' + l.zero),
-      h('div', { class: 'none' }, h('svg', { width: 22, height: 12, 'aria-hidden': 'true' }, h('rect', { width: 22, height: 12, rx: 2, style: 'fill:url(#plHatch)' })), 'No figure'));
+      h('div', { class: 'none' }, h('svg', { width: 22, height: 12, 'aria-hidden': 'true' }, h('rect', { width: 22, height: 12, rx: 2, style: 'fill:url(#plHatch)' })), 'No figure'),
+      st.zones ? h('div', { class: 'none' }, 'Crash-zone dots are placed by hand. A dashed dot could be off by more than 1 km; select a ward to see the circle for its zones.') : null);
     var s = P.schema.ward[fieldOf(l)];
     var warn = (l.k === 'met') ? 'Delhi Metro gate locations: Delhi Metro Rail Corporation, via the Delhi Transport Stack (Department of Transport, GNCTD), last updated by the publisher on 2 December 2024. Counts per ward are derived by this project and are not the original data. Provided without warranty: neither DMRC nor the Delhi Transport Stack guarantees its accuracy, and the file has defects (repeated rows, missing codes).' : (l.g === 'Crash severity') ? 'Crash-zone positions were placed by hand (accurate to 150 m up to 5 km), so a zone can belong to a neighbouring ward. Counts are within zones, not ward totals.' : (s && s[2] === 'modelled') ? 'Estimated from satellite images, not a survey: heights are above the ground, small or low buildings can be missed, and the ground height includes buildings and trees.' : (s && s[2] === 'mapped_osm') ? 'Mapped in OpenStreetMap: a low or zero value often means the area is not mapped.' : '';
     return h('section', { class: 'panel map pl-map', id: 'plMap', 'aria-label': 'Ward map' }, h('a', { class: 'skip skip-map', href: '#plDetail' }, 'Skip the ward map (290 wards to tab through)'), h('div', { class: 'map-body' }, box, legend, warn ? h('p', { class: 'callout warn pl-cau', style: 'font-size:13.5px' }, warn) : null,
