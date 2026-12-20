@@ -173,6 +173,27 @@
     sec.appendChild(h('p', null, h('a', { href: 'planning.html' }, 'Open Planning mode'), ' to see these areas by ward with their evidence packs, or ', h('a', { href: 'planner-brief.html' }, 'read the one-page planner brief'), '.'));
   }
 
+  // ---------- do the same places come back ----------
+  function renderRepeat() {
+    var sec = D.clear(D.$('#ptRepeat')), R = PT.roads.repeat, last = R[R.length - 1];
+    var share = function (g) { return g.places ? Math.round(g.listedAgain / g.places * 100) + '% (' + g.listedAgain + ' of ' + g.places + ')' : 'no places yet'; };
+    var pc = function (g) { return Math.round(g.listedAgain / g.places * 100); };
+    var fives = R.filter(function (r) { return r.five.places; }).map(function (r) { return pc(r.five); });
+    sec.appendChild(h('div', { class: 'title-row' }, h('h2', null, 'Do the same places come back?'),
+      D.tip('How this is counted', 'For each year, places are grouped only by the reports that came before it (from 2016), then checked against that year\u2019s list of crash-prone zones. A place is matched by its printed name, ignoring case and punctuation, plus reviewed spelling pairs, so a renamed place can be counted as new.')));
+    sec.appendChild(h('p', null, 'Of the ' + last.five.places + ' places named in five or more reports before ' + last.year + ', ' + last.five.listedAgain + ' were named again in ' + last.year + ' (' + pc(last.five) + '%). ' + last.firstTime + ' of the ' + last.listed + ' places named in ' + last.year + ' had not appeared in any earlier report.'));
+    sec.appendChild(h('div', { class: 'table-wrap' }, h('table', { class: 'tbl' },
+      h('caption', { class: 'muted', style: 'text-align:left;font-size:13px' }, 'Share of earlier-listed places that were named again'),
+      h('thead', null, h('tr', null, ['Year checked', 'Listed before at all', 'In 3 or more earlier reports', 'In 5 or more earlier reports', 'New in that year\u2019s list'].map(function (t) { return h('th', { scope: 'col' }, t); }))),
+      h('tbody', null, R.map(function (r) {
+        return h('tr', null, h('th', { scope: 'row' }, r.year), h('td', { class: 'n' }, share(r.once)), h('td', { class: 'n' }, share(r.three)), h('td', { class: 'n' }, share(r.five)), h('td', { class: 'n' }, r.firstTime + ' of ' + r.listed));
+      })))));
+    sec.appendChild(h('div', { class: 'callout warn pl-cau' }, h('ul', { class: 'why-list' },
+      h('li', null, 'A long record makes a repeat more likely, but it is not a forecast: in the years that can be checked, between ' + Math.min.apply(null, fives) + '% and ' + Math.max.apply(null, fives) + '% of the places with five or more earlier listings came back.'),
+      h('li', null, 'The lists are redrawn every year and their length changes, so a place dropping off does not show it became safer, and these shares do not show why any place is listed.'))));
+    sec.appendChild(h('p', null, h('a', { href: 'planning.html' }, 'See the repeatedly listed places in Planning mode'), '.'));
+  }
+
   // ---------- what tends to help ----------
   function renderHelp() {
     var sec = D.clear(D.$('#ptHelp'));
@@ -255,5 +276,5 @@
     }
   }
 
-  renderCrime(); renderChange(); renderDistricts(); renderMatrix(); renderRoads(); renderHelp();
+  renderCrime(); renderChange(); renderDistricts(); renderMatrix(); renderRepeat(); renderRoads(); renderHelp();
 })();

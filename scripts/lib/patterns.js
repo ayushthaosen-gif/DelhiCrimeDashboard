@@ -99,7 +99,14 @@ function build() {
   const top3 = ['RING ROAD', 'OUTER RING ROAD', 'GTK ROAD'];
   const tier12 = aud.filter(z => z.evidence_tier <= 2), fat = list => list.reduce((a, z) => a + (z.fatal_crashes_2024 || 0), 0);
   const ped = aud.filter(z => z.pedestrian_crash_prone_2024);
+  // does a place listed before come back? For each test year, only the reports before it are used to group places.
+  const repeat = [2019, 2020, 2021, 2022, 2023, 2024].map(year => {
+    const before = p => p.years_listed.filter(y => y < year).length, listed = rec.filter(p => p.years_listed.includes(year));
+    const group = k => { const g = rec.filter(p => before(p) >= k); return { places: g.length, listedAgain: g.filter(p => p.years_listed.includes(year)).length }; };
+    return { year, listed: listed.length, firstTime: listed.filter(p => before(p) === 0).length, once: group(1), three: group(3), five: group(5) };
+  });
   const roads = {
+    repeat,
     placesInFiveOrMoreLists: persistent.length, placesInSevenOrMoreLists: rec.filter(p => p.reports_listed_of_9 >= 7).length, totalPlaces: rec.length,
     byRoad: byRoadList,
     fatal2023: { total: t23, top3: top3.reduce((a, k) => a + (f23[k] || 0), 0), byRoad: top3.map(k => ({ road: prettyRoad[k], fatal: f23[k] || 0 })), note: '2023 list of 107 zones; fatal crashes within the zones, not on the whole road.' },
