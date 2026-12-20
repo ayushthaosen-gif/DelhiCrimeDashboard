@@ -86,7 +86,7 @@ test('roads: persistent places by printed road, 2023 fatal crashes by road, 2024
 
 test('the page: seven pages in the nav, scripts in order, the chart leaves gaps, every claim carries its limit, no innerHTML', () => {
   const html = files['patterns.html'], src = read('assets/page-patterns.js');
-  assert.ok(html.includes('id="ptCrime"') && html.includes('id="ptDistricts"') && html.includes('id="ptRoads"') && html.includes('id="ptHelp"'));
+  assert.ok(html.includes('id="ptKey"') && html.indexOf('id="ptKey"') < html.indexOf('id="ptCrime"') && html.includes('id="ptCrime"') && html.includes('id="ptDistricts"') && html.includes('id="ptRoads"') && html.includes('id="ptHelp"'));
   assert.ok(html.indexOf('assets/patterns-data.js') > 0 && html.indexOf('assets/patterns-data.js') < html.indexOf('assets/page-patterns.js'));
   assert.ok(/aria-current="page">Patterns</.test(html));
   assert.ok(src.includes("p.state === 'not_comparable' || p.state === 'unavailable'") && src.includes("p.state === 'caution' ? '5 4'"), 'not-comparable steps are not drawn; caution is dashed');
@@ -181,4 +181,13 @@ test('repeat-place shares are computed from earlier reports only and match the c
     for (const g of [r.once, r.three, r.five]) require('node:assert').ok(g.listedAgain <= g.places);
   }
   require('node:assert').deepStrictEqual(R[5].five, { places: 68, listedAgain: 34 });
+});
+
+test('patterns page: key findings come from the data and the district grid starts folded', () => {
+  const assert = require('node:assert'), src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'assets', 'page-patterns.js'), 'utf8');
+  const key = src.slice(src.indexOf('function renderKey'), src.indexOf('// ---------- crime over time'));
+  for (const id of ['ptCrime', 'ptDistricts', 'ptMatrix', 'ptRepeat', 'ptRoads']) assert.ok(key.includes("item('" + id + "'"), id);
+  const P = require('../scripts/lib/patterns').build(require('node:path').join(__dirname, '..'));
+  for (const v of [P.crime.facts.ipc2023, P.districts.ranked[0].perLakh, P.roads.fatal2023.total]) assert.ok(!key.includes(String(v)) && !key.includes(v.toLocaleString('en-IN')), 'figure typed into the findings: ' + v);
+  assert.ok(src.includes('open: false') && src.includes('fold.open = mst.open'));
 });
