@@ -89,14 +89,19 @@ function build() {
 
   const rec = read('data/profiles/recurring_locations.json').places;
   const aud = read('data/profiles/audit_candidates_2024.json').rows;
-  const raw23 = read('data/crash_zones_2023_raw.json');
   const persistent = rec.filter(p => p.reports_listed_of_9 >= 5);
   const byRoad = {};
   persistent.forEach(p => { const k = roadKey(p.roads_printed && p.roads_printed[0]); byRoad[k] = (byRoad[k] || 0) + 1; });
   const byRoadList = Object.entries(byRoad).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 8).map(([k, n]) => ({ road: prettyRoad[k] || k, places: n }));
-  const f23 = {}; let t23 = 0;
-  raw23.forEach(z => { const k = roadKey(z.road); f23[k] = (f23[k] || 0) + z.fatal; t23 += z.fatal; });
-  const top3 = ['RING ROAD', 'OUTER RING ROAD', 'GTK ROAD'];
+  // the report's own road table for each year (every zone in that year's list, not only the named ones below)
+  const summary = read('data/road_safety_extra_2023_2024.json').roadSummary;
+  const sum = (list, k) => list.reduce((a, r) => a + r[k], 0);
+  const top3 = summary['2024'].slice().sort((a, b) => b.fatal - a.fatal || (a.road < b.road ? -1 : 1)).slice(0, 3).map(r => r.road);
+  const roadYear = year => {
+    const list = summary[year], picked = top3.map(road => ({ road, fatal: (list.find(r => r.road === road) || {}).fatal || 0 }));
+    const lead = list.slice().sort((a, b) => b.fatal - a.fatal).slice(0, 3).map(r => r.road);
+    return { year: Number(year), zones: sum(list, 'zones'), total: sum(list, 'fatal'), top3: sum(picked, 'fatal'), byRoad: picked, leads: top3.every(r => lead.includes(r)) };
+  };
   const tier12 = aud.filter(z => z.evidence_tier <= 2), fat = list => list.reduce((a, z) => a + (z.fatal_crashes_2024 || 0), 0);
   const ped = aud.filter(z => z.pedestrian_crash_prone_2024);
   // does a place listed before come back? For each test year, only the reports before it are used to group places.
@@ -109,7 +114,7 @@ function build() {
     repeat,
     placesInFiveOrMoreLists: persistent.length, placesInSevenOrMoreLists: rec.filter(p => p.reports_listed_of_9 >= 7).length, totalPlaces: rec.length,
     byRoad: byRoadList,
-    fatal2023: { total: t23, top3: top3.reduce((a, k) => a + (f23[k] || 0), 0), byRoad: top3.map(k => ({ road: prettyRoad[k], fatal: f23[k] || 0 })), note: '2023 list of 107 zones; fatal crashes within the zones, not on the whole road.' },
+    fatalByRoad: Object.assign(roadYear('2024'), { previous: roadYear('2023'), note: 'Fatal crashes within each year\'s crash-prone zones, not on the whole road; the zones are chosen afresh each year.' }),
     firstAreas: aud.filter(z => z.evidence_tier === 1).sort((a, b) => b.reports_listed_of_9 - a.reports_listed_of_9 || (b.fatal_crashes_2024 || 0) - (a.fatal_crashes_2024 || 0) || (a.zone < b.zone ? -1 : 1)).slice(0, 8)
       .map(z => ({ zone: z.zone, road: z.road_printed, ward: String(z.ward_name || '').replace(/\s+/g, ' ').trim() || null, lists: z.reports_listed_of_9, fatal2024: z.fatal_crashes_2024, accuracyM: z.position_accuracy_m })),
     areas2024: { zones: aud.length, tier1or2: tier12.length, fatalAll: fat(aud), fatalTier1or2: fat(tier12), pedestrianZones: ped.length, pedestrianFatal: ped.reduce((a, z) => a + (z.pedestrian_fatal_crashes_2024 || 0), 0), sparselyMapped: aud.filter(z => z.sparsely_mapped_surroundings).length }
@@ -121,7 +126,7 @@ function build() {
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const n = v => Math.round(v).toLocaleString('en-IN');
 function briefBody(p) {
-  const A = p.roads.areas2024, F = p.roads.fatal2023, d = p.districts.ranked;
+  const A = p.roads.areas2024, F = p.roads.fatalByRoad, d = p.districts.ranked;
   const rows = p.roads.firstAreas.map(z => '<tr><td>' + esc(z.zone) + '</td><td>' + esc(z.road || '—') + '</td><td>' + esc(z.ward || '—') + '</td><td class="n">' + z.lists + ' of 9</td><td class="n">' + (z.fatal2024 == null ? '—' : z.fatal2024) + '</td><td class="n">' + (z.accuracyM == null ? '—' : '~' + z.accuracyM + ' m') + '</td></tr>').join('');
   return '<main id="main" class="brief">\n'
     + '<p class="muted" style="margin:0"><a href="patterns.html">Trends and patterns</a> · <a href="planning.html">Planning mode</a></p>\n'
@@ -129,7 +134,7 @@ function briefBody(p) {
     + '<p class="lead">A one-page brief for planners. It points to places the Traffic Police crash reports keep naming, so a field audit can start there. It does not say why a crash happens or what should be built.</p>\n'
     + '<h2>What the reports show</h2>\n<ul>'
     + '<li>' + p.roads.placesInFiveOrMoreLists + ' of ' + p.roads.totalPlaces + ' named crash-prone places appear in five or more of the nine annual lists (2016 to 2024); ' + p.roads.placesInSevenOrMoreLists + ' appear in seven or more.</li>'
-    + '<li>Ring Road, Outer Ring Road and GTK Road carry the most: ' + n(F.top3) + ' of ' + n(F.total) + ' fatal crashes counted in the 2023 zone list were on these three roads (' + F.byRoad.map(r => esc(r.road) + ' ' + r.fatal).join(', ') + ').</li>'
+    + '<li>' + F.byRoad.map(r => esc(r.road)).join(', ') + ' carry the most: ' + n(F.top3) + ' of ' + n(F.total) + ' fatal crashes counted in the ' + F.year + ' zone list were on these three roads (' + F.byRoad.map(r => esc(r.road) + ' ' + r.fatal).join(', ') + ').' + (F.previous.leads ? ' The same three led the ' + F.previous.year + ' list (' + n(F.previous.top3) + ' of ' + n(F.previous.total) + ').' : '') + '</li>'
     + '<li>In 2024, ' + A.tier1or2 + ' of the ' + A.zones + ' named zones are in evidence tiers 1 and 2 and hold ' + n(A.fatalTier1or2) + ' of the ' + n(A.fatalAll) + ' fatal crashes counted in the zones. ' + A.pedestrianZones + ' zones are pedestrian crash-prone, with ' + A.pedestrianFatal + ' pedestrian fatal crashes counted in them.</li></ul>\n'
     + '<h2>First eight areas to audit</h2>\n<p class="muted">Tier 1: pedestrian crash-prone in 2024 and named in five or more annual lists. Sorted by number of lists, then 2024 fatal crashes.</p>\n'
     + '<table class="tbl"><thead><tr><th>Area</th><th>Road</th><th>Ward (legacy)</th><th class="n">Listed</th><th class="n">Fatal 2024</th><th class="n">Position</th></tr></thead><tbody>' + rows + '</tbody></table>\n'
