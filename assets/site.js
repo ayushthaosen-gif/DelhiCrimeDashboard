@@ -158,3 +158,11 @@
     return { line: line, area: xy[0][0] + ',70 ' + line + ' ' + xy[xy.length - 1][0] + ',70', lx: xy[xy.length - 1][0], ly: xy[xy.length - 1][1] };
   };
 })();
+
+// On phones the section bar scrolls sideways; bring the current page's tab into view.
+(function () {
+  if (typeof document === 'undefined' || !document.querySelector) return;
+  var cur = document.querySelector('.nav-links a[aria-current="page"]');
+  var box = cur && cur.parentNode;
+  if (box && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, cur.offsetLeft - (box.clientWidth - cur.offsetWidth) / 2);
+})();
